@@ -9,3 +9,119 @@ html {
 body {
   overflow-x: hidden;
 }
+
+/* ── Global dark mode overrides ─────────────────────────────────────────────
+   Components use hardcoded Tailwind colors, so we override them globally
+   when the .dark class is on <html>.
+──────────────────────────────────────────────────────────────────────────── */
+
+/* Backgrounds */
+.dark section,
+.dark main,
+.dark footer {
+  background-color: #1a0e0a;
+  color: #f5e6d3;
+}
+
+.dark .bg-white {
+  background-color: #2a1810 !important;
+  color: #f5e6d3;
+}
+
+.dark .bg-gray-50 {
+  background-color: #1f110c !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #2a1810 !important;
+}
+
+.dark .bg-gray-800,
+.dark .bg-gray-900 {
+  background-color: #0f0806 !important;
+}
+
+/* Cards and elevated surfaces */
+.dark .rounded-xl,
+.dark .rounded-2xl,
+.dark .rounded-3xl {
+  background-color: #2a1810;
+}
+
+/* Keep gradient sections looking rich */
+.dark .bg-gradient-to-br.from-yellow-50,
+.dark .bg-gradient-to-br.from-orange-50,
+.dark .bg-gradient-to-br.from-red-50 {
+  background: linear-gradient(135deg, #2a1208 0%, #1a0e0a 50%, #200d08 100%) !important;
+}
+
+.dark .bg-gradient-to-b.from-orange-50,
+.dark .bg-gradient-to-r.from-orange-50 {
+  background: linear-gradient(to bottom, #2a1208, #1a0e0a) !important;
+}
+
+/* Text */
+.dark .text-gray-900 { color: #f5e6d3 !important; }
+.dark .text-gray-800 { color: #ebd5bc !important; }
+.dark .text-gray-700 { color: #d4b896 !important; }
+.dark .text-gray-600 { color: #b89070 !important; }
+.dark .text-gray-500 { color: #9a7255 !important; }
+.dark .text-gray-400 { color: #7a5840 !important; }
+.dark .text-gray-300 { color: #6a4830 !important; }
+
+/* Borders */
+.dark .border-gray-100 { border-color: rgba(224, 122, 59, 0.12) !important; }
+.dark .border-gray-200 { border-color: rgba(224, 122, 59, 0.18) !important; }
+.dark .border-gray-300 { border-color: rgba(224, 122, 59, 0.25) !important; }
+
+/* Inputs */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #3d2215 !important;
+  color: #f5e6d3 !important;
+  border-color: rgba(224, 122, 59, 0.3) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9a7255 !important;
+}
+
+/* Nav */
+.dark nav {
+  border-bottom-color: rgba(224, 122, 59, 0.15);
+}
+
+/* Shadows get warmer */
+.dark .shadow-lg,
+.dark .shadow-xl,
+.dark .shadow-2xl {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Orange/amber accent backgrounds stay vibrant */
+.dark .bg-orange-50 { background-color: #3d1e0a !important; }
+.dark .bg-orange-100 { background-color: #4a2510 !important; }
+.dark .bg-red-50 { background-color: #3a0e0e !important; }
+.dark .bg-red-100 { background-color: #4a1515 !important; }
+.dark .bg-yellow-50 { background-color: #2e1c08 !important; }
+.dark .bg-amber-50 { background-color: #2e1c08 !important; }
+.dark .bg-green-50 { background-color: #0e2010 !important; }
+.dark .bg-blue-50 { background-color: #0a1420 !important; }
+
+/* Keep red/orange brand colors bright */
+.dark .text-red-600,
+.dark .text-red-700 { color: #f87171 !important; }
+.dark .text-orange-600,
+.dark .text-orange-700 { color: #fb923c !important; }
+.dark .text-orange-500 { color: #f97316 !important; }
+.dark .text-amber-600 { color: #fbbf24 !important; }
+
+/* Dividers */
+.dark hr { border-color: rgba(224, 122, 59, 0.15) !important; }
+
+/* Scrollbar */
+.dark ::-webkit-scrollbar-track { background: #1a0e0a; }
+.dark ::-webkit-scrollbar-thumb { background: #4a2b18; border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #e07a3b; }
