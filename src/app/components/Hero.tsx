@@ -96,20 +96,78 @@ export function Hero() {
           </motion.button>
         </motion.div>
 
-        {/* Featured Labels */}
+        {/* Floating Image Gallery */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-32 left-0 right-0 hidden md:flex justify-between px-12 text-sm"
+          initial={{ opacity: 0, y: 100 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+          className="absolute bottom-24 left-0 right-0 px-4 hidden lg:block"
         >
-          <div className="text-left">
-            <p className="text-orange-300 mb-1">Warriors</p>
-            <p className="text-white/80">Brave Protectors</p>
+          <div className="max-w-6xl mx-auto grid grid-cols-5 gap-4">
+            {[
+              { src: "/src/imports/istockphoto-1268056856-612x612.jpg", label: "Joy & Pride" },
+              { src: "/src/imports/istockphoto-2083578281-612x612.jpg", label: "Vibrant Spirit" },
+              { src: "/src/imports/istockphoto-467281455-612x612.jpg", label: "Wisdom & Grace" },
+              { src: "/src/imports/istockphoto-1177294165-612x612.jpg", label: "Tradition" },
+              { src: "/src/imports/istockphoto-2142620891-612x612.jpg", label: "Unity" }
+            ].map((image, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.4 + index * 0.1, duration: 0.6 }}
+                whileHover={{ y: -10, scale: 1.05 }}
+                className="group relative"
+              >
+                <div className="relative overflow-hidden rounded-xl shadow-2xl border-4 border-white/20 aspect-square">
+                  <ImageWithFallback
+                    src={image.src}
+                    alt={image.label}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute bottom-0 left-0 right-0 p-3 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <p className="text-sm text-center">{image.label}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
-          <div className="text-right">
-            <p className="text-orange-300 mb-1">Women</p>
-            <p className="text-white/80">Cultural Keepers</p>
+        </motion.div>
+
+        {/* Mobile Gallery - Horizontal Scroll */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+          className="absolute bottom-24 left-0 right-0 lg:hidden overflow-x-auto hide-scrollbar"
+        >
+          <div className="flex gap-4 px-4 pb-2">
+            {[
+              { src: "/src/imports/istockphoto-1268056856-612x612.jpg", label: "Joy & Pride" },
+              { src: "/src/imports/istockphoto-2083578281-612x612.jpg", label: "Vibrant Spirit" },
+              { src: "/src/imports/istockphoto-467281455-612x612.jpg", label: "Wisdom & Grace" },
+              { src: "/src/imports/istockphoto-1177294165-612x612.jpg", label: "Tradition" },
+              { src: "/src/imports/istockphoto-2142620891-612x612.jpg", label: "Unity" }
+            ].map((image, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.4 + index * 0.1, duration: 0.6 }}
+                className="flex-shrink-0 w-32 h-32 relative overflow-hidden rounded-xl shadow-xl border-3 border-white/30"
+              >
+                <ImageWithFallback
+                  src={image.src}
+                  alt={image.label}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div className="absolute bottom-2 left-2 right-2">
+                  <p className="text-white text-xs text-center">{image.label}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
 
