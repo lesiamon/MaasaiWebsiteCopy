@@ -1,70 +1,135 @@
+import { useState } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { motion } from "motion/react";
-import { Expand } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { ChevronLeft, ChevronRight, Images } from "lucide-react";
+
+const images = [
+  {
+    url: "https://images.unsplash.com/photo-1769877819885-ba5c85cd00ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9ycyUyMGdyb3VwfGVufDF8fHx8MTc3MjQ2NzA3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    alt: "Maasai Warriors"
+  },
+  {
+    url: "https://images.unsplash.com/flagged/photo-1559155359-ad9116adc821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3b21lbiUyMGNvbG9yZnVsfGVufDF8fHx8MTc3MzA3OTYzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+    alt: "Maasai Women"
+  },
+  {
+    url: "https://images.unsplash.com/photo-1585532280453-56497fa88bbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBqZXdlbHJ5fGVufDF8fHx8MTc3MzA3OTYzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+    alt: "Maasai Beadwork"
+  },
+  {
+    url: "https://images.unsplash.com/photo-1709427327748-a6ebaf65a691?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB2aWxsYWdlJTIwa2VueWF8ZW58MXx8fHwxNzcyNDY2ODUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    alt: "Maasai Village"
+  },
+  {
+    url: "https://images.unsplash.com/photo-1578818950430-874512b66a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9ycyUyMGp1bXBpbmd8ZW58MXx8fHwxNzczMDc5NjM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    alt: "Maasai Jumping Dance"
+  },
+  {
+    url: "https://images.unsplash.com/photo-1735837893073-fef13dedc842?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBsYW5kc2NhcGUlMjBrZW55YXxlbnwxfHx8fDE3NzMwNzk2Mzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    alt: "Maasai Landscape"
+  }
+];
 
 export function Gallery() {
-  const images = [
-    {
-      url: "https://images.unsplash.com/photo-1769877819885-ba5c85cd00ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9ycyUyMGdyb3VwfGVufDF8fHx8MTc3MjQ2NzA3N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      alt: "Maasai Warriors"
-    },
-    {
-      url: "https://images.unsplash.com/flagged/photo-1559155359-ad9116adc821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3b21lbiUyMGNvbG9yZnVsfGVufDF8fHx8MTc3MzA3OTYzOHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      alt: "Maasai Women"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1585532280453-56497fa88bbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBqZXdlbHJ5fGVufDF8fHx8MTc3MzA3OTYzOHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      alt: "Maasai Beadwork"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1709427327748-a6ebaf65a691?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB2aWxsYWdlJTIwa2VueWF8ZW58MXx8fHwxNzcyNDY2ODUyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      alt: "Maasai Village"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1578818950430-874512b66a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9ycyUyMGp1bXBpbmd8ZW58MXx8fHwxNzczMDc5NjM3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      alt: "Maasai Jumping Dance"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1735837893073-fef13dedc842?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBsYW5kc2NhcGUlMjBrZW55YXxlbnwxfHx8fDE3NzMwNzk2Mzl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      alt: "Maasai Landscape"
-    }
-  ];
+  const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
+
+  function goTo(index: number) {
+    setDirection(index > active ? 1 : -1);
+    setActive(index);
+  }
+
+  function prev() {
+    goTo((active - 1 + images.length) % images.length);
+  }
+
+  function next() {
+    goTo((active + 1) % images.length);
+  }
 
   return (
     <section id="gallery" className="py-20 px-4 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
-        <motion.h2
+      <div className="max-w-5xl mx-auto">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl text-center mb-16 text-gray-900"
+          className="text-center mb-12"
         >
-          Gallery
-        </motion.h2>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {images.map((image, index) => (
+          <div className="inline-flex items-center justify-center bg-red-100 rounded-full p-4 mb-4">
+            <Images className="w-10 h-10 text-red-600" />
+          </div>
+          <h2 className="text-4xl md:text-5xl text-gray-900">Gallery</h2>
+          <p className="text-gray-500 mt-3">A visual journey through Maasai life and culture</p>
+        </motion.div>
+
+        {/* Main slider */}
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-black h-[480px] md:h-[560px]">
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="relative overflow-hidden rounded-lg shadow-lg group cursor-pointer"
+              key={active}
+              custom={direction}
+              initial={{ x: direction * 100, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: direction * -100, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="absolute inset-0"
             >
               <ImageWithFallback
-                src={image.url}
-                alt={image.alt}
-                className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110"
+                src={images[active].url}
+                alt={images[active].alt}
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
-                <Expand className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <p className="text-white">{image.alt}</p>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="absolute bottom-6 left-8 text-white text-xl font-medium"
+              >
+                {images[active].alt}
+              </motion.p>
             </motion.div>
+          </AnimatePresence>
+
+          {/* Arrows */}
+          <button
+            onClick={prev}
+            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white rounded-full p-3 transition-all"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          <button
+            onClick={next}
+            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white rounded-full p-3 transition-all"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+
+          {/* Counter */}
+          <div className="absolute top-4 right-6 bg-black/40 backdrop-blur-sm text-white text-sm px-3 py-1 rounded-full">
+            {active + 1} / {images.length}
+          </div>
+        </div>
+
+        {/* Thumbnail strip */}
+        <div className="flex gap-3 mt-4 justify-center overflow-x-auto pb-2">
+          {images.map((img, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              className={`flex-shrink-0 rounded-xl overflow-hidden transition-all duration-300 ${
+                active === i
+                  ? "ring-4 ring-red-500 scale-105 shadow-lg"
+                  : "opacity-60 hover:opacity-90"
+              }`}
+            >
+              <ImageWithFallback
+                src={img.url}
+                alt={img.alt}
+                className="w-20 h-14 object-cover"
+              />
+            </button>
           ))}
         </div>
       </div>
