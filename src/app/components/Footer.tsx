@@ -3,56 +3,64 @@ import { Link } from "react-router";
 
 export function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-12 px-4">
+    <footer className="bg-gradient-to-br from-red-950 via-[#3d1409] to-orange-950 text-white py-14 px-4">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
+        {/* Decorative beadwork divider */}
+        <div className="flex gap-1 justify-center mb-10">
+          {["bg-red-500","bg-yellow-400","bg-green-600","bg-white","bg-red-500","bg-yellow-400","bg-green-600","bg-white","bg-red-500","bg-yellow-400","bg-green-600"].map((c, i) => (
+            <span key={i} className={`inline-block w-4 h-4 rounded-full ${c} opacity-80`} />
+          ))}
+        </div>
+
+        <div className="grid md:grid-cols-4 gap-8 mb-10">
           <div>
-            <h3 className="text-2xl mb-4 text-red-500">Maasai</h3>
-            <p className="text-gray-400">
+            <h3 className="text-2xl mb-4 text-yellow-400 font-serif">Maasai</h3>
+            <p className="text-red-200/70 text-sm leading-relaxed">
               Preserving and celebrating the rich cultural heritage of the Maasai people.
             </p>
           </div>
-          
+
           <div>
-            <h4 className="text-lg mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-gray-400">
-              <li><Link to="/culture" className="hover:text-white transition-colors">Culture &amp; History</Link></li>
-              <li><Link to="/experience" className="hover:text-white transition-colors">Experience</Link></li>
-              <li><Link to="/learn" className="hover:text-white transition-colors">Learn</Link></li>
-              <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
+            <h4 className="text-sm font-semibold uppercase tracking-widest text-yellow-400 mb-4">Quick Links</h4>
+            <ul className="space-y-2.5 text-red-200/70 text-sm">
+              <li><Link to="/culture"    className="hover:text-yellow-300 transition-colors">Culture &amp; History</Link></li>
+              <li><Link to="/experience" className="hover:text-yellow-300 transition-colors">Experience</Link></li>
+              <li><Link to="/learn"      className="hover:text-yellow-300 transition-colors">Learn</Link></li>
+              <li><Link to="/gallery"    className="hover:text-yellow-300 transition-colors">Gallery</Link></li>
             </ul>
           </div>
-          
+
           <div>
-            <h4 className="text-lg mb-4">Resources</h4>
-            <ul className="space-y-2 text-gray-400">
-              <li><Link to="/visit" className="hover:text-white transition-colors">Cultural Tours</Link></li>
-              <li><Link to="/community#support" className="hover:text-white transition-colors">Support Communities</Link></li>
-              <li><Link to="/experience#workshops" className="hover:text-white transition-colors">Educational Programs</Link></li>
-              <li><Link to="/shop" className="hover:text-white transition-colors">Shop</Link></li>
+            <h4 className="text-sm font-semibold uppercase tracking-widest text-yellow-400 mb-4">Resources</h4>
+            <ul className="space-y-2.5 text-red-200/70 text-sm">
+              <li><Link to="/visit"                   className="hover:text-yellow-300 transition-colors">Cultural Tours</Link></li>
+              <li><Link to="/community#support"       className="hover:text-yellow-300 transition-colors">Support Communities</Link></li>
+              <li><Link to="/experience#workshops"    className="hover:text-yellow-300 transition-colors">Educational Programs</Link></li>
+              <li><Link to="/shop"                    className="hover:text-yellow-300 transition-colors">Shop</Link></li>
             </ul>
           </div>
-          
+
           <div>
-            <h4 className="text-lg mb-4">Follow Us</h4>
-            <div className="flex space-x-4">
-              <a href="#" className="hover:text-red-500 transition-colors">
-                <Facebook size={24} />
-              </a>
-              <a href="#" className="hover:text-red-500 transition-colors">
-                <Instagram size={24} />
-              </a>
-              <a href="#" className="hover:text-red-500 transition-colors">
-                <Twitter size={24} />
-              </a>
-              <a href="#" className="hover:text-red-500 transition-colors">
-                <Youtube size={24} />
-              </a>
+            <h4 className="text-sm font-semibold uppercase tracking-widest text-yellow-400 mb-4">Follow Us</h4>
+            <div className="flex space-x-3">
+              {[Facebook, Instagram, Twitter, Youtube].map((Icon, i) => (
+                <a key={i} href="#" aria-label={["Facebook","Instagram","Twitter","YouTube"][i]}
+                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-400 hover:text-red-900 transition-all duration-200">
+                  <Icon size={16} />
+                </a>
+              ))}
             </div>
           </div>
         </div>
-        
-        <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+
+        {/* Bottom beadwork divider */}
+        <div className="flex gap-1 justify-center mb-8">
+          {["bg-green-600","bg-white","bg-red-500","bg-yellow-400","bg-green-600","bg-white","bg-red-500","bg-yellow-400","bg-green-600","bg-white","bg-red-500"].map((c, i) => (
+            <span key={i} className={`inline-block w-3 h-3 rounded-full ${c} opacity-60`} />
+          ))}
+        </div>
+
+        <div className="text-center text-red-300/50 text-xs">
           <p>&copy; 2026 Maasai Cultural Heritage. All rights reserved.</p>
         </div>
       </div>
