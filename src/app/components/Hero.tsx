@@ -19,8 +19,7 @@ export function Hero() {
   }, []);
 
   const scrollToContent = () => {
-    const aboutSection = document.getElementById("about");
-    aboutSection?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("explore")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const images = [

@@ -1,0 +1,32 @@
+import { PageShell, RailAnchor } from "../components/layout/PageShell";
+import { VillageTour } from "../components/VillageTour";
+import { VideoSection } from "../components/VideoSection";
+import { TraditionalGames } from "../components/TraditionalGames";
+import { InteractiveMap } from "../components/InteractiveMap";
+import { Workshops } from "../components/Workshops";
+
+const sections = [
+  { id: "village-tour", label: "Village Tour" },
+  { id: "video", label: "Watch" },
+  { id: "games", label: "Games & Sports" },
+  { id: "map", label: "Where We Live" },
+  { id: "workshops", label: "Workshops" },
+];
+
+export function ExperiencePage() {
+  return (
+    <PageShell
+      eyebrow="Chapter Two"
+      title="Experience"
+      description="Walk through an enkang, watch the adumu, try the games, and find us on the map."
+      gradient="from-amber-700 via-orange-700 to-yellow-600"
+      sections={sections}
+    >
+      <VillageTour />
+      <RailAnchor id="video"><VideoSection /></RailAnchor>
+      <TraditionalGames />
+      <RailAnchor id="map"><InteractiveMap /></RailAnchor>
+      <Workshops />
+    </PageShell>
+  );
+}

@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
+import { Link } from "react-router";
 
 export function Footer() {
   return (
@@ -15,20 +16,20 @@ export function Footer() {
           <div>
             <h4 className="text-lg mb-4">Quick Links</h4>
             <ul className="space-y-2 text-gray-400">
-              <li><a href="#about" className="hover:text-white transition-colors">About</a></li>
-              <li><a href="#culture" className="hover:text-white transition-colors">Culture</a></li>
-              <li><a href="#lifestyle" className="hover:text-white transition-colors">Lifestyle</a></li>
-              <li><a href="#gallery" className="hover:text-white transition-colors">Gallery</a></li>
+              <li><Link to="/culture" className="hover:text-white transition-colors">Culture &amp; History</Link></li>
+              <li><Link to="/experience" className="hover:text-white transition-colors">Experience</Link></li>
+              <li><Link to="/learn" className="hover:text-white transition-colors">Learn</Link></li>
+              <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
             </ul>
           </div>
           
           <div>
             <h4 className="text-lg mb-4">Resources</h4>
             <ul className="space-y-2 text-gray-400">
-              <li><a href="#" className="hover:text-white transition-colors">Cultural Tours</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Support Communities</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Educational Programs</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
+              <li><Link to="/visit" className="hover:text-white transition-colors">Cultural Tours</Link></li>
+              <li><Link to="/community#support" className="hover:text-white transition-colors">Support Communities</Link></li>
+              <li><Link to="/experience#workshops" className="hover:text-white transition-colors">Educational Programs</Link></li>
+              <li><Link to="/shop" className="hover:text-white transition-colors">Shop</Link></li>
             </ul>
           </div>
           

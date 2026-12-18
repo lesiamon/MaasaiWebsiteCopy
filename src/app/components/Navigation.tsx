@@ -1,6 +1,7 @@
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Link, useLocation } from "react-router";
 
 interface Props {
   darkMode: boolean;
@@ -10,17 +11,17 @@ interface Props {
 export function Navigation({ darkMode, onToggleDark }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
   const navItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Culture", href: "#culture" },
-    { label: "Village Tour", href: "#village-tour" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Shop", href: "#beadwork" },
-    { label: "Learn", href: "#language" },
-    { label: "Support", href: "#support" },
-    { label: "Visit", href: "#visit" },
+    { label: "Home", to: "/" },
+    { label: "Culture", to: "/culture" },
+    { label: "Experience", to: "/experience" },
+    { label: "Gallery", to: "/gallery" },
+    { label: "Shop", to: "/shop" },
+    { label: "Learn", to: "/learn" },
+    { label: "Community", to: "/community" },
+    { label: "Visit", to: "/visit" },
   ];
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
   const hoverColor = darkMode ? "hover:text-orange-400" : "hover:text-red-600";
   const lineColor = darkMode ? "bg-orange-400" : "bg-red-600";
   const logoColor = darkMode ? "text-orange-400" : "text-red-600";
+  const activeColor = darkMode ? "text-orange-400" : "text-red-600";
 
   return (
     <motion.nav
@@ -47,23 +49,32 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <motion.div whileHover={{ scale: 1.05 }} className={`text-2xl cursor-pointer ${logoColor}`}>
-            Maasai
-          </motion.div>
+          <Link to="/">
+            <motion.div whileHover={{ scale: 1.05 }} className={`text-2xl cursor-pointer ${logoColor}`}>
+              Maasai
+            </motion.div>
+          </Link>
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center space-x-7">
-            {navItems.map((item) => (
-              <motion.a
-                key={item.href}
-                href={item.href}
-                whileHover={{ scale: 1.08 }}
-                className={`${textColor} ${hoverColor} transition-colors relative group text-sm`}
-              >
-                {item.label}
-                <span className={`absolute -bottom-0.5 left-0 w-0 h-0.5 ${lineColor} group-hover:w-full transition-all duration-300`} />
-              </motion.a>
-            ))}
+            {navItems.map((item) => {
+              const active = pathname === item.to;
+              return (
+                <Link key={item.to} to={item.to}>
+                  <motion.span
+                    whileHover={{ scale: 1.08 }}
+                    className={`inline-block ${active ? activeColor : textColor} ${hoverColor} transition-colors relative group text-sm`}
+                  >
+                    {item.label}
+                    <span
+                      className={`absolute -bottom-0.5 left-0 h-0.5 ${lineColor} transition-all duration-300 ${
+                        active ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
+                    />
+                  </motion.span>
+                </Link>
+              );
+            })}
 
             {/* Dark mode toggle */}
             <motion.button
@@ -120,17 +131,20 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
             >
               <div className="pb-4">
                 {navItems.map((item, i) => (
-                  <motion.a
-                    key={item.href}
+                  <motion.div
+                    key={item.to}
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: i * 0.06 }}
-                    href={item.href}
-                    className={`block py-2.5 ${textColor} ${hoverColor} transition-colors border-b ${darkMode ? "border-orange-900/30" : "border-gray-100"}`}
-                    onClick={() => setIsOpen(false)}
                   >
-                    {item.label}
-                  </motion.a>
+                    <Link
+                      to={item.to}
+                      className={`block py-2.5 ${pathname === item.to ? activeColor : textColor} ${hoverColor} transition-colors border-b ${darkMode ? "border-orange-900/30" : "border-gray-100"}`}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
