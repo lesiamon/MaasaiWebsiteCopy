@@ -19,112 +19,197 @@ export function Hero() {
   return (
     <div className="relative h-screen overflow-hidden">
       {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-red-900 via-orange-800 to-red-950"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-red-900 via-orange-900 to-red-950"></div>
 
-      {/* Decorative Images - Desktop Layout */}
+      {/* Large Immersive Images - Desktop */}
       <div className="absolute inset-0 hidden lg:block">
-        {/* Top Left */}
+        {/* Top Left - Large */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="absolute top-20 left-10 w-64 h-64 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/30 transform -rotate-3"
+          initial={{ opacity: 0, scale: 0.9, x: -100 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 1.2, delay: 0.2 }}
+          className="absolute top-0 left-0 w-[45%] h-[55%] overflow-hidden shadow-2xl"
+          style={{ clipPath: 'polygon(0 0, 100% 0, 85% 100%, 0 100%)' }}
         >
           <ImageWithFallback
             src={images[0].src}
             alt={images[0].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-black/20 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-transparent via-red-900/30 to-red-900/70"></div>
+          <div className="absolute bottom-8 left-8">
+            <p className="text-white text-2xl drop-shadow-lg">{images[0].label}</p>
+          </div>
         </motion.div>
 
-        {/* Top Right */}
+        {/* Top Right - Large */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="absolute top-32 right-10 w-56 h-56 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/30 transform rotate-3"
+          initial={{ opacity: 0, scale: 0.9, x: 100 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 1.2, delay: 0.3 }}
+          className="absolute top-0 right-0 w-[45%] h-[55%] overflow-hidden shadow-2xl"
+          style={{ clipPath: 'polygon(15% 0, 100% 0, 100% 100%, 0 100%)' }}
         >
           <ImageWithFallback
             src={images[1].src}
             alt={images[1].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-bl from-black/20 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-orange-900/30 to-orange-900/70"></div>
+          <div className="absolute bottom-8 right-8">
+            <p className="text-white text-2xl drop-shadow-lg">{images[1].label}</p>
+          </div>
         </motion.div>
 
-        {/* Bottom Left */}
+        {/* Bottom Left - Large */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="absolute bottom-32 left-20 w-60 h-60 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/30 transform rotate-2"
+          initial={{ opacity: 0, scale: 0.9, x: -100 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 1.2, delay: 0.4 }}
+          className="absolute bottom-0 left-0 w-[35%] h-[50%] overflow-hidden shadow-2xl"
+          style={{ clipPath: 'polygon(0 0, 100% 15%, 100% 100%, 0 100%)' }}
         >
           <ImageWithFallback
             src={images[2].src}
             alt={images[2].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-tr from-black/20 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-red-900/30 to-red-900/70"></div>
+          <div className="absolute top-8 left-8">
+            <p className="text-white text-2xl drop-shadow-lg">{images[2].label}</p>
+          </div>
         </motion.div>
 
-        {/* Bottom Right */}
+        {/* Bottom Center - Featured */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="absolute bottom-20 right-20 w-64 h-64 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/30 transform -rotate-2"
+          initial={{ opacity: 0, scale: 0.9, y: 100 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1.2, delay: 0.5 }}
+          className="absolute bottom-0 left-[35%] w-[30%] h-[50%] overflow-hidden shadow-2xl"
+          style={{ clipPath: 'polygon(10% 0, 90% 0, 100% 100%, 0 100%)' }}
+        >
+          <ImageWithFallback
+            src={images[4].src}
+            alt={images[4].label}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-orange-900/20 to-orange-900/60"></div>
+          <div className="absolute top-8 left-0 right-0 text-center">
+            <p className="text-white text-2xl drop-shadow-lg">{images[4].label}</p>
+          </div>
+        </motion.div>
+
+        {/* Bottom Right - Large */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9, x: 100 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 1.2, delay: 0.6 }}
+          className="absolute bottom-0 right-0 w-[35%] h-[50%] overflow-hidden shadow-2xl"
+          style={{ clipPath: 'polygon(0 15%, 100% 0, 100% 100%, 0 100%)' }}
         >
           <ImageWithFallback
             src={images[3].src}
             alt={images[3].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-tl from-black/20 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-tl from-transparent via-red-900/30 to-red-900/70"></div>
+          <div className="absolute top-8 right-8">
+            <p className="text-white text-2xl drop-shadow-lg">{images[3].label}</p>
+          </div>
         </motion.div>
       </div>
 
-      {/* Mobile Background - Single Featured Image */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        className="absolute inset-0 lg:hidden"
-      >
-        <ImageWithFallback
-          src={images[4].src}
-          alt={images[4].label}
-          className="w-full h-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80"></div>
-      </motion.div>
+      {/* Mobile - Full Screen Images Grid */}
+      <div className="absolute inset-0 lg:hidden grid grid-cols-2 grid-rows-3">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative overflow-hidden"
+        >
+          <ImageWithFallback
+            src={images[0].src}
+            alt={images[0].label}
+            className="w-full h-full object-cover opacity-70"
+          />
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="relative overflow-hidden"
+        >
+          <ImageWithFallback
+            src={images[1].src}
+            alt={images[1].label}
+            className="w-full h-full object-cover opacity-70"
+          />
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="relative overflow-hidden"
+        >
+          <ImageWithFallback
+            src={images[2].src}
+            alt={images[2].label}
+            className="w-full h-full object-cover opacity-70"
+          />
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="relative overflow-hidden"
+        >
+          <ImageWithFallback
+            src={images[3].src}
+            alt={images[3].label}
+            className="w-full h-full object-cover opacity-70"
+          />
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="relative overflow-hidden col-span-2"
+        >
+          <ImageWithFallback
+            src={images[4].src}
+            alt={images[4].label}
+            className="w-full h-full object-cover opacity-70"
+          />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black/80"></div>
+      </div>
 
       {/* Center Content */}
       <div className="relative h-full flex flex-col items-center justify-center text-white px-4 z-10">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-center max-w-4xl"
+          transition={{ duration: 1, delay: 0.8 }}
+          className="text-center max-w-4xl bg-black/40 backdrop-blur-md p-8 lg:p-12 rounded-3xl border border-white/20 shadow-2xl"
         >
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="text-5xl md:text-7xl lg:text-8xl mb-6"
+            transition={{ duration: 0.8, delay: 1 }}
+            className="text-5xl md:text-7xl lg:text-8xl mb-6 drop-shadow-2xl"
           >
             The Maasai People
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
+            transition={{ duration: 0.8, delay: 1.2 }}
             className="mb-8"
           >
-            <p className="text-xl md:text-3xl mb-4 text-orange-200">
+            <p className="text-xl md:text-3xl mb-4 text-orange-200 drop-shadow-lg">
               Guardians of East African Heritage
             </p>
-            <p className="text-base md:text-xl text-white/90 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-white/95 max-w-2xl mx-auto drop-shadow-lg">
               Discover the rich traditions, vibrant culture, and enduring spirit of the Maasai community
             </p>
           </motion.div>
@@ -132,7 +217,7 @@ export function Hero() {
           <motion.button
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
+            transition={{ duration: 0.8, delay: 1.4 }}
             whileHover={{ scale: 1.05, backgroundColor: "#dc2626" }}
             whileTap={{ scale: 0.95 }}
             onClick={scrollToContent}
@@ -140,56 +225,6 @@ export function Hero() {
           >
             Explore Our Culture
           </motion.button>
-        </motion.div>
-
-        {/* Featured Image Showcase - Desktop Bottom */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 0.8 }}
-          className="absolute bottom-24 left-1/2 transform -translate-x-1/2 hidden lg:block"
-        >
-          <div className="relative w-80 h-48 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/40">
-            <ImageWithFallback
-              src={images[4].src}
-              alt={images[4].label}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-            <div className="absolute bottom-4 left-0 right-0 text-center">
-              <p className="text-white text-lg">{images[4].label}</p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Mobile Gallery - Horizontal Scroll */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="absolute bottom-20 left-0 right-0 lg:hidden overflow-x-auto hide-scrollbar"
-        >
-          <div className="flex gap-4 px-4 pb-2">
-            {images.map((image, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.4 + index * 0.1, duration: 0.6 }}
-                className="flex-shrink-0 w-32 h-32 relative overflow-hidden rounded-xl shadow-xl border-3 border-white/40"
-              >
-                <ImageWithFallback
-                  src={image.src}
-                  alt={image.label}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                <div className="absolute bottom-2 left-2 right-2">
-                  <p className="text-white text-xs text-center">{image.label}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </motion.div>
 
         <motion.div
@@ -202,7 +237,7 @@ export function Hero() {
           className="absolute bottom-8 cursor-pointer"
           onClick={scrollToContent}
         >
-          <ChevronDown className="w-8 h-8 text-white" />
+          <ChevronDown className="w-8 h-8 text-white drop-shadow-lg" />
         </motion.div>
       </div>
     </div>
