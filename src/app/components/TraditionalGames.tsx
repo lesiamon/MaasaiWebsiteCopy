@@ -167,7 +167,7 @@ export function TraditionalGames() {
         </div>
 
         {/* Slide Panel */}
-        <div className="relative overflow-hidden rounded-3xl shadow-2xl min-h-[520px] bg-white">
+        <div className="relative overflow-hidden rounded-3xl shadow-2xl bg-white">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={active}
@@ -176,10 +176,10 @@ export function TraditionalGames() {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: direction * -80, opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="grid md:grid-cols-2 min-h-[520px]"
+              className="grid md:grid-cols-2 h-[520px]"
             >
               {/* Image side */}
-              <div className="relative h-72 md:h-auto">
+              <div className="relative h-64 md:h-full">
                 <ImageWithFallback
                   src={game.image}
                   alt={game.name}
@@ -197,7 +197,7 @@ export function TraditionalGames() {
               </div>
 
               {/* Content side */}
-              <div className="p-8 md:p-10 flex flex-col justify-between">
+              <div className="p-8 md:p-10 flex flex-col justify-between overflow-y-auto">
                 <div>
                   <div className={`inline-flex items-center gap-2 ${game.accent} rounded-full px-4 py-1.5 text-sm font-medium mb-6`}>
                     <Users className="w-4 h-4" />
