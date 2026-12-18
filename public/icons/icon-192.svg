@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c0392b"/>
+      <stop offset="100%" stop-color="#7b0e0e"/>
+    </radialGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="96" cy="96" r="96" fill="url(#bg)"/>
+  <!-- Maasai beadwork ring — outer -->
+  <circle cx="96" cy="96" r="82" fill="none" stroke="#f5c842" stroke-width="6"/>
+  <circle cx="96" cy="96" r="74" fill="none" stroke="#1a6b2e" stroke-width="6"/>
+  <circle cx="96" cy="96" r="66" fill="none" stroke="#e07a3b" stroke-width="4"/>
+  <!-- Stylised "M" for Maasai -->
+  <text x="96" y="115" font-family="Georgia, serif" font-size="72" font-weight="bold"
+        fill="#ffffff" text-anchor="middle" letter-spacing="-2">M</text>
+  <!-- Beadwork dots on outer ring -->
+  <circle cx="96"  cy="14"  r="5" fill="#f5c842"/>
+  <circle cx="154" cy="42"  r="5" fill="#1a6b2e"/>
+  <circle cx="178" cy="96"  r="5" fill="#f5c842"/>
+  <circle cx="154" cy="150" r="5" fill="#e07a3b"/>
+  <circle cx="96"  cy="178" r="5" fill="#f5c842"/>
+  <circle cx="38"  cy="150" r="5" fill="#1a6b2e"/>
+  <circle cx="14"  cy="96"  r="5" fill="#f5c842"/>
+  <circle cx="38"  cy="42"  r="5" fill="#e07a3b"/>
+</svg>

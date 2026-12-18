@@ -1,16 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Maasai Website</title>
-      <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-    </head>
+    <!-- Primary -->
+    <title>Maasai Cultural Heritage</title>
+    <meta name="description" content="Explore Maasai culture, traditions, language, music, beadwork, and the living heritage of East Africa's most iconic people." />
+    <meta name="keywords" content="Maasai, Kenya, Tanzania, culture, beadwork, Maa language, African heritage" />
+    <meta name="author" content="Maasai Cultural Heritage" />
 
-    <body>
-      <div id="root"></div>
-      <script type="module" src="/src/main.tsx"></script>
-    </body>
-  </html>
-  
+    <!-- Theme -->
+    <meta name="theme-color" content="#c0392b" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#7b0e0e" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/icons/icon-192.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.svg" />
+
+    <!-- Apple / iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Maasai" />
+    <link rel="apple-touch-icon" href="/icons/icon-512.svg" />
+    <!-- Splash screens for common iOS sizes -->
+    <meta name="apple-touch-fullscreen" content="yes" />
+
+    <!-- Microsoft / Windows tiles -->
+    <meta name="msapplication-TileColor" content="#c0392b" />
+    <meta name="msapplication-TileImage" content="/icons/icon-512.svg" />
+    <meta name="msapplication-config" content="none" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Maasai Cultural Heritage" />
+    <meta property="og:description" content="Explore Maasai culture, traditions, language, music, and beadwork." />
+    <meta property="og:image" content="/icons/icon-512.svg" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Maasai Cultural Heritage" />
+    <meta name="twitter:description" content="Explore Maasai culture, traditions, language, music, and beadwork." />
+    <meta name="twitter:image" content="/icons/icon-512.svg" />
+
+    <style>
+      html, body { height: 100%; margin: 0; }
+      #root { height: 100%; }
+      /* Prevent flash of unstyled dark content on iOS standalone */
+      @media (prefers-color-scheme: dark) {
+        html { background-color: #1a0e0a; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
