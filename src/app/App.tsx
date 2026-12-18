@@ -6,9 +6,11 @@ import { Culture } from "./components/Culture";
 import { Lifestyle } from "./components/Lifestyle";
 import { Timeline } from "./components/Timeline";
 import { Gallery } from "./components/Gallery";
+import { BeadworkShop } from "./components/BeadworkShop";
 import { VideoSection } from "./components/VideoSection";
 import { InteractiveMap } from "./components/InteractiveMap";
 import { Testimonials } from "./components/Testimonials";
+import { BookShop } from "./components/BookShop";
 import { Newsletter } from "./components/Newsletter";
 import { Visit } from "./components/Visit";
 import { Footer } from "./components/Footer";
@@ -29,8 +31,10 @@ export default function App() {
         <Lifestyle />
         <VideoSection />
         <Gallery />
+        <BeadworkShop />
         <InteractiveMap />
         <Testimonials />
+        <BookShop />
         <Newsletter />
         <Visit />
       </main>
