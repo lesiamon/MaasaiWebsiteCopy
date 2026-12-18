@@ -19,7 +19,7 @@ const games = [
     icon: Zap,
     color: "from-red-600 to-red-800",
     accent: "bg-red-100 text-red-700",
-    image: "https://images.unsplash.com/photo-1612531822811-4a3e8e5e9bfe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+    image: "https://images.unsplash.com/photo-1533645782036-997947a9d529?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxNYWFzYWklMjB3YXJyaW9yJTIwanVtcGluZyUyMGFkdW11JTIwZGFuY2V8ZW58MXx8fHwxNzgxMjU1NDc0fDA&ixlib=rb-4.1.0&q=80&w=1080"
   },
   {
     name: "Enkeshui",
