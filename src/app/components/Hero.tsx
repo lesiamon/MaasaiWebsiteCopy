@@ -2,6 +2,12 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 
+import happylady from "../../imports/happylady.jpg";
+import herograndpa from "../../imports/herograndpa.jpg";
+import herograndma from "../../imports/herograndma.jpg";
+import mumandchild from "../../imports/mumandchild.jpg";
+import circlehands from "../../imports/circlehands.jpg";
+
 export function Hero() {
   const scrollToContent = () => {
     const aboutSection = document.getElementById("about");
@@ -9,11 +15,11 @@ export function Hero() {
   };
 
   const images = [
-    { src: "/src/imports/happylady.jpg", label: "Joy & Pride" },
-    { src: "/src/imports/herograndpa.jpg", label: "Vibrant Spirit" },
-    { src: "/src/imports/herograndma.jpg", label: "Wisdom & Grace" },
-    { src: "/src/imports/mumandchild.jpg", label: "Tradition" },
-    { src: "/src/imports/circlehands.jpg", label: "Unity" }
+    { src: happylady, label: "Joy & Pride" },
+    { src: herograndpa, label: "Vibrant Spirit" },
+    { src: herograndma, label: "Wisdom & Grace" },
+    { src: mumandchild, label: "Tradition" },
+    { src: circlehands, label: "Unity" }
   ];
 
   return (
