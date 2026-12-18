@@ -205,7 +205,7 @@ export function VillageTour() {
               <div className="grid md:grid-cols-2 gap-4">
                 {tourStops[currentStop].details.map((detail, index) => (
                   <motion.div
-                    key={index}
+                    key={`${currentStop}-detail-${index}`}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}

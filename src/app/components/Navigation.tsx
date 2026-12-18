@@ -7,25 +7,25 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
 
   const navItems = [
-    "Home", 
-    "About", 
-    "Culture", 
-    "Cattle",
-    "Village Tour",
-    "Games",
-    "Gallery", 
-    "Beadwork", 
-    "Language",
-    "Music",
-    "Calendar",
-    "Stories",
-    "Books", 
-    "Recipes",
-    "Workshops",
-    "Support",
-    "Photo Contest",
-    "FAQ",
-    "Visit"
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Culture", href: "#culture" },
+    { label: "Cattle", href: "#cattle" },
+    { label: "Village Tour", href: "#village-tour" },
+    { label: "Games", href: "#games" },
+    { label: "Gallery", href: "#gallery" },
+    { label: "Beadwork", href: "#beadwork" },
+    { label: "Language", href: "#language" },
+    { label: "Music", href: "#music" },
+    { label: "Calendar", href: "#calendar" },
+    { label: "Stories", href: "#stories" },
+    { label: "Books", href: "#books" },
+    { label: "Recipes", href: "#recipes" },
+    { label: "Workshops", href: "#workshops" },
+    { label: "Support", href: "#support" },
+    { label: "Photos", href: "#photo-contest" },
+    { label: "FAQ", href: "#faq" },
+    { label: "Visit", href: "#visit" }
   ];
 
   useEffect(() => {
@@ -59,12 +59,12 @@ export function Navigation() {
           <div className="hidden md:flex space-x-8">
             {navItems.map((item) => (
               <motion.a
-                key={item}
-                href={`#${item.toLowerCase()}`}
+                key={item.href}
+                href={item.href}
                 whileHover={{ scale: 1.1, color: "#dc2626" }}
                 className="text-gray-700 hover:text-red-600 transition-colors relative group"
               >
-                {item}
+                {item.label}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></span>
               </motion.a>
             ))}
@@ -93,15 +93,15 @@ export function Navigation() {
               <div className="pb-4">
                 {navItems.map((item, index) => (
                   <motion.a
-                    key={item}
+                    key={item.href}
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: index * 0.1 }}
-                    href={`#${item.toLowerCase()}`}
+                    href={item.href}
                     className="block py-2 text-gray-700 hover:text-red-600 transition-colors"
                     onClick={() => setIsOpen(false)}
                   >
-                    {item}
+                    {item.label}
                   </motion.a>
                 ))}
               </div>
