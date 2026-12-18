@@ -67,7 +67,7 @@ function AnimatedStat({ end, duration, label, suffix = "" }: StatProps) {
 
 export function Stats() {
   return (
-    <section className="py-20 px-4 bg-gray-900 text-white">
+    <section className="py-20 px-4 bg-gradient-to-r from-red-700 via-orange-600 to-amber-500 text-white">
       <div className="max-w-7xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

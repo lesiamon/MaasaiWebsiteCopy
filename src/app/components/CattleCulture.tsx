@@ -59,7 +59,7 @@ export function CattleCulture() {
   const cattleVideo = new URL("../../imports/cattle.mp4", import.meta.url).href;
 
   return (
-    <section id="cattle" className="py-20 px-4 bg-gradient-to-br from-green-50 via-yellow-50 to-orange-50">
+    <section id="cattle" className="py-20 px-4 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -207,7 +207,7 @@ export function CattleCulture() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-2xl p-8 md:p-12"
+          className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white rounded-2xl p-8 md:p-12"
         >
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>

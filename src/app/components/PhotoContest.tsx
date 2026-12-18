@@ -145,7 +145,7 @@ export function PhotoContest() {
   };
 
   return (
-    <section id="photo-contest" className="py-20 px-4 bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50">
+    <section id="photo-contest" className="py-20 px-4 bg-gradient-to-br from-violet-50 via-purple-50 to-fuchsia-50">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -184,7 +184,7 @@ export function PhotoContest() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-2xl p-8 mb-12"
+          className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white rounded-2xl p-8 mb-12"
         >
           <div className="grid md:grid-cols-3 gap-6 text-center">
             <div>

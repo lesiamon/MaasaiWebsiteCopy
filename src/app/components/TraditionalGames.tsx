@@ -17,7 +17,7 @@ const games = [
     ],
     significance: "Displays warrior prowess and attracts potential marriage partners",
     icon: Zap,
-    color: "from-red-600 to-red-800",
+    color: "from-red-600 via-rose-700 to-red-900",
     accent: "bg-red-100 text-red-700",
     image: "https://images.unsplash.com/photo-1533645782036-997947a9d529?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxNYWFzYWklMjB3YXJyaW9yJTIwanVtcGluZyUyMGFkdW11JTIwZGFuY2V8ZW58MXx8fHwxNzgxMjU1NDc0fDA&ixlib=rb-4.1.0&q=80&w=1080"
   },
@@ -34,7 +34,7 @@ const games = [
     ],
     significance: "Essential skill for protecting cattle and hunting prey",
     icon: Target,
-    color: "from-orange-600 to-red-700",
+    color: "from-orange-500 via-amber-600 to-orange-700",
     accent: "bg-orange-100 text-orange-700",
     image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
   },
@@ -51,7 +51,7 @@ const games = [
     ],
     significance: "Practical skill for herding and self-defense",
     icon: Target,
-    color: "from-amber-600 to-orange-700",
+    color: "from-yellow-500 via-amber-600 to-orange-600",
     accent: "bg-amber-100 text-amber-700",
     image: "https://images.unsplash.com/photo-1579389083046-e3df9c2b3325?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
   },
@@ -68,7 +68,7 @@ const games = [
     ],
     significance: "Builds warrior bonds and demonstrates physical prowess",
     icon: Users,
-    color: "from-red-700 to-rose-800",
+    color: "from-purple-700 via-red-700 to-rose-800",
     accent: "bg-rose-100 text-rose-700",
     image: "https://images.unsplash.com/photo-1504025468847-0e438279542c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
   },
@@ -85,7 +85,7 @@ const games = [
     ],
     significance: "Develops essential herding skills from a young age",
     icon: Trophy,
-    color: "from-yellow-600 to-amber-700",
+    color: "from-emerald-600 via-teal-600 to-cyan-700",
     accent: "bg-yellow-100 text-yellow-700",
     image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
   },
@@ -102,7 +102,7 @@ const games = [
     ],
     significance: "Hunting preparation and predator defense skill-building",
     icon: Target,
-    color: "from-orange-500 to-red-600",
+    color: "from-blue-600 via-indigo-600 to-purple-700",
     accent: "bg-orange-100 text-orange-700",
     image: "https://images.unsplash.com/photo-1714327677109-ebb5595fef47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
   }

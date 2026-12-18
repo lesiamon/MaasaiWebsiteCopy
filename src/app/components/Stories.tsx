@@ -81,7 +81,7 @@ export function Stories() {
     : stories.filter(s => s.category === selectedCategory);
 
   return (
-    <section id="stories" className="py-20 px-4 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+    <section id="stories" className="py-20 px-4 bg-gradient-to-br from-rose-50 via-pink-50 to-fuchsia-50">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -195,7 +195,7 @@ export function Stories() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-2xl p-8 md:p-12"
+          className="bg-gradient-to-r from-rose-600 via-pink-600 to-fuchsia-600 text-white rounded-2xl p-8 md:p-12"
         >
           <h3 className="text-3xl mb-4 text-center">Oral Tradition Lives On</h3>
           <p className="text-xl text-white/90 text-center max-w-3xl mx-auto">

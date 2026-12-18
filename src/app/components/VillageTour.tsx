@@ -99,7 +99,7 @@ export function VillageTour() {
   };
 
   return (
-    <section id="village-tour" className="py-20 px-4 bg-gradient-to-br from-amber-50 via-orange-50 to-red-50">
+    <section id="village-tour" className="py-20 px-4 bg-gradient-to-br from-amber-50 via-yellow-50 to-lime-50">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -197,7 +197,7 @@ export function VillageTour() {
             </div>
 
             {/* Details Section */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-white">
+            <div className="p-8 bg-gradient-to-br from-amber-50 to-yellow-50">
               <h4 className="text-2xl mb-4 flex items-center gap-2">
                 <Move className="w-6 h-6 text-red-600" />
                 Key Features
@@ -277,7 +277,7 @@ export function VillageTour() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-2xl p-8 text-center"
+          className="mt-12 bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white rounded-2xl p-8 text-center"
         >
           <h3 className="text-3xl mb-4">Visit in Person!</h3>
           <p className="text-xl text-white/90 mb-6">

@@ -120,7 +120,7 @@ export function BookShop() {
   };
 
   return (
-    <section id="books" className="py-20 px-4 bg-gradient-to-br from-orange-50 via-white to-red-50">
+    <section id="books" className="py-20 px-4 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -293,7 +293,7 @@ export function BookShop() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 text-center bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-2xl p-8 md:p-12"
+          className="mt-16 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white rounded-2xl p-8 md:p-12"
         >
           <h3 className="text-3xl mb-4">All Proceeds Support Maasai Communities</h3>
           <p className="text-xl mb-6 text-white/90">

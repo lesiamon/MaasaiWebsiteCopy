@@ -3,7 +3,7 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 
 export function Visit() {
   return (
-    <section id="visit" className="py-20 px-4 bg-white">
+    <section id="visit" className="py-20 px-4 bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl md:text-5xl text-center mb-16 text-gray-900">
           Visit & Experience

@@ -25,7 +25,7 @@ export function Lifestyle() {
   ];
 
   return (
-    <section id="lifestyle" className="py-20 px-4 bg-white">
+    <section id="lifestyle" className="py-20 px-4 bg-gradient-to-br from-cyan-50 via-sky-50 to-blue-50">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl md:text-5xl text-center mb-16 text-gray-900">
           Maasai Lifestyle

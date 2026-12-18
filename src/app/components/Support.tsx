@@ -102,7 +102,7 @@ export function Support() {
   };
 
   return (
-    <section id="support" className="py-20 px-4 bg-gradient-to-br from-green-50 via-blue-50 to-purple-50">
+    <section id="support" className="py-20 px-4 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

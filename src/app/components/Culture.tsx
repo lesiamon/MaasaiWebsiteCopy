@@ -23,7 +23,7 @@ export function Culture() {
   ];
 
   return (
-    <section id="culture" className="py-20 px-4 bg-gray-50">
+    <section id="culture" className="py-20 px-4 bg-gradient-to-br from-red-50 via-orange-50 to-amber-50">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl md:text-5xl text-center mb-16 text-gray-900">
           Culture & Traditions

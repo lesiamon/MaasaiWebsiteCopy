@@ -15,7 +15,7 @@ export function Newsletter() {
   };
 
   return (
-    <section className="py-20 px-4 bg-gradient-to-r from-red-600 to-orange-600 text-white">
+    <section className="py-20 px-4 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 text-white">
       <div className="max-w-4xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

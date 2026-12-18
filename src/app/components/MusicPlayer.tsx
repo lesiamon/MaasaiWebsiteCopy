@@ -113,7 +113,7 @@ export function MusicPlayer() {
   };
 
   return (
-    <section id="music" className="py-20 px-4 bg-gradient-to-br from-purple-50 via-pink-50 to-red-50">
+    <section id="music" className="py-20 px-4 bg-gradient-to-br from-purple-50 via-fuchsia-50 to-pink-50">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -143,7 +143,7 @@ export function MusicPlayer() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-br from-red-600 to-orange-600 rounded-2xl p-8 mb-12 shadow-2xl"
+          className="bg-gradient-to-br from-purple-600 via-pink-600 to-red-500 rounded-2xl p-8 mb-12 shadow-2xl"
         >
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <motion.div

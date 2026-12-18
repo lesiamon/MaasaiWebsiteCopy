@@ -45,7 +45,7 @@ export function InteractiveMap() {
         </motion.h2>
         
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="relative bg-gradient-to-br from-red-900 to-orange-900 rounded-2xl p-8 h-96 overflow-hidden">
+          <div className="relative bg-gradient-to-br from-teal-900 to-emerald-900 rounded-2xl p-8 h-96 overflow-hidden">
             <div className="absolute inset-0 opacity-10">
               {/* Decorative background pattern */}
               <div className="absolute top-1/4 left-1/4 w-32 h-32 border-2 border-white rounded-full"></div>
