@@ -1,0 +1,28 @@
+import { ImageWithFallback } from "./figma/ImageWithFallback";
+
+export function Hero() {
+  return (
+    <div className="relative h-screen">
+      <div className="absolute inset-0">
+        <ImageWithFallback
+          src="https://images.unsplash.com/photo-1601419939044-6080a1b9b446?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9yJTIwYWZyaWNhfGVufDF8fHx8MTc3MTQwNDc0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+          alt="Maasai Warrior"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/50"></div>
+      </div>
+      
+      <div className="relative h-full flex flex-col items-center justify-center text-white px-4">
+        <h1 className="text-5xl md:text-7xl mb-6 text-center">
+          The Maasai People
+        </h1>
+        <p className="text-xl md:text-2xl mb-8 text-center max-w-2xl">
+          Guardians of East African Heritage
+        </p>
+        <button className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg transition-colors">
+          Explore Our Culture
+        </button>
+      </div>
+    </div>
+  );
+}

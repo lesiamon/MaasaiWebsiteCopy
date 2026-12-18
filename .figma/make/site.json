@@ -1,0 +1,10 @@
+{
+  "description": "Explore the rich culture and heritage of the Maasai community through engaging content, resources, and interactive features tailored for visitors and enthusiasts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
