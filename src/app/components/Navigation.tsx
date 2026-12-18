@@ -10,21 +10,11 @@ export function Navigation() {
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
     { label: "Culture", href: "#culture" },
-    { label: "Cattle", href: "#cattle" },
     { label: "Village Tour", href: "#village-tour" },
-    { label: "Games", href: "#games" },
     { label: "Gallery", href: "#gallery" },
-    { label: "Beadwork", href: "#beadwork" },
-    { label: "Language", href: "#language" },
-    { label: "Music", href: "#music" },
-    { label: "Calendar", href: "#calendar" },
-    { label: "Stories", href: "#stories" },
-    { label: "Books", href: "#books" },
-    { label: "Recipes", href: "#recipes" },
-    { label: "Workshops", href: "#workshops" },
+    { label: "Shop", href: "#beadwork" },
+    { label: "Learn", href: "#language" },
     { label: "Support", href: "#support" },
-    { label: "Photos", href: "#photo-contest" },
-    { label: "FAQ", href: "#faq" },
     { label: "Visit", href: "#visit" }
   ];
 
