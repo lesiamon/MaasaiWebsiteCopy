@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
@@ -9,6 +10,14 @@ import mumandchild from "../../imports/mumandchild.jpg";
 import circlehands from "../../imports/circlehands.jpg";
 
 export function Hero() {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const scrollToContent = () => {
     const aboutSection = document.getElementById("about");
     aboutSection?.scrollIntoView({ behavior: "smooth" });
@@ -28,7 +37,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-br from-red-900 via-orange-900 to-red-950"></div>
 
       {/* Large Immersive Images - Desktop */}
-      <div className="absolute inset-0 hidden lg:block">
+      <div className="absolute inset-0 hidden lg:block" style={{ transform: `translateY(${scrollY * 0.35}px)` }}>
         {/* Top Left - Large */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, x: -100 }}
