@@ -328,11 +328,11 @@ export function BeadworkShop() {
                       <div
                         key={i}
                         className="w-4 h-4 rounded-full border-2 border-white shadow"
-                        style={{
-                          backgroundColor: color.toLowerCase() === 'rainbow' 
-                            ? 'linear-gradient(to right, red, orange, yellow, green, blue, purple)'
-                            : color.toLowerCase()
-                        }}
+                        style={
+                          color.toLowerCase() === 'rainbow'
+                            ? { backgroundImage: 'linear-gradient(to right, red, orange, yellow, green, blue, purple)' }
+                            : { backgroundColor: color.toLowerCase() }
+                        }
                         title={color}
                       ></div>
                     ))}
