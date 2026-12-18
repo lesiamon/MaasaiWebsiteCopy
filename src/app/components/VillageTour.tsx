@@ -135,7 +135,7 @@ export function VillageTour() {
             {/* Image */}
             <div className="relative h-[500px] overflow-hidden">
               <motion.div
-                key={currentStop}
+                key={`image-${currentStop}`}
                 initial={{ opacity: 0, x: 100 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -100 }}
@@ -182,7 +182,7 @@ export function VillageTour() {
 
               {/* Stop Info Overlay */}
               <motion.div
-                key={currentStop}
+                key={`info-${currentStop}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="absolute bottom-0 left-0 right-0 p-8 text-white"
