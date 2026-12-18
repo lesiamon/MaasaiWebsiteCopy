@@ -10,21 +10,21 @@ export function Testimonials() {
     {
       name: "Sarah Johnson",
       role: "Cultural Researcher",
-      image: "https://images.unsplash.com/photo-1723922969507-5285cff3d8a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwd29tYW4lMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MXx8fHwxNzcxMzcwODMyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: "https://images.unsplash.com/photo-1668752741330-8adc5cef7485?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwd29tYW4lMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwxfHx8fDE3NzMwMzc2ODN8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       text: "Experiencing Maasai culture firsthand was transformative. The warmth, wisdom, and rich traditions of the Maasai people left an indelible mark on my understanding of community and heritage.",
       rating: 5
     },
     {
       name: "Ole Sankale",
       role: "Maasai Elder",
-      image: "https://images.unsplash.com/photo-1602138038255-fd72c20ab750?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBlbGRlciUyMHdpc2UlMjBtYW58ZW58MXx8fHwxNzcxNDA1MjcyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: "https://images.unsplash.com/photo-1602138038255-fd72c20ab750?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBlbGRlciUyMHdpc2V8ZW58MXx8fHwxNzczMDc5NjcwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       text: "Our culture is our identity. It connects us to our ancestors and guides us forward. Sharing our traditions with the world helps preserve them for future generations.",
       rating: 5
     },
     {
       name: "Michael Chen",
       role: "Travel Photographer",
-      image: "https://images.unsplash.com/photo-1601419939044-6080a1b9b446?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9yJTIwYWZyaWNhfGVufDF8fHx8MTc3MTQwNDc0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: "https://images.unsplash.com/photo-1625669981647-dc396c990a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhc2lhbiUyMG1hbiUyMHBob3RvZ3JhcGhlcnxlbnwxfHx8fDE3NzMwNzk2NzB8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       text: "The vibrant colors, the powerful ceremonies, and the genuine hospitality made this one of the most memorable experiences of my career. Truly remarkable people.",
       rating: 5
     }
