@@ -4,30 +4,12 @@ import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, Images } from "lucide-react";
 
 const images = [
-  {
-    url: "https://images.unsplash.com/photo-1769877819885-ba5c85cd00ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9ycyUyMGdyb3VwfGVufDF8fHx8MTc3MjQ2NzA3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-    alt: "Maasai Warriors"
-  },
-  {
-    url: "https://images.unsplash.com/flagged/photo-1559155359-ad9116adc821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3b21lbiUyMGNvbG9yZnVsfGVufDF8fHx8MTc3MzA3OTYzOHww&ixlib=rb-4.1.0&q=80&w=1080",
-    alt: "Maasai Women"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1585532280453-56497fa88bbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBqZXdlbHJ5fGVufDF8fHx8MTc3MzA3OTYzOHww&ixlib=rb-4.1.0&q=80&w=1080",
-    alt: "Maasai Beadwork"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1709427327748-a6ebaf65a691?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB2aWxsYWdlJTIwa2VueWF8ZW58MXx8fHwxNzcyNDY2ODUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-    alt: "Maasai Village"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1578818950430-874512b66a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9ycyUyMGp1bXBpbmd8ZW58MXx8fHwxNzczMDc5NjM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    alt: "Maasai Jumping Dance"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1735837893073-fef13dedc842?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBsYW5kc2NhcGUlMjBrZW55YXxlbnwxfHx8fDE3NzMwNzk2Mzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    alt: "Maasai Landscape"
-  }
+  { src: new URL("../../imports/mumandchild.jpg", import.meta.url).href, alt: "Maasai Woman and Child" },
+  { src: new URL("../../imports/villagesunset.jpg", import.meta.url).href, alt: "Maasai Village Sunset" },
+  { src: new URL("../../imports/warrior.jpg", import.meta.url).href, alt: "Maasai Warrior" },
+  { src: new URL("../../imports/villageroundboma.jpg", import.meta.url).href, alt: "Maasai Village Round Boma" },
+  { src: new URL("../../imports/oldman.jpg", import.meta.url).href, alt: "Maasai Elder" },
+  { src: new URL("../../imports/middleofvillage.jpg", import.meta.url).href, alt: "Heart of the Village" },
 ];
 
 export function Gallery() {
@@ -39,13 +21,8 @@ export function Gallery() {
     setActive(index);
   }
 
-  function prev() {
-    goTo((active - 1 + images.length) % images.length);
-  }
-
-  function next() {
-    goTo((active + 1) % images.length);
-  }
+  function prev() { goTo((active - 1 + images.length) % images.length); }
+  function next() { goTo((active + 1) % images.length); }
 
   return (
     <section id="gallery" className="py-20 px-4 bg-gray-50">
@@ -76,7 +53,7 @@ export function Gallery() {
               className="absolute inset-0"
             >
               <ImageWithFallback
-                src={images[active].url}
+                src={images[active].src}
                 alt={images[active].alt}
                 className="w-full h-full object-cover"
               />
@@ -92,21 +69,13 @@ export function Gallery() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Arrows */}
-          <button
-            onClick={prev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white rounded-full p-3 transition-all"
-          >
+          <button onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white rounded-full p-3 transition-all">
             <ChevronLeft className="w-6 h-6" />
           </button>
-          <button
-            onClick={next}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white rounded-full p-3 transition-all"
-          >
+          <button onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white rounded-full p-3 transition-all">
             <ChevronRight className="w-6 h-6" />
           </button>
 
-          {/* Counter */}
           <div className="absolute top-4 right-6 bg-black/40 backdrop-blur-sm text-white text-sm px-3 py-1 rounded-full">
             {active + 1} / {images.length}
           </div>
@@ -119,16 +88,10 @@ export function Gallery() {
               key={i}
               onClick={() => goTo(i)}
               className={`flex-shrink-0 rounded-xl overflow-hidden transition-all duration-300 ${
-                active === i
-                  ? "ring-4 ring-red-500 scale-105 shadow-lg"
-                  : "opacity-60 hover:opacity-90"
+                active === i ? "ring-4 ring-red-500 scale-105 shadow-lg" : "opacity-60 hover:opacity-90"
               }`}
             >
-              <ImageWithFallback
-                src={img.url}
-                alt={img.alt}
-                className="w-20 h-14 object-cover"
-              />
+              <ImageWithFallback src={img.src} alt={img.alt} className="w-20 h-14 object-cover" />
             </button>
           ))}
         </div>

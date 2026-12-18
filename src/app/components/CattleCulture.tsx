@@ -56,6 +56,8 @@ export function CattleCulture() {
     }
   ];
 
+  const cattleVideo = new URL("../../imports/cattle.mp4", import.meta.url).href;
+
   return (
     <section id="cattle" className="py-20 px-4 bg-gradient-to-br from-green-50 via-yellow-50 to-orange-50">
       <div className="max-w-7xl mx-auto">
@@ -89,9 +91,14 @@ export function CattleCulture() {
           viewport={{ once: true }}
           className="relative h-[500px] rounded-2xl overflow-hidden mb-12 shadow-2xl"
         >
-          <ImageWithFallback
-            src="https://images.unsplash.com/photo-1647079926511-a547a24b0e98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjYXR0bGUlMjBoZXJkaW5nfGVufDF8fHx8MTc3MTU3NjYwMHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-            alt="Maasai Cattle"
+          <video
+            src={cattleVideo}
+            controls
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>

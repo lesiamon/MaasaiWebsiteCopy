@@ -117,15 +117,8 @@ export function TraditionalGames() {
     setActive(index);
   }
 
-  function prev() {
-    const next = (active - 1 + games.length) % games.length;
-    goTo(next);
-  }
-
-  function next() {
-    const n = (active + 1) % games.length;
-    goTo(n);
-  }
+  function prev() { goTo((active - 1 + games.length) % games.length); }
+  function next() { goTo((active + 1) % games.length); }
 
   const game = games[active];
   const Icon = game.icon;
@@ -133,7 +126,6 @@ export function TraditionalGames() {
   return (
     <section id="games" className="py-20 px-4 bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -149,8 +141,8 @@ export function TraditionalGames() {
           </p>
         </motion.div>
 
-        {/* Sliding Tab Bar */}
-        <div className="flex overflow-x-auto gap-2 pb-3 mb-8 scrollbar-hide justify-start md:justify-center">
+        {/* Tab bar */}
+        <div className="flex overflow-x-auto gap-2 pb-3 mb-8 justify-start md:justify-center">
           {games.map((g, i) => (
             <button
               key={i}
@@ -166,7 +158,7 @@ export function TraditionalGames() {
           ))}
         </div>
 
-        {/* Slide Panel */}
+        {/* Slide panel */}
         <div className="relative overflow-hidden rounded-3xl shadow-2xl bg-white">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -226,20 +218,13 @@ export function TraditionalGames() {
                   </div>
                 </div>
 
-                {/* Navigation arrows */}
                 <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100">
                   <span className="text-sm text-gray-400">{active + 1} / {games.length}</span>
                   <div className="flex gap-2">
-                    <button
-                      onClick={prev}
-                      className="p-2.5 rounded-full border border-gray-200 hover:bg-red-50 hover:border-red-300 transition-colors"
-                    >
+                    <button onClick={prev} className="p-2.5 rounded-full border border-gray-200 hover:bg-red-50 hover:border-red-300 transition-colors">
                       <ChevronLeft className="w-5 h-5 text-gray-600" />
                     </button>
-                    <button
-                      onClick={next}
-                      className="p-2.5 rounded-full border border-gray-200 hover:bg-red-50 hover:border-red-300 transition-colors"
-                    >
+                    <button onClick={next} className="p-2.5 rounded-full border border-gray-200 hover:bg-red-50 hover:border-red-300 transition-colors">
                       <ChevronRight className="w-5 h-5 text-gray-600" />
                     </button>
                   </div>

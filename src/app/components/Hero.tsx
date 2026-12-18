@@ -1,11 +1,6 @@
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import img1 from "../../imports/istockphoto-1268056856-612x612.jpg";
-import img2 from "../../imports/istockphoto-2083578281-612x612.jpg";
-import img3 from "../../imports/istockphoto-467281455-612x612.jpg";
-import img4 from "../../imports/istockphoto-1177294165-612x612.jpg";
-import img5 from "../../imports/istockphoto-2142620891-612x612.jpg";
 
 export function Hero() {
   const scrollToContent = () => {
@@ -14,11 +9,11 @@ export function Hero() {
   };
 
   const images = [
-    { src: img1, label: "Joy & Pride" },
-    { src: img2, label: "Vibrant Spirit" },
-    { src: img3, label: "Wisdom & Grace" },
-    { src: img4, label: "Tradition" },
-    { src: img5, label: "Unity" }
+    { src: "/src/imports/happylady.jpg", label: "Joy & Pride" },
+    { src: "/src/imports/herograndpa.jpg", label: "Vibrant Spirit" },
+    { src: "/src/imports/herograndma.jpg", label: "Wisdom & Grace" },
+    { src: "/src/imports/mumandchild.jpg", label: "Tradition" },
+    { src: "/src/imports/circlehands.jpg", label: "Unity" }
   ];
 
   return (

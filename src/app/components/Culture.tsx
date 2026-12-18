@@ -1,5 +1,8 @@
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
+const warriorImage = new URL("../../imports/warrior.jpg", import.meta.url).href;
+const beadworkImage = new URL("../../imports/beadwork.webp", import.meta.url).href;
+
 export function Culture() {
   const traditions = [
     {
@@ -10,12 +13,12 @@ export function Culture() {
     {
       title: "Warrior Culture",
       description: "Young Maasai men undergo warrior training and are known for their jumping dance called 'Adumu'. This demonstrates strength and manhood.",
-      image: "https://images.unsplash.com/photo-1768700848350-2b7ddd76dcd9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjdWx0dXJlJTIwZGFuY2V8ZW58MXx8fHwxNzcxNDA0NzQ5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: warriorImage
     },
     {
       title: "Beadwork Art",
       description: "Maasai women create stunning beaded jewelry with symbolic colors. Each color represents specific meanings: red for bravery, blue for energy, white for purity.",
-      image: "https://images.unsplash.com/photo-1760761038705-e328fbc18cec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBqZXdlbHJ5JTIwYmVhZHdvcmt8ZW58MXx8fHwxNzcxNDA0NzQ4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: beadworkImage
     }
   ];
 
