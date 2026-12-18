@@ -252,7 +252,8 @@ export function BeadworkShop() {
         {!ready ? (
           <SkeletonGrid count={6} />
         ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredItems.map((item, index) => (
             <motion.div
               key={item.id}
@@ -408,7 +409,7 @@ export function BeadworkShop() {
             <p className="text-xl text-gray-600">No items found in this category</p>
           </motion.div>
         )}
-        </div>
+          </>
         )}
 
         {/* Info Section */}
