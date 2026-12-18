@@ -51,6 +51,7 @@ export function Navigation() {
               <motion.a
                 key={item.href}
                 href={item.href}
+                initial={{ color: "#374151" }}
                 whileHover={{ scale: 1.1, color: "#dc2626" }}
                 className="text-gray-700 hover:text-red-600 transition-colors relative group"
               >
