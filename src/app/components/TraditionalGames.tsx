@@ -118,7 +118,7 @@ export function TraditionalGames() {
           className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
         >
           <ImageWithFallback
-            src="https://images.unsplash.com/photo-1740986188963-f99c42d5bad4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwY2hpbGRyZW4lMjBwbGF5aW5nJTIwZ2FtZXN8ZW58MXx8fHwxNzcxNTc2NjAxfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+            src="https://images.unsplash.com/photo-1714327677109-ebb5595fef47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjaGlsZHJlbiUyMHBsYXlpbmclMjBnYW1lc3xlbnwxfHx8fDE3NzUwMzUzMTZ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
             alt="Traditional Games"
             className="w-full h-full object-cover"
           />

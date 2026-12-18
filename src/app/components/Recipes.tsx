@@ -259,7 +259,7 @@ export function Recipes() {
           className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
         >
           <ImageWithFallback
-            src="https://images.unsplash.com/photo-1760907949894-b66d728e0a8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwY29va2luZyUyMHRyYWRpdGlvbmFsJTIwZm9vZHxlbnwxfHx8fDE3NzE1NzY2MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+            src="https://images.unsplash.com/photo-1628690570354-2e04dc6b141c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB0cmFkaXRpb25hbCUyMGZvb2R8ZW58MXx8fHwxNzc1MDM1MzE2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
             alt="Traditional Cooking"
             className="w-full h-full object-cover"
           />
