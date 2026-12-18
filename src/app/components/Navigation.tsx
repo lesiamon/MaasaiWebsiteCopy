@@ -1,4 +1,4 @@
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, Search } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Link, useLocation } from "react-router";
@@ -6,9 +6,10 @@ import { Link, useLocation } from "react-router";
 interface Props {
   darkMode: boolean;
   onToggleDark: () => void;
+  onOpenSearch: () => void;
 }
 
-export function Navigation({ darkMode, onToggleDark }: Props) {
+export function Navigation({ darkMode, onToggleDark, onOpenSearch }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
@@ -41,6 +42,15 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
   const activeColor = darkMode ? "text-orange-400" : "text-red-600";
 
   return (
+    <>
+    {/* Skip to main content — visible on focus for keyboard users */}
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-white focus:text-red-700 focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+    >
+      Skip to main content
+    </a>
+
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -76,6 +86,17 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
               );
             })}
 
+            {/* Search button */}
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={onOpenSearch}
+              aria-label="Open search"
+              className={`p-1.5 rounded-full transition-colors ${darkMode ? "text-orange-200 hover:text-orange-400" : "text-gray-600 hover:text-red-600"}`}
+            >
+              <Search size={18} />
+            </motion.button>
+
             {/* Dark mode toggle */}
             <motion.button
               whileTap={{ scale: 0.85 }}
@@ -96,11 +117,20 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
             </motion.button>
           </div>
 
-          {/* Mobile: toggle + hamburger */}
+          {/* Mobile: search + toggle + hamburger */}
           <div className="md:hidden flex items-center gap-3">
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={onOpenSearch}
+              aria-label="Open search"
+              className={`p-1 ${textColor}`}
+            >
+              <Search size={20} />
+            </motion.button>
             <motion.button
               whileTap={{ scale: 0.85 }}
               onClick={onToggleDark}
+              aria-label="Toggle dark mode"
               className={`relative w-10 h-5 rounded-full transition-colors duration-300 ${darkMode ? "bg-orange-500" : "bg-gray-300"}`}
             >
               <motion.div
@@ -111,7 +141,13 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
                 {darkMode ? <Moon className="w-2.5 h-2.5 text-orange-500" /> : <Sun className="w-2.5 h-2.5 text-yellow-500" />}
               </motion.div>
             </motion.button>
-            <motion.button whileTap={{ scale: 0.9 }} onClick={() => setIsOpen(!isOpen)}>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+            >
               {isOpen
                 ? <X size={24} className={textColor} />
                 : <Menu size={24} className={textColor} />}
@@ -128,6 +164,7 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
               className="md:hidden overflow-hidden"
+              id="mobile-menu"
             >
               <div className="pb-4">
                 {navItems.map((item, i) => (
@@ -152,5 +189,6 @@ export function Navigation({ darkMode, onToggleDark }: Props) {
         </AnimatePresence>
       </div>
     </motion.nav>
+    </>
   );
 }

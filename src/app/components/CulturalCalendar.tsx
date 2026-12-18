@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Calendar, MapPin, Users, Clock } from "lucide-react";
 import { useState } from "react";
+import { SkeletonCard, useReady } from "./ui/Skeleton";
 
 interface Event {
   id: number;
@@ -15,6 +16,7 @@ interface Event {
 }
 
 export function CulturalCalendar() {
+  const ready = useReady(400);
   const [selectedMonth, setSelectedMonth] = useState("All");
 
   const events: Event[] = [
@@ -223,6 +225,11 @@ export function CulturalCalendar() {
         </motion.div>
 
         {/* Events Grid */}
+        {!ready ? (
+          <div className="grid md:grid-cols-2 gap-6">
+            {Array.from({ length: 4 }).map((_, i) => <SkeletonCard key={i} />)}
+          </div>
+        ) : (
         <div className="space-y-6">
           {filteredEvents.map((event, index) => (
             <motion.div
@@ -274,6 +281,7 @@ export function CulturalCalendar() {
             </motion.div>
           ))}
         </div>
+        )}
 
         {/* Info Section */}
         <motion.div

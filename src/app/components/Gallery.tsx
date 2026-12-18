@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, Images } from "lucide-react";
+import { Skeleton, useReady } from "./ui/Skeleton";
 
 const images = [
   // Local repo images
@@ -29,6 +30,7 @@ const images = [
 ];
 
 export function Gallery() {
+  const ready = useReady(450);
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -57,6 +59,9 @@ export function Gallery() {
         </motion.div>
 
         {/* Main slider */}
+        {!ready ? (
+          <Skeleton className="rounded-3xl h-[480px] md:h-[560px] w-full mb-6" />
+        ) : (
         <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-black h-[480px] md:h-[560px]">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -96,6 +101,7 @@ export function Gallery() {
             {active + 1} / {images.length}
           </div>
         </div>
+        )}
 
         {/* Thumbnail strip */}
         <div className="flex gap-3 mt-4 justify-center overflow-x-auto pb-2">

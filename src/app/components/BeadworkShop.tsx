@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { ShoppingCart, Star, Heart, Sparkles, Info } from "lucide-react";
 import { useState } from "react";
+import { SkeletonGrid, SkeletonHero, useReady } from "./ui/Skeleton";
 import { toast } from "sonner";
 
 interface BeadworkItem {
@@ -20,6 +21,7 @@ interface BeadworkItem {
 }
 
 export function BeadworkShop() {
+  const ready = useReady(500);
   const [cart, setCart] = useState<number[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [favorites, setFavorites] = useState<number[]>([]);
@@ -247,6 +249,9 @@ export function BeadworkShop() {
         )}
 
         {/* Beadwork Grid */}
+        {!ready ? (
+          <SkeletonGrid count={6} />
+        ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredItems.map((item, index) => (
             <motion.div
@@ -402,6 +407,8 @@ export function BeadworkShop() {
             <Sparkles className="w-20 h-20 mx-auto mb-4 text-gray-300" />
             <p className="text-xl text-gray-600">No items found in this category</p>
           </motion.div>
+        )}
+        </div>
         )}
 
         {/* Info Section */}

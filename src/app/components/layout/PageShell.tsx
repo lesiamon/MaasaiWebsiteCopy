@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { motion } from "motion/react";
 import { SideRail, RailSection } from "./SideRail";
 import { useTheme } from "../../theme";
+import { PageHead } from "../PageHead";
 
 interface Props {
   eyebrow: string;
@@ -17,6 +18,7 @@ export function PageShell({ eyebrow, title, description, gradient, sections, chi
 
   return (
     <div>
+      <PageHead title={title} description={description} />
       <header className={`pt-28 pb-16 px-4 bg-gradient-to-br ${gradient}`}>
         <div className="max-w-5xl mx-auto text-center text-white">
           <motion.p

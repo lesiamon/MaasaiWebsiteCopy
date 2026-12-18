@@ -1,8 +1,23 @@
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { Volume2, BookOpen, Award, PlayCircle } from "lucide-react";
+import { Volume2, BookOpen, Award, PlayCircle, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+
+const STORAGE_KEY = "maasai-learned-phrases";
+
+function loadLearned(): Set<string> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? new Set(JSON.parse(raw) as string[]) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+function saveLearned(set: Set<string>) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+}
 
 interface Phrase {
   maa: string;
@@ -14,6 +29,17 @@ interface Phrase {
 export function LanguageLearning() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [playingPhrase, setPlayingPhrase] = useState<string | null>(null);
+  const [learned, setLearned] = useState<Set<string>>(loadLearned);
+
+  const toggleLearned = (maa: string) => {
+    setLearned(prev => {
+      const next = new Set(prev);
+      if (next.has(maa)) next.delete(maa);
+      else next.add(maa);
+      saveLearned(next);
+      return next;
+    });
+  };
 
   const phrases: Phrase[] = [
     { maa: "Sopa", english: "Hello", pronunciation: "SO-pa", category: "Greetings" },
@@ -118,6 +144,37 @@ export function LanguageLearning() {
           ))}
         </motion.div>
 
+        {/* Progress bar */}
+        {learned.size > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-8 bg-white dark:bg-[#2a1810] rounded-xl px-6 py-4 shadow-md"
+          >
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium text-gray-700 dark:text-[#f5e6d3]">
+                Your progress
+              </span>
+              <span className="text-sm font-bold text-red-600">
+                {learned.size} / {phrases.length} words learned
+              </span>
+            </div>
+            <div className="h-2 bg-gray-100 dark:bg-[#3d2215] rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-gradient-to-r from-red-600 to-orange-500 rounded-full"
+                initial={{ width: 0 }}
+                animate={{ width: `${(learned.size / phrases.length) * 100}%` }}
+                transition={{ duration: 0.5 }}
+              />
+            </div>
+            {learned.size === phrases.length && (
+              <p className="text-green-600 text-xs font-medium mt-2">
+                You have learned all phrases! Congratulations.
+              </p>
+            )}
+          </motion.div>
+        )}
+
         {/* Phrases Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {filteredPhrases.map((phrase, index) => (
@@ -134,22 +191,42 @@ export function LanguageLearning() {
                 <span className="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full">
                   {phrase.category}
                 </span>
-                <motion.button
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => playPronunciation(phrase.maa)}
-                  className={`p-2 rounded-full transition-colors ${
-                    playingPhrase === phrase.maa 
-                      ? "bg-red-600 text-white" 
-                      : "bg-gray-100 text-gray-600 hover:bg-red-100"
-                  }`}
-                >
-                  <Volume2 className="w-5 h-5" />
-                </motion.button>
+                <div className="flex gap-1">
+                  <motion.button
+                    whileHover={{ scale: 1.2 }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => playPronunciation(phrase.maa)}
+                    aria-label={`Play pronunciation for ${phrase.maa}`}
+                    className={`p-2 rounded-full transition-colors ${
+                      playingPhrase === phrase.maa
+                        ? "bg-red-600 text-white"
+                        : "bg-gray-100 text-gray-600 hover:bg-red-100"
+                    }`}
+                  >
+                    <Volume2 className="w-5 h-5" />
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.2 }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => toggleLearned(phrase.maa)}
+                    aria-label={learned.has(phrase.maa) ? `Unmark ${phrase.maa} as learned` : `Mark ${phrase.maa} as learned`}
+                    aria-pressed={learned.has(phrase.maa)}
+                    className={`p-2 rounded-full transition-colors ${
+                      learned.has(phrase.maa)
+                        ? "bg-green-500 text-white"
+                        : "bg-gray-100 text-gray-400 hover:bg-green-100 hover:text-green-600"
+                    }`}
+                  >
+                    <CheckCircle2 className="w-5 h-5" />
+                  </motion.button>
+                </div>
               </div>
               <h3 className="text-2xl text-red-600 mb-2">{phrase.maa}</h3>
               <p className="text-gray-600 text-sm mb-2">/{phrase.pronunciation}/</p>
               <p className="text-lg text-gray-900">{phrase.english}</p>
+              {learned.has(phrase.maa) && (
+                <p className="text-xs text-green-600 font-medium mt-2">Learned</p>
+              )}
             </motion.div>
           ))}
         </div>

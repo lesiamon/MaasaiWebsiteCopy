@@ -49,6 +49,7 @@ export function Hero() {
             src={images[0].src}
             alt={images[0].label}
             className="w-full h-full object-cover"
+            loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/40"></div>
           <div className="absolute bottom-8 left-8 bg-black/50 backdrop-blur-sm px-4 py-2 rounded-lg">

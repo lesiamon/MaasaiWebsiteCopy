@@ -141,3 +141,24 @@ body {
 .dark ::-webkit-scrollbar-track { background: #1a0e0a; }
 .dark ::-webkit-scrollbar-thumb { background: #4a2b18; border-radius: 4px; }
 .dark ::-webkit-scrollbar-thumb:hover { background: #e07a3b; }
+
+/* ── Focus ring — keyboard-only, Maasai red ──────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #c0392b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Hide scrollbar utility ──────────────────────────────────────────────── */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
