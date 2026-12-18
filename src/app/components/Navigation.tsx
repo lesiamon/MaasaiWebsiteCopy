@@ -6,7 +6,27 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const navItems = ["Home", "About", "Culture", "Gallery", "Beadwork", "Books", "Visit"];
+  const navItems = [
+    "Home", 
+    "About", 
+    "Culture", 
+    "Cattle",
+    "Village Tour",
+    "Games",
+    "Gallery", 
+    "Beadwork", 
+    "Language",
+    "Music",
+    "Calendar",
+    "Stories",
+    "Books", 
+    "Recipes",
+    "Workshops",
+    "Support",
+    "Photo Contest",
+    "FAQ",
+    "Visit"
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
