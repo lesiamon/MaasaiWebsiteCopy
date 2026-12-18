@@ -27,8 +27,8 @@ export function BookShop() {
       id: 1,
       title: "Maasai: A Journey Through Time",
       author: "Joseph Ole Simel",
-      price: 29.99,
-      originalPrice: 39.99,
+      price: 3899,
+      originalPrice: 5199,
       image: "https://images.unsplash.com/photo-1674469772554-2efcf79b2a6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxib29rJTIwY292ZXIlMjBhZnJpY2ElMjBjdWx0dXJlfGVufDF8fHx8MTc3MTQzMTYyOXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.8,
       reviews: 124,
@@ -39,7 +39,7 @@ export function BookShop() {
       id: 2,
       title: "The Art of Maasai Beadwork",
       author: "Naomi Kipury",
-      price: 34.99,
+      price: 4549,
       image: "https://images.unsplash.com/photo-1664693592545-6d0a1c27ef68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmliYWwlMjBhcnQlMjBib29rfGVufDF8fHx8MTc3MTQzMTYzMHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.9,
       reviews: 89,
@@ -50,8 +50,8 @@ export function BookShop() {
       id: 3,
       title: "Warriors of the Savanna",
       author: "David Peterson",
-      price: 27.99,
-      originalPrice: 35.99,
+      price: 3639,
+      originalPrice: 4679,
       image: "https://images.unsplash.com/photo-1769650796017-a00e05977ac9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwaG90b2dyYXBoeSUyMGJvb2slMjBhZnJpY2FufGVufDF8fHx8MTc3MTQzMTYzMHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.7,
       reviews: 156,
@@ -62,7 +62,7 @@ export function BookShop() {
       id: 4,
       title: "Maasai Wisdom: Life Lessons",
       author: "Elder Ole Sankale",
-      price: 24.99,
+      price: 3249,
       image: "https://images.unsplash.com/photo-1566314748815-2ff5db8edf2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBib29rcyUyMGxpYnJhcnl8ZW58MXx8fHwxNzcxNDA0MDUyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 5.0,
       reviews: 203,
@@ -73,7 +73,7 @@ export function BookShop() {
       id: 5,
       title: "Maasai Language Guide",
       author: "Dr. Sarah Kimani",
-      price: 19.99,
+      price: 2599,
       image: "https://images.unsplash.com/photo-1674469772554-2efcf79b2a6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxib29rJTIwY292ZXIlMjBhZnJpY2ElMjBjdWx0dXJlfGVufDF8fHx8MTc3MTQzMTYyOXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.6,
       reviews: 67,
@@ -84,8 +84,8 @@ export function BookShop() {
       id: 6,
       title: "Living with Lions",
       author: "Jonathan Kashu",
-      price: 32.99,
-      originalPrice: 42.99,
+      price: 4289,
+      originalPrice: 5589,
       image: "https://images.unsplash.com/photo-1664693592545-6d0a1c27ef68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmliYWwlMjBhcnQlMjBib29rfGVufDF8fHx8MTc3MTQzMTYzMHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.8,
       reviews: 142,
@@ -248,10 +248,10 @@ export function BookShop() {
                 {/* Price and Add to Cart */}
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-2xl text-red-600">${book.price}</div>
+                    <div className="text-2xl text-red-600">KSH {book.price.toLocaleString()}</div>
                     {book.originalPrice && (
                       <div className="text-sm text-gray-400 line-through">
-                        ${book.originalPrice}
+                        KSH {book.originalPrice.toLocaleString()}
                       </div>
                     )}
                   </div>

@@ -30,8 +30,8 @@ export function BeadworkShop() {
       id: 1,
       name: "Maasai Warrior Necklace",
       artisan: "Mama Nasieku",
-      price: 89.99,
-      originalPrice: 120.00,
+      price: 11699,
+      originalPrice: 15600,
       image: "https://images.unsplash.com/photo-1611853904829-6d0f4034ce2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBuZWNrbGFjZSUyMGpld2Vscnl8ZW58MXx8fHwxNzcxNDg4MTkwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 5.0,
       reviews: 87,
@@ -44,7 +44,7 @@ export function BeadworkShop() {
       id: 2,
       name: "Colorful Beaded Bracelet Set",
       artisan: "Mama Lydia",
-      price: 45.99,
+      price: 5979,
       image: "https://images.unsplash.com/photo-1585532280453-56497fa88bbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBicmFjZWxldCUyMGNvbG9yZnVsfGVufDF8fHx8MTc3MTQ4ODE5MHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.9,
       reviews: 134,
@@ -57,8 +57,8 @@ export function BeadworkShop() {
       id: 3,
       name: "Traditional Beaded Earrings",
       artisan: "Mama Nolana",
-      price: 35.99,
-      originalPrice: 49.99,
+      price: 3599,
+      originalPrice: 4999,
       image: "https://images.unsplash.com/photo-1606094092594-93c09d76b721?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBlYXJyaW5ncyUyMHRyYWRpdGlvbmFsfGVufDF8fHx8MTc3MTQ4ODE5MXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.8,
       reviews: 96,
@@ -71,7 +71,7 @@ export function BeadworkShop() {
       id: 4,
       name: "Beaded Headband Crown",
       artisan: "Mama Kinyua",
-      price: 65.99,
+      price: 6599,
       image: "https://images.unsplash.com/photo-1528275286191-fa6d2ec8298e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwYmVhZHdvcmslMjBoZWFkYmFuZHxlbnwxfHx8fDE3NzE0ODgxOTF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 5.0,
       reviews: 52,
@@ -84,8 +84,8 @@ export function BeadworkShop() {
       id: 5,
       name: "Ceremonial Collar Necklace",
       artisan: "Mama Senkenoi",
-      price: 149.99,
-      originalPrice: 199.99,
+      price: 14999,
+      originalPrice: 19999,
       image: "https://images.unsplash.com/photo-1583833580331-f922b2f765a0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBjb2xsYXIlMjBhZnJpY2FuJTIwamV3ZWxyeXxlbnwxfHx8fDE3NzE0ODgxOTJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 5.0,
       reviews: 145,
@@ -98,7 +98,7 @@ export function BeadworkShop() {
       id: 6,
       name: "Rainbow Beaded Anklet",
       artisan: "Mama Parmuat",
-      price: 38.99,
+      price: 3899,
       image: "https://images.unsplash.com/photo-1760726744405-b955b568ba3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2xvcmZ1bCUyMGFmcmljYW4lMjBiZWFkcyUyMGNyYWZ0fGVufDF8fHx8MTc3MTQ4ODE5Mnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.7,
       reviews: 78,
@@ -111,7 +111,7 @@ export function BeadworkShop() {
       id: 7,
       name: "Warrior Belt Beadwork",
       artisan: "Mama Tipis",
-      price: 125.99,
+      price: 12599,
       image: "https://images.unsplash.com/photo-1611853904829-6d0f4034ce2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBuZWNrbGFjZSUyMGpld2Vscnl8ZW58MXx8fHwxNzcxNDg4MTkwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.9,
       reviews: 63,
@@ -124,8 +124,8 @@ export function BeadworkShop() {
       id: 8,
       name: "Beaded Choker Necklace",
       artisan: "Mama Namunyak",
-      price: 55.99,
-      originalPrice: 75.99,
+      price: 5599,
+      originalPrice: 7599,
       image: "https://images.unsplash.com/photo-1585532280453-56497fa88bbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBicmFjZWxldCUyMGNvbG9yZnVsfGVufDF8fHx8MTc3MTQ4ODE5MHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.8,
       reviews: 112,
@@ -138,7 +138,7 @@ export function BeadworkShop() {
       id: 9,
       name: "Circular Drop Earrings",
       artisan: "Mama Kitok",
-      price: 42.99,
+      price: 4299,
       image: "https://images.unsplash.com/photo-1606094092594-93c09d76b721?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkZWQlMjBlYXJyaW5ncyUyMHRyYWRpdGlvbmFsfGVufDF8fHx8MTc3MTQ4ODE5MXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
       rating: 4.9,
       reviews: 89,
@@ -364,10 +364,10 @@ export function BeadworkShop() {
                 {/* Price and Add to Cart */}
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-2xl text-red-600">${item.price}</div>
+                    <div className="text-2xl text-red-600">KSH {item.price.toLocaleString()}</div>
                     {item.originalPrice && (
                       <div className="text-sm text-gray-400 line-through">
-                        ${item.originalPrice}
+                        KSH {item.originalPrice.toLocaleString()}
                       </div>
                     )}
                   </div>
@@ -462,7 +462,7 @@ export function BeadworkShop() {
                     </span>
                   ))}
                 </div>
-                <div className="text-3xl text-red-600 mb-4">${selectedItem.price}</div>
+                <div className="text-3xl text-red-600 mb-4">KSH {selectedItem.price.toLocaleString()}</div>
                 <button
                   onClick={() => setSelectedItem(null)}
                   className="w-full bg-gray-200 text-gray-800 py-3 rounded-lg hover:bg-gray-300 transition-colors"
