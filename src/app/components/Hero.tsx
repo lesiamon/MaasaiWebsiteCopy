@@ -36,9 +36,9 @@ export function Hero() {
             alt={images[0].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-transparent via-red-900/30 to-red-900/70"></div>
-          <div className="absolute bottom-8 left-8">
-            <p className="text-white text-2xl drop-shadow-lg">{images[0].label}</p>
+          <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/40"></div>
+          <div className="absolute bottom-8 left-8 bg-black/50 backdrop-blur-sm px-4 py-2 rounded-lg">
+            <p className="text-white text-xl drop-shadow-lg">{images[0].label}</p>
           </div>
         </motion.div>
 
@@ -55,9 +55,9 @@ export function Hero() {
             alt={images[1].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-orange-900/30 to-orange-900/70"></div>
-          <div className="absolute bottom-8 right-8">
-            <p className="text-white text-2xl drop-shadow-lg">{images[1].label}</p>
+          <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-transparent to-black/40"></div>
+          <div className="absolute bottom-8 right-8 bg-black/50 backdrop-blur-sm px-4 py-2 rounded-lg">
+            <p className="text-white text-xl drop-shadow-lg">{images[1].label}</p>
           </div>
         </motion.div>
 
@@ -74,9 +74,9 @@ export function Hero() {
             alt={images[2].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-red-900/30 to-red-900/70"></div>
-          <div className="absolute top-8 left-8">
-            <p className="text-white text-2xl drop-shadow-lg">{images[2].label}</p>
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-black/40"></div>
+          <div className="absolute top-8 left-8 bg-black/50 backdrop-blur-sm px-4 py-2 rounded-lg">
+            <p className="text-white text-xl drop-shadow-lg">{images[2].label}</p>
           </div>
         </motion.div>
 
@@ -93,9 +93,11 @@ export function Hero() {
             alt={images[4].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-orange-900/20 to-orange-900/60"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-black/30"></div>
           <div className="absolute top-8 left-0 right-0 text-center">
-            <p className="text-white text-2xl drop-shadow-lg">{images[4].label}</p>
+            <div className="inline-block bg-black/50 backdrop-blur-sm px-4 py-2 rounded-lg">
+              <p className="text-white text-xl drop-shadow-lg">{images[4].label}</p>
+            </div>
           </div>
         </motion.div>
 
@@ -112,9 +114,9 @@ export function Hero() {
             alt={images[3].label}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-tl from-transparent via-red-900/30 to-red-900/70"></div>
-          <div className="absolute top-8 right-8">
-            <p className="text-white text-2xl drop-shadow-lg">{images[3].label}</p>
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-black/40"></div>
+          <div className="absolute top-8 right-8 bg-black/50 backdrop-blur-sm px-4 py-2 rounded-lg">
+            <p className="text-white text-xl drop-shadow-lg">{images[3].label}</p>
           </div>
         </motion.div>
       </div>
@@ -130,7 +132,7 @@ export function Hero() {
           <ImageWithFallback
             src={images[0].src}
             alt={images[0].label}
-            className="w-full h-full object-cover opacity-70"
+            className="w-full h-full object-cover"
           />
         </motion.div>
         <motion.div
@@ -142,7 +144,7 @@ export function Hero() {
           <ImageWithFallback
             src={images[1].src}
             alt={images[1].label}
-            className="w-full h-full object-cover opacity-70"
+            className="w-full h-full object-cover"
           />
         </motion.div>
         <motion.div
@@ -154,7 +156,7 @@ export function Hero() {
           <ImageWithFallback
             src={images[2].src}
             alt={images[2].label}
-            className="w-full h-full object-cover opacity-70"
+            className="w-full h-full object-cover"
           />
         </motion.div>
         <motion.div
@@ -166,7 +168,7 @@ export function Hero() {
           <ImageWithFallback
             src={images[3].src}
             alt={images[3].label}
-            className="w-full h-full object-cover opacity-70"
+            className="w-full h-full object-cover"
           />
         </motion.div>
         <motion.div
@@ -178,10 +180,10 @@ export function Hero() {
           <ImageWithFallback
             src={images[4].src}
             alt={images[4].label}
-            className="w-full h-full object-cover opacity-70"
+            className="w-full h-full object-cover"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/60"></div>
       </div>
 
       {/* Center Content */}
