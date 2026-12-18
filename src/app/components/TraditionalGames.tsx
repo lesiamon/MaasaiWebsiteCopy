@@ -1,228 +1,286 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { Trophy, Users, Target, Zap } from "lucide-react";
+import { Trophy, Users, Target, Zap, ChevronLeft, ChevronRight } from "lucide-react";
+
+const games = [
+  {
+    name: "Adumu",
+    subtitle: "The Jumping Dance",
+    description: "Competitive jumping where warriors display strength and agility in a circle, soaring as high as possible while the crowd chants.",
+    players: "Young warriors (Moran)",
+    rules: [
+      "Warriors form a circle and take turns jumping",
+      "Must keep body straight and land in the same spot",
+      "Height and form determine the winner",
+      "Accompanied by rhythmic chanting"
+    ],
+    significance: "Displays warrior prowess and attracts potential marriage partners",
+    icon: Zap,
+    color: "from-red-600 to-red-800",
+    accent: "bg-red-100 text-red-700",
+    image: "https://images.unsplash.com/photo-1612531822811-4a3e8e5e9bfe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+  },
+  {
+    name: "Enkeshui",
+    subtitle: "Spear Throwing",
+    description: "Traditional hunting and combat skill competition testing accuracy, power, and technique — a rite of passage for every Maasai warrior.",
+    players: "Warriors and boys in training",
+    rules: [
+      "Throw spear at moving or stationary target",
+      "Accuracy and distance both matter",
+      "Must demonstrate proper throwing technique",
+      "Competition held during ceremonies"
+    ],
+    significance: "Essential skill for protecting cattle and hunting prey",
+    icon: Target,
+    color: "from-orange-600 to-red-700",
+    accent: "bg-orange-100 text-orange-700",
+    image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+  },
+  {
+    name: "Rungu Throwing",
+    subtitle: "Club Precision Contest",
+    description: "A wooden throwing club competition testing precision at both ground and aerial targets. Training begins in childhood.",
+    players: "All ages, primarily young men",
+    rules: [
+      "Throw the rungu (wooden club) at a target",
+      "Points awarded for accuracy and technique",
+      "Can be thrown at ground or aerial targets",
+      "Children begin training early"
+    ],
+    significance: "Practical skill for herding and self-defense",
+    icon: Target,
+    color: "from-amber-600 to-orange-700",
+    accent: "bg-amber-100 text-amber-700",
+    image: "https://images.unsplash.com/photo-1579389083046-e3df9c2b3325?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+  },
+  {
+    name: "Olturoto",
+    subtitle: "Traditional Wrestling",
+    description: "Warriors of the same age-set grapple under elder supervision, relying on technique and strength — striking is forbidden.",
+    players: "Young warriors of the same age-set",
+    rules: [
+      "No striking — only grappling allowed",
+      "Winner brings opponent to the ground",
+      "Matches overseen by respected elders",
+      "Demonstrates strength and technique"
+    ],
+    significance: "Builds warrior bonds and demonstrates physical prowess",
+    icon: Users,
+    color: "from-red-700 to-rose-800",
+    accent: "bg-rose-100 text-rose-700",
+    image: "https://images.unsplash.com/photo-1504025468847-0e438279542c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+  },
+  {
+    name: "Cattle Counting",
+    subtitle: "Memory & Herding Game",
+    description: "Children compete to memorize and identify individual cattle by color pattern among large herds — essential training disguised as play.",
+    players: "Children and young herders",
+    rules: [
+      "Memorize cattle by color pattern",
+      "Identify individual animals in large herds",
+      "Quick recall competitions with peers",
+      "Practical training for daily herding"
+    ],
+    significance: "Develops essential herding skills from a young age",
+    icon: Trophy,
+    color: "from-yellow-600 to-amber-700",
+    accent: "bg-yellow-100 text-yellow-700",
+    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+  },
+  {
+    name: "Stone Throwing",
+    subtitle: "Distance & Accuracy Contest",
+    description: "Children and adolescents compete for distance and precision, developing the coordination needed for hunting and predator defense.",
+    players: "Children and adolescents",
+    rules: [
+      "Throw stones at targets or for maximum distance",
+      "Develops hand-eye coordination",
+      "Team or individual formats",
+      "Part of daily play and skills training"
+    ],
+    significance: "Hunting preparation and predator defense skill-building",
+    icon: Target,
+    color: "from-orange-500 to-red-600",
+    accent: "bg-orange-100 text-orange-700",
+    image: "https://images.unsplash.com/photo-1714327677109-ebb5595fef47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+  }
+];
 
 export function TraditionalGames() {
-  const games = [
-    {
-      name: "Adumu (Jumping Dance)",
-      description: "Competitive jumping dance where warriors display their strength and agility",
-      players: "Young warriors (Moran)",
-      rules: [
-        "Warriors form a circle and take turns jumping",
-        "Must keep body straight and land in same spot",
-        "Height and form determine the winner",
-        "Accompanied by rhythmic chanting"
-      ],
-      significance: "Displays warrior prowess and attracts potential marriage partners",
-      icon: Zap
-    },
-    {
-      name: "Enkeshui (Spear Throwing)",
-      description: "Traditional hunting and combat skill competition",
-      players: "Warriors and boys in training",
-      rules: [
-        "Throw spear at moving or stationary target",
-        "Accuracy and distance matter",
-        "Must demonstrate proper throwing technique",
-        "Competition held during ceremonies"
-      ],
-      significance: "Essential skill for protecting cattle and hunting",
-      icon: Target
-    },
-    {
-      name: "Rungu Throwing",
-      description: "Wooden throwing club competition testing precision",
-      players: "All ages, primarily young men",
-      rules: [
-        "Throw rungu (wooden club) at target",
-        "Points for accuracy and technique",
-        "Can be thrown at ground targets or aerial",
-        "Training begins in childhood"
-      ],
-      significance: "Practical skill for herding and defense",
-      icon: Target
-    },
-    {
-      name: "Wrestling (Olturoto)",
-      description: "Traditional wrestling matches between warriors",
-      players: "Young warriors of same age-set",
-      rules: [
-        "No striking allowed, only grappling",
-        "Winner brings opponent to ground",
-        "Matches overseen by elders",
-        "Shows strength and technique"
-      ],
-      significance: "Builds warrior bonds and demonstrates physical prowess",
-      icon: Users
-    },
-    {
-      name: "Cattle Counting Game",
-      description: "Memory and mathematics game for herders",
-      players: "Children and young herders",
-      rules: [
-        "Memorize and count cattle by color patterns",
-        "Identify individual cattle in large herds",
-        "Quick recall competitions",
-        "Practical training for herding"
-      ],
-      significance: "Develops essential herding skills from young age",
-      icon: Trophy
-    },
-    {
-      name: "Stone Throwing Contest",
-      description: "Distance and accuracy competition with stones",
-      players: "Children and adolescents",
-      rules: [
-        "Throw stones at targets or for distance",
-        "Develops hand-eye coordination",
-        "Team or individual competition",
-        "Part of daily play and training"
-      ],
-      significance: "Hunting preparation and predator defense skill",
-      icon: Target
-    }
-  ];
+  const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
+
+  function goTo(index: number) {
+    setDirection(index > active ? 1 : -1);
+    setActive(index);
+  }
+
+  function prev() {
+    const next = (active - 1 + games.length) % games.length;
+    goTo(next);
+  }
+
+  function next() {
+    const n = (active + 1) % games.length;
+    goTo(n);
+  }
+
+  const game = games[active];
+  const Icon = game.icon;
 
   return (
     <section id="games" className="py-20 px-4 bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50">
       <div className="max-w-7xl mx-auto">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <motion.div
-            initial={{ scale: 0, rotate: 180 }}
-            whileInView={{ scale: 1, rotate: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 200 }}
-            className="inline-block mb-4"
-          >
-            <Trophy className="w-16 h-16 text-red-600 mx-auto" />
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl mb-4 text-gray-900">
-            Traditional Maasai Games & Sports
-          </h2>
+          <div className="inline-flex items-center justify-center bg-red-100 rounded-full p-4 mb-4">
+            <Trophy className="w-10 h-10 text-red-600" />
+          </div>
+          <h2 className="text-4xl md:text-5xl mb-4 text-gray-900">Traditional Maasai Games & Sports</h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Games that build strength, skill, and community bonds while preserving warrior traditions
           </p>
         </motion.div>
 
-        {/* Hero Image */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
-        >
-          <ImageWithFallback
-            src="https://images.unsplash.com/photo-1714327677109-ebb5595fef47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjaGlsZHJlbiUyMHBsYXlpbmclMjBnYW1lc3xlbnwxfHx8fDE3NzUwMzUzMTZ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-            alt="Traditional Games"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="absolute bottom-8 left-8 text-white"
-          >
-            <h3 className="text-3xl md:text-4xl mb-2">Play is Training</h3>
-            <p className="text-xl text-white/90">Every game teaches essential life skills</p>
-          </motion.div>
-        </motion.div>
-
-        {/* Games Grid */}
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {games.map((game, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden"
+        {/* Sliding Tab Bar */}
+        <div className="flex overflow-x-auto gap-2 pb-3 mb-8 scrollbar-hide justify-start md:justify-center">
+          {games.map((g, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              className={`flex-shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${
+                active === i
+                  ? "bg-red-600 text-white shadow-lg scale-105"
+                  : "bg-white text-gray-600 hover:bg-red-50 hover:text-red-600 border border-gray-200"
+              }`}
             >
-              <div className="p-6 md:p-8">
-                <div className="flex items-start gap-4 mb-4">
-                  <motion.div
-                    whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                    className="bg-red-100 p-4 rounded-full flex-shrink-0"
-                  >
-                    <game.icon className="w-8 h-8 text-red-600" />
-                  </motion.div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl mb-2">{game.name}</h3>
-                    <p className="text-gray-600 mb-3">{game.description}</p>
-                    <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 px-3 py-1 rounded-full w-fit">
-                      <Users className="w-4 h-4" />
-                      {game.players}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mb-4">
-                  <h4 className="text-sm uppercase text-gray-500 mb-2">How to Play</h4>
-                  <ul className="space-y-2">
-                    {game.rules.map((rule, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <div className="bg-red-600 rounded-full p-1 mt-1 flex-shrink-0">
-                          <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
-                        </div>
-                        <span className="text-gray-700">{rule}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="bg-orange-50 rounded-lg p-4">
-                  <h4 className="text-sm uppercase text-orange-600 mb-1">Cultural Significance</h4>
-                  <p className="text-gray-700">{game.significance}</p>
-                </div>
-              </div>
-            </motion.div>
+              {g.name}
+            </button>
           ))}
         </div>
 
-        {/* Modern Integration */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-8"
-        >
-          <div className="bg-gradient-to-br from-red-600 to-orange-600 text-white rounded-xl p-8">
-            <Trophy className="w-12 h-12 mb-4" />
-            <h3 className="text-2xl mb-4">Traditional Meets Modern</h3>
-            <p className="text-white/90 mb-4">
-              Many Maasai excel in modern athletics, particularly long-distance running. 
-              The endurance built from herding cattle and traditional games translates 
-              perfectly to track and field.
-            </p>
-            <p className="text-white/90">
-              Several Olympic champions have Maasai heritage, proving the effectiveness 
-              of traditional training methods.
-            </p>
-          </div>
+        {/* Slide Panel */}
+        <div className="relative overflow-hidden rounded-3xl shadow-2xl min-h-[520px] bg-white">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={active}
+              custom={direction}
+              initial={{ x: direction * 80, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: direction * -80, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="grid md:grid-cols-2 min-h-[520px]"
+            >
+              {/* Image side */}
+              <div className="relative h-72 md:h-auto">
+                <ImageWithFallback
+                  src={game.image}
+                  alt={game.name}
+                  className="w-full h-full object-cover"
+                />
+                <div className={`absolute inset-0 bg-gradient-to-br ${game.color} opacity-60`} />
+                <div className="absolute inset-0 flex flex-col justify-end p-8 text-white">
+                  <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 w-fit mb-3">
+                    <Icon className="w-4 h-4" />
+                    <span className="text-sm font-medium">{game.subtitle}</span>
+                  </div>
+                  <h3 className="text-4xl font-bold mb-1">{game.name}</h3>
+                  <p className="text-white/85 text-base leading-relaxed">{game.description}</p>
+                </div>
+              </div>
 
-          <div className="bg-white rounded-xl p-8 shadow-lg">
-            <Users className="w-12 h-12 text-red-600 mb-4" />
-            <h3 className="text-2xl mb-4">Community and Competition</h3>
-            <p className="text-gray-700 mb-4">
-              Games bring communities together, especially during ceremonies and festivals. 
-              They teach respect, fair play, and the importance of preparation.
+              {/* Content side */}
+              <div className="p-8 md:p-10 flex flex-col justify-between">
+                <div>
+                  <div className={`inline-flex items-center gap-2 ${game.accent} rounded-full px-4 py-1.5 text-sm font-medium mb-6`}>
+                    <Users className="w-4 h-4" />
+                    {game.players}
+                  </div>
+
+                  <h4 className="text-xs uppercase tracking-widest text-gray-400 mb-3">How to Play</h4>
+                  <ul className="space-y-3 mb-8">
+                    {game.rules.map((rule, i) => (
+                      <motion.li
+                        key={i}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.08 }}
+                        className="flex items-start gap-3"
+                      >
+                        <span className="mt-1.5 w-2 h-2 rounded-full bg-red-500 flex-shrink-0" />
+                        <span className="text-gray-700">{rule}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+
+                  <div className="bg-orange-50 border border-orange-100 rounded-xl p-5">
+                    <p className="text-xs uppercase tracking-widest text-orange-500 mb-1">Cultural Significance</p>
+                    <p className="text-gray-700">{game.significance}</p>
+                  </div>
+                </div>
+
+                {/* Navigation arrows */}
+                <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100">
+                  <span className="text-sm text-gray-400">{active + 1} / {games.length}</span>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={prev}
+                      className="p-2.5 rounded-full border border-gray-200 hover:bg-red-50 hover:border-red-300 transition-colors"
+                    >
+                      <ChevronLeft className="w-5 h-5 text-gray-600" />
+                    </button>
+                    <button
+                      onClick={next}
+                      className="p-2.5 rounded-full border border-gray-200 hover:bg-red-50 hover:border-red-300 transition-colors"
+                    >
+                      <ChevronRight className="w-5 h-5 text-gray-600" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom cards */}
+        <div className="grid md:grid-cols-2 gap-6 mt-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-gradient-to-br from-red-600 to-orange-600 text-white rounded-2xl p-8"
+          >
+            <Trophy className="w-10 h-10 mb-4 opacity-80" />
+            <h3 className="text-xl font-semibold mb-3">Traditional Meets Modern</h3>
+            <p className="text-white/85 leading-relaxed">
+              Many Maasai excel in modern athletics, particularly long-distance running.
+              The endurance built through herding and traditional games translates perfectly
+              to track and field — several Olympic champions carry Maasai heritage.
             </p>
-            <p className="text-gray-700">
-              Children learn through observation and participation, with elders passing 
-              down techniques and traditions through generations.
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="bg-white rounded-2xl p-8 shadow-md"
+          >
+            <Users className="w-10 h-10 text-red-600 mb-4" />
+            <h3 className="text-xl font-semibold mb-3">Community & Competition</h3>
+            <p className="text-gray-600 leading-relaxed">
+              Games bring communities together during ceremonies and festivals, teaching
+              respect, fair play, and the value of preparation. Children learn through
+              observation, with elders passing down technique and tradition across generations.
             </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
