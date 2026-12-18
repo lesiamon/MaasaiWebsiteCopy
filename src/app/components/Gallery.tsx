@@ -1,4 +1,6 @@
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { motion } from "motion/react";
+import { Expand } from "lucide-react";
 
 export function Gallery() {
   const images = [
@@ -31,23 +33,38 @@ export function Gallery() {
   return (
     <section id="gallery" className="py-20 px-4 bg-gray-50">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-5xl text-center mb-16 text-gray-900">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-4xl md:text-5xl text-center mb-16 text-gray-900"
+        >
           Gallery
-        </h2>
+        </motion.h2>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {images.map((image, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -8 }}
               className="relative overflow-hidden rounded-lg shadow-lg group cursor-pointer"
             >
               <ImageWithFallback
                 src={image.url}
                 alt={image.alt}
-                className="w-full h-72 object-cover transition-transform duration-300 group-hover:scale-110"
+                className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300"></div>
-            </div>
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+                <Expand className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <p className="text-white">{image.alt}</p>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
