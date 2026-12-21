@@ -57,17 +57,17 @@ function AnimatedStat({ end, duration, label, suffix = "" }: StatProps) {
       transition={{ duration: 0.5 }}
       className="text-center"
     >
-      <div className="text-5xl md:text-6xl text-red-600 mb-2">
+      <div className="text-5xl md:text-6xl text-yellow-400 mb-2">
         {count.toLocaleString()}{suffix}
       </div>
-      <div className="text-lg text-gray-300">{label}</div>
+      <div className="text-lg text-[#f2ddeb]">{label}</div>
     </motion.div>
   );
 }
 
 export function Stats() {
   return (
-    <section className="py-20 px-4 bg-gradient-to-r from-red-700 via-orange-600 to-amber-500 text-white">
+    <section className="py-20 px-4 bg-gradient-to-r from-[#211225] via-[#411c3e] to-[#24142e] text-white">
       <div className="max-w-7xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
