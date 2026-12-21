@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import { motion } from "motion/react";
 import { SideRail, RailSection } from "./SideRail";
-import { useTheme } from "../../theme";
 import { PageHead } from "../PageHead";
 
 interface Props {
@@ -14,17 +13,15 @@ interface Props {
 }
 
 export function PageShell({ eyebrow, title, description, gradient, sections, children }: Props) {
-  const { darkMode } = useTheme();
-
   return (
     <div>
       <PageHead title={title} description={description} />
-      <header className={`pt-28 pb-16 px-4 bg-gradient-to-br ${gradient}`}>
+      <header className={`pt-28 pb-16 px-4 bg-gradient-to-br ${gradient} dark:from-background dark:via-secondary dark:to-card`}>
         <div className="max-w-5xl mx-auto text-center text-white">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="uppercase tracking-[0.3em] text-xs opacity-80"
+            className="uppercase tracking-[0.3em] text-sm dark:text-orange-300"
           >
             {eyebrow}
           </motion.p>
@@ -40,7 +37,7 @@ export function PageShell({ eyebrow, title, description, gradient, sections, chi
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.16 }}
-            className="mt-4 max-w-2xl mx-auto opacity-90"
+            className="mt-4 max-w-2xl mx-auto dark:text-orange-100"
           >
             {description}
           </motion.p>
@@ -49,7 +46,7 @@ export function PageShell({ eyebrow, title, description, gradient, sections, chi
 
       <SideRail sections={sections} />
 
-      <div className={darkMode ? "bg-[#1a0e0a]" : "bg-white"}>{children}</div>
+      <div className="chapter-content bg-background text-foreground">{children}</div>
     </div>
   );
 }
