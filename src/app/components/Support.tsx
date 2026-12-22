@@ -135,7 +135,7 @@ export function Support() {
           className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
         >
           <ImageWithFallback
-            src="https://images.unsplash.com/photo-1720944519195-76650ee46844?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjb21tdW5pdHklMjBnYXRoZXJpbmd8ZW58MXx8fHwxNzcyNDY2ODU4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+            src={new URL("../../imports/middleofvillage.jpg", import.meta.url).href}
             alt="Community Development"
             className="w-full h-full object-cover"
           />

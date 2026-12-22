@@ -16,17 +16,16 @@ const images = [
   { src: new URL("../../imports/happylady.jpg", import.meta.url).href, alt: "Maasai Woman — Joy & Pride" },
   { src: new URL("../../imports/boys.jpg", import.meta.url).href, alt: "Maasai Boys" },
   { src: new URL("../../imports/ladychild.jpg", import.meta.url).href, alt: "Maasai Lady and Child" },
-  // Warrior & culture — Unsplash
-  { src: "https://images.unsplash.com/photo-1580394640019-00d34094ae13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Maasai Woman with Stick" },
-  { src: "https://images.unsplash.com/photo-1704494785222-7ee39e82f88c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Maasai Group in Traditional Dress" },
-  { src: "https://images.unsplash.com/photo-1686716804051-30c28572427c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Maasai Men Together" },
-  { src: "https://images.unsplash.com/photo-1769877820291-f5b7ee398ab3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Warriors with Spears and Shields" },
-  { src: "https://images.unsplash.com/photo-1601419939044-6080a1b9b446?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Maasai Woman in Red" },
-  { src: "https://images.unsplash.com/photo-1563378815186-e1f885990b08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Smiling Maasai Man" },
-  { src: "https://images.unsplash.com/photo-1586397868013-e4c08ba96fc8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Maasai Warrior on the Plains" },
-  { src: "https://images.unsplash.com/photo-1605302596013-2c0a199ec2b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Maasai Woman with Silver Necklace" },
-  { src: "https://images.unsplash.com/photo-1585532280453-56497fa88bbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Maasai Beadwork Bracelets" },
-  { src: "https://images.unsplash.com/photo-1704494785126-9fa711d245f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", alt: "Maasai Cultural Gathering" },
+  { src: new URL("../../imports/ladyjeican.jpg", import.meta.url).href, alt: "Maasai Woman" },
+  { src: new URL("../../imports/circlehands.jpg", import.meta.url).href, alt: "Maasai Group in Traditional Dress" },
+  { src: new URL("../../imports/warrior.webp", import.meta.url).href, alt: "Maasai Warrior" },
+  { src: new URL("../../imports/herograndma.jpg", import.meta.url).href, alt: "Maasai Elder Woman" },
+  { src: new URL("../../imports/herograndpa.jpg", import.meta.url).href, alt: "Maasai Elder Man" },
+  { src: new URL("../../imports/beadwork.webp", import.meta.url).href, alt: "Maasai Beadwork" },
+  { src: new URL("../../imports/cattle.webp", import.meta.url).href, alt: "Maasai Cattle" },
+  { src: new URL("../../imports/fire.webp", import.meta.url).href, alt: "Maasai Traditional Fire" },
+  { src: new URL("../../imports/shoestradition.webp", import.meta.url).href, alt: "Traditional Maasai Sandals" },
+  { src: new URL("../../imports/village.jpg", import.meta.url).href, alt: "Maasai Village" },
 ];
 
 export function Gallery() {

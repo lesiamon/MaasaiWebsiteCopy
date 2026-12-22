@@ -192,7 +192,7 @@ export function CulturalCalendar() {
           className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
         >
           <ImageWithFallback
-            src="https://images.unsplash.com/photo-1769877820291-f5b7ee398ab3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjZXJlbW9ueSUyMGNlbGVicmF0aW9ufGVufDF8fHx8MTc3MzA3OTcxNnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+            src={new URL("../../imports/twomenjumping.jpg", import.meta.url).href}
             alt="Cultural Ceremony"
             className="w-full h-full object-cover"
           />

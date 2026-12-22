@@ -8,7 +8,7 @@ export function Culture() {
     {
       title: "Traditional Dress",
       description: "The Maasai are renowned for their vibrant red shukas (cloths) and intricate beadwork jewelry. The red color symbolizes bravery, strength, and unity.",
-      image: "https://images.unsplash.com/photo-1605302596032-15e67c3cf66a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB0cmFkaXRpb25hbCUyMGNsb3RoaW5nfGVufDF8fHx8MTc3MTQwNDc0OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/happylady.jpg", import.meta.url).href
     },
     {
       title: "Warrior Culture",

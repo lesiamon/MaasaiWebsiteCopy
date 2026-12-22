@@ -29,7 +29,7 @@ export function PhotoContest() {
       location: "Maasai Mara, Kenya",
       votes: 342,
       views: 1250,
-      image: "https://images.unsplash.com/photo-1769877820291-f5b7ee398ab3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3YXJyaW9yJTIwdHJhZGl0aW9uYWx8ZW58MXx8fHwxNzcyNDY2ODUxfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/warrior.jpg", import.meta.url).href,
       description: "A young Maasai warrior silhouetted against the golden savanna sunset",
       category: "Portrait"
     },
@@ -40,7 +40,7 @@ export function PhotoContest() {
       location: "Amboseli, Kenya",
       votes: 289,
       views: 980,
-      image: "https://images.unsplash.com/photo-1606094092594-93c09d76b721?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3b21hbiUyMGJlYWRzfGVufDF8fHx8MTc3MjQ2Njg1Mnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/beadwork.webp", import.meta.url).href,
       description: "Close-up of intricate traditional Maasai beadwork",
       category: "Culture"
     },
@@ -51,7 +51,7 @@ export function PhotoContest() {
       location: "Northern Tanzania",
       votes: 256,
       views: 875,
-      image: "https://images.unsplash.com/photo-1647079926511-a547a24b0e98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjYXR0bGUlMjBoZXJkaW5nfGVufDF8fHx8MTc3MjQ2Njg1N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/cattle.webp", import.meta.url).href,
       description: "Maasai herders guiding their cattle across the vast plains",
       category: "Lifestyle"
     },
@@ -62,7 +62,7 @@ export function PhotoContest() {
       location: "Kajiado, Kenya",
       votes: 423,
       views: 1540,
-      image: "https://images.unsplash.com/photo-1709427327748-a6ebaf65a691?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB2aWxsYWdlJTIwa2VueWF8ZW58MXx8fHwxNzcyNDY2ODUyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/villageroundboma.jpg", import.meta.url).href,
       description: "Traditional Maasai village with Mount Kilimanjaro in background",
       category: "Landscape"
     },
@@ -73,7 +73,7 @@ export function PhotoContest() {
       location: "Ngorongoro, Tanzania",
       votes: 512,
       views: 1920,
-      image: "https://images.unsplash.com/photo-1580394640019-00d34094ae13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBwZW9wbGUlMjBrZW55YXxlbnwxfHx8fDE3NzI0NjY4NTF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/mumandchild.jpg", import.meta.url).href,
       description: "Tender moment between Maasai mother and her baby",
       category: "Portrait"
     },
@@ -84,7 +84,7 @@ export function PhotoContest() {
       location: "Maasai Mara, Kenya",
       votes: 387,
       views: 1340,
-      image: "https://images.unsplash.com/photo-1740630267005-db9af10c0164?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjZXJlbW9ueSUyMGRhbmNlfGVufDF8fHx8MTc3MjQ2Njg1Nnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/twomenjumping.jpg", import.meta.url).href,
       description: "Warriors performing the traditional Adumu jumping dance",
       category: "Culture"
     },
@@ -95,7 +95,7 @@ export function PhotoContest() {
       location: "Serengeti, Tanzania",
       votes: 298,
       views: 1050,
-      image: "https://images.unsplash.com/photo-1623725202930-c40768a6a49a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBtYXJhJTIwbGFuZHNjYXBlfGVufDF8fHx8MTc3MjQ2Njg1M3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/villagesunset.jpg", import.meta.url).href,
       description: "Maasai herder walking through golden grasslands at dusk",
       category: "Landscape"
     },
@@ -106,7 +106,7 @@ export function PhotoContest() {
       location: "Laikipia, Kenya",
       votes: 445,
       views: 1650,
-      image: "https://images.unsplash.com/photo-1746911062158-7e15deb1d2f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBlbGRlciUyMHBvcnRyYWl0fGVufDF8fHx8MTc3MjQ2Njg1OHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/oldman.jpg", import.meta.url).href,
       description: "Portrait of a Maasai elder sharing stories with children",
       category: "Portrait"
     },
@@ -117,7 +117,7 @@ export function PhotoContest() {
       location: "Loita Hills, Kenya",
       votes: 356,
       views: 1180,
-      image: "https://images.unsplash.com/photo-1605302596032-15e67c3cf66a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB0cmFkaXRpb25hbCUyMGNsb3RoaW5nfGVufDF8fHx8MTc3MjQ2Njg1N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: new URL("../../imports/happylady.jpg", import.meta.url).href,
       description: "Traditional ceremony taking place at dawn",
       category: "Culture"
     }

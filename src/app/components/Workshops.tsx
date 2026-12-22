@@ -35,7 +35,7 @@ export function Workshops() {
       enrolled: 8,
       schedule: ["Saturdays 10am-1pm", "Wednesdays 2pm-5pm"],
       includes: ["All materials", "Take-home piece", "Certificate", "Refreshments"],
-      image: "https://images.unsplash.com/photo-1760761038705-e328fbc18cec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBiZWFkd29yayUyMG1ha2luZ3xlbnwxfHx8fDE3NzUwMzUzNDV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/beadwork.webp", import.meta.url).href
     },
     {
       id: 2,
@@ -49,7 +49,7 @@ export function Workshops() {
       enrolled: 6,
       schedule: ["Sundays 9am-1pm"],
       includes: ["Ingredients", "Recipes booklet", "Lunch", "Cooking utensils demo"],
-      image: "https://images.unsplash.com/photo-1628690570354-2e04dc6b141c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB0cmFkaXRpb25hbCUyMGZvb2R8ZW58MXx8fHwxNzc1MDM1MzE2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/fire.webp", import.meta.url).href
     },
     {
       id: 3,
@@ -63,7 +63,7 @@ export function Workshops() {
       enrolled: 12,
       schedule: ["Weekend intensives (Sat-Sun)"],
       includes: ["Workbook", "Audio resources", "Certificate", "Cultural insights"],
-      image: "https://images.unsplash.com/photo-1711362291846-73b40065a77a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBsYW5ndWFnZSUyMGJvb2t8ZW58MXx8fHwxNzczMDc5NzE2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/boys.jpg", import.meta.url).href
     },
     {
       id: 4,
@@ -77,7 +77,7 @@ export function Workshops() {
       enrolled: 15,
       schedule: ["Fridays 5pm-7pm", "Sundays 3pm-5pm"],
       includes: ["Traditional attire provided", "Video recording", "Refreshments"],
-      image: "https://images.unsplash.com/photo-1740630267005-db9af10c0164?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjZXJlbW9ueSUyMGRhbmNlfGVufDF8fHx8MTc3MjQ2Njg1Nnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/twomenjumping.jpg", import.meta.url).href
     },
     {
       id: 5,
@@ -91,7 +91,7 @@ export function Workshops() {
       enrolled: 5,
       schedule: ["Monthly (First weekend)"],
       includes: ["Accommodation", "All meals", "Activities", "Transportation", "Guide"],
-      image: "https://images.unsplash.com/photo-1679065624849-062e96b11085?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB2aWxsYWdlJTIwaHV0c3xlbnwxfHx8fDE3NzMwNzk3MTV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/villageroundboma.jpg", import.meta.url).href
     },
     {
       id: 6,
@@ -105,7 +105,7 @@ export function Workshops() {
       enrolled: 9,
       schedule: ["Thursdays 4pm-7pm"],
       includes: ["Recording session", "Story collection", "Tea and snacks"],
-      image: "https://images.unsplash.com/photo-1617969485919-5791a03a75b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwd29ya3Nob3AlMjBjcmFmdHMlMjBjbGFzc3xlbnwxfHx8fDE3NzE1NzY2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/oldman.jpg", import.meta.url).href
     }
   ];
 
@@ -157,7 +157,7 @@ export function Workshops() {
           className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
         >
           <ImageWithFallback
-            src="https://images.unsplash.com/photo-1627394679866-420e62e74137?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3b21lbiUyMGNyYWZ0c3xlbnwxfHx8fDE3NzUwMzUzNDV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+            src={new URL("../../imports/happylady.jpg", import.meta.url).href}
             alt="Workshop"
             className="w-full h-full object-cover"
           />

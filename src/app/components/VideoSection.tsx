@@ -28,7 +28,7 @@ export function VideoSection() {
             {!isPlaying ? (
               <>
                 <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1740630267005-db9af10c0164?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjZXJlbW9ueSUyMGRhbmNlfGVufDF8fHx8MTc3MjQ2Njg1Nnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                  src={new URL("../../imports/twomenjumping.jpg", import.meta.url).href}
                   alt="Maasai Culture"
                   className="w-full h-full object-cover"
                 />

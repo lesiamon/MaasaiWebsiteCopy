@@ -23,7 +23,7 @@ export function About() {
             transition={{ duration: 0.6 }}
           >
             <ImageWithFallback
-              src="https://images.unsplash.com/photo-1709427327748-a6ebaf65a691?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB2aWxsYWdlJTIwa2VueWF8ZW58MXx8fHwxNzcxNDA0NzQ3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+              src={new URL("../../imports/village.jpg", import.meta.url).href}
               alt="Maasai Village"
               className="w-full h-96 object-cover rounded-lg shadow-xl hover:shadow-2xl transition-shadow"
             />

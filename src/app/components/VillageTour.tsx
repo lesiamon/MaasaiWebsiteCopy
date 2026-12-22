@@ -26,7 +26,7 @@ export function VillageTour() {
         "Boma structure surrounds entire village",
         "Rebuilt every 5-10 years as needed"
       ],
-      image: "https://images.unsplash.com/photo-1679065624849-062e96b11085?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB2aWxsYWdlJTIwaHV0c3xlbnwxfHx8fDE3NzMwNzk3MTV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/villageroundboma.jpg", import.meta.url).href
     },
     {
       id: 2,
@@ -38,7 +38,7 @@ export function VillageTour() {
         "Protected from predators",
         "Morning and evening gathering place"
       ],
-      image: "https://images.unsplash.com/photo-1647079926511-a547a24b0e98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjYXR0bGUlMjBoZXJkaW5nfGVufDF8fHx8MTc3MjQ2Njg1N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/cattle.webp", import.meta.url).href
     },
     {
       id: 3,
@@ -50,7 +50,7 @@ export function VillageTour() {
         "Grass thatched roof",
         "Small windows and low doorway conserve heat"
       ],
-      image: "https://images.unsplash.com/photo-1709427327748-a6ebaf65a691?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB2aWxsYWdlJTIwa2VueWF8ZW58MXx8fHwxNzcyNDY2ODUyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/village.jpg", import.meta.url).href
     },
     {
       id: 4,
@@ -62,7 +62,7 @@ export function VillageTour() {
         "Community celebrations held here",
         "Center of village social life"
       ],
-      image: "https://images.unsplash.com/photo-1720944519195-76650ee46844?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBjb21tdW5pdHklMjBnYXRoZXJpbmd8ZW58MXx8fHwxNzcyNDY2ODU4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/middleofvillage.jpg", import.meta.url).href
     },
     {
       id: 5,
@@ -74,7 +74,7 @@ export function VillageTour() {
         "Women gather to prepare food together",
         "Children learn traditional recipes"
       ],
-      image: "https://images.unsplash.com/flagged/photo-1559155359-ad9116adc821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB3b21lbiUyMGNvbG9yZnVsfGVufDF8fHx8MTc3MzA3OTYzOHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/fire.webp", import.meta.url).href
     },
     {
       id: 6,
@@ -86,7 +86,7 @@ export function VillageTour() {
         "Bond with age-set members",
         "Practice traditional ceremonies"
       ],
-      image: "https://images.unsplash.com/photo-1759217801409-f95619d6c1e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmFkaXRpb25hbCUyMGFmcmljYW4lMjB2aWxsYWdlJTIwaHV0c3xlbnwxfHx8fDE3NzE1NzY2MDF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      image: new URL("../../imports/villaage.jpg", import.meta.url).href
     }
   ];
 

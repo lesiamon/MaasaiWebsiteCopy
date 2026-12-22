@@ -12,7 +12,7 @@ export function Visit() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
             <ImageWithFallback
-              src="https://images.unsplash.com/photo-1623725202930-c40768a6a49a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjBtYXJhJTIwbGFuZHNjYXBlfGVufDF8fHx8MTc3MjQ2Njg1M3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+              src={new URL("../../imports/villagesunset.jpg", import.meta.url).href}
               alt="Maasai Mara Landscape"
               className="w-full h-96 object-cover rounded-lg shadow-xl"
             />

@@ -152,7 +152,7 @@ export function MusicPlayer() {
               className="relative h-80 rounded-xl overflow-hidden shadow-xl"
             >
               <ImageWithFallback
-                src="https://images.unsplash.com/photo-1625994761169-bf23651dfb2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWFzYWklMjB0cmFkaXRpb25hbCUyMG11c2ljJTIwZHJ1bXN8ZW58MXx8fHwxNzczMDc5NzE1fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                src={new URL("../../imports/circlehands.jpg", import.meta.url).href}
                 alt="Traditional Music"
                 className="w-full h-full object-cover"
               />
