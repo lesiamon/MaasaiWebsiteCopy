@@ -1,4 +1,6 @@
 import { BookOpen, HeartHandshake, MapPin, Users } from "lucide-react";
+import { useInView } from "motion/react";
+import { useRef } from "react";
 import impactLandscape from "../../assets/impact/savanna.avif";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
@@ -10,6 +12,9 @@ const themes = [
 ];
 
 export function Stats() {
+  const chartRef = useRef<HTMLDivElement>(null);
+  const chartInView = useInView(chartRef, { once: true, amount: 0.35 });
+
   return (
     <section aria-labelledby="impact-heading" className="relative isolate overflow-hidden bg-[#211a1d] px-4 py-16 text-white sm:py-20">
       <div aria-hidden="true" className="absolute inset-0 -z-20">
@@ -22,7 +27,7 @@ export function Stats() {
           <p className="text-base text-white sm:text-lg">Celebrating Maasai people, their heritage, and the communities keeping it alive.</p>
         </header>
         <figure className="mx-auto grid max-w-4xl items-center gap-6 rounded-2xl border border-white/30 bg-[#211a1d]/85 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:p-8">
-          <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-64">
+          <div ref={chartRef} aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-64">
             <svg viewBox="0 0 240 240" className="size-full">
               {themes.map(({ label, color }, index) => (
                 <circle
@@ -34,12 +39,23 @@ export function Stats() {
                   fill="none"
                   stroke={color}
                   strokeWidth="39"
-                  strokeDasharray="24 76"
+                  strokeDasharray={chartInView ? "24 76" : "0 100"}
                   transform={`rotate(${index * 90 - 88.2} 120 120)`}
+                  className="motion-safe:transition-[stroke-dasharray] motion-safe:duration-[440ms] motion-safe:ease-out motion-reduce:[stroke-dasharray:24_76]"
+                  style={{ transitionDelay: `${index * 160}ms` }}
                 />
               ))}
-              {themes.map(({ label, shortValue, x, y }) => (
-                <text key={label} x={x} y={y} textAnchor="middle" dominantBaseline="central" fill="#211a1d" className="text-[15px] font-semibold tabular-nums">
+              {themes.map(({ label, shortValue, x, y }, index) => (
+                <text
+                  key={label}
+                  x={x}
+                  y={y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill="#211a1d"
+                  className={`text-[15px] font-semibold tabular-nums motion-safe:transition-opacity motion-safe:duration-200 ${chartInView ? "" : "motion-safe:opacity-0"}`}
+                  style={{ transitionDelay: `${index * 160 + 360}ms` }}
+                >
                   {shortValue}
                 </text>
               ))}
