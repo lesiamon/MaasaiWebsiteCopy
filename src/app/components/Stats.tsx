@@ -10,6 +10,7 @@ const themes = [
   { label: "communities", value: "50+", shortValue: "50+", detail: "Local knowledge, livelihoods, and cultural preservation.", color: "#a6cda9", icon: HeartHandshake, x: 65, y: 175 },
   { label: "visitors annually", value: "10,000+", shortValue: "10K+", detail: "Opportunities to learn and engage with Maasai culture respectfully.", color: "#d6bbeb", icon: MapPin, x: 65, y: 65 },
 ];
+const sliceStaggerMs = 240;
 
 export function Stats() {
   const chartRef = useRef<HTMLDivElement>(null);
@@ -41,8 +42,8 @@ export function Stats() {
                   strokeWidth="39"
                   strokeDasharray={chartInView ? "24 76" : "0 100"}
                   transform={`rotate(${index * 90 - 88.2} 120 120)`}
-                  className="motion-safe:transition-[stroke-dasharray] motion-safe:duration-[440ms] motion-safe:ease-out motion-reduce:[stroke-dasharray:24_76]"
-                  style={{ transitionDelay: `${index * 160}ms` }}
+                  className="motion-safe:transition-[stroke-dasharray] motion-safe:duration-[650ms] motion-safe:ease-out motion-reduce:[stroke-dasharray:24_76]"
+                  style={{ transitionDelay: `${index * sliceStaggerMs}ms` }}
                 />
               ))}
               {themes.map(({ label, shortValue, x, y }, index) => (
@@ -54,7 +55,7 @@ export function Stats() {
                   dominantBaseline="central"
                   fill="#211a1d"
                   className={`text-[15px] font-semibold tabular-nums motion-safe:transition-opacity motion-safe:duration-200 ${chartInView ? "" : "motion-safe:opacity-0"}`}
-                  style={{ transitionDelay: `${index * 160 + 360}ms` }}
+                  style={{ transitionDelay: `${index * sliceStaggerMs + 540}ms` }}
                 >
                   {shortValue}
                 </text>
