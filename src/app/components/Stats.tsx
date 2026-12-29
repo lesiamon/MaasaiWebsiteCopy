@@ -3,10 +3,10 @@ import impactLandscape from "../../assets/impact/savanna.avif";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
 const themes = [
-  { label: "Maasai people", detail: "The people whose voices and stories shape this site.", color: "#f6cf72", icon: Users, x: 175, y: 65 },
-  { label: "Living heritage", detail: "Language, stories, music, and traditions passed down through generations.", color: "#f4a79b", icon: BookOpen, x: 175, y: 175 },
-  { label: "Communities", detail: "Local knowledge, livelihoods, and cultural preservation.", color: "#a6cda9", icon: HeartHandshake, x: 65, y: 175 },
-  { label: "Visitors", detail: "Opportunities to learn and engage with Maasai culture respectfully.", color: "#d6bbeb", icon: MapPin, x: 65, y: 65 },
+  { label: "Maasai people", value: "1,000,000+", shortValue: "1M+", detail: "The people whose voices and stories shape this site.", color: "#f6cf72", icon: Users, x: 175, y: 65 },
+  { label: "years of heritage", value: "500+", shortValue: "500+", detail: "Language, stories, music, and traditions passed down through generations.", color: "#f4a79b", icon: BookOpen, x: 175, y: 175 },
+  { label: "communities", value: "50+", shortValue: "50+", detail: "Local knowledge, livelihoods, and cultural preservation.", color: "#a6cda9", icon: HeartHandshake, x: 65, y: 175 },
+  { label: "visitors annually", value: "10,000+", shortValue: "10K+", detail: "Opportunities to learn and engage with Maasai culture respectfully.", color: "#d6bbeb", icon: MapPin, x: 65, y: 65 },
 ];
 
 export function Stats() {
@@ -38,8 +38,10 @@ export function Stats() {
                   transform={`rotate(${index * 90 - 88.2} 120 120)`}
                 />
               ))}
-              {themes.map(({ label, icon: Icon, x, y }) => (
-                <Icon key={label} x={x - 11} y={y - 11} width={22} height={22} stroke="#211a1d" />
+              {themes.map(({ label, shortValue, x, y }) => (
+                <text key={label} x={x} y={y} textAnchor="middle" dominantBaseline="central" fill="#211a1d" className="text-[15px] font-semibold tabular-nums">
+                  {shortValue}
+                </text>
               ))}
             </svg>
             <div className="absolute inset-0 grid place-items-center">
@@ -48,19 +50,19 @@ export function Stats() {
           </div>
           <figcaption>
             <ul className="grid gap-3">
-              {themes.map(({ label, detail, color, icon: Icon }) => (
+              {themes.map(({ label, value, detail, color, icon: Icon }) => (
                 <li key={label} className="flex gap-3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-lg text-[#211a1d]" style={{ backgroundColor: color }}>
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-semibold">{label}</p>
+                    <p className="font-semibold"><span className="tabular-nums">{value}</span> {label}</p>
                     <p className="text-sm text-stone-200">{detail}</p>
                   </div>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 border-t border-white/30 pt-3 text-sm text-stone-200">The slices show themes, not measured proportions.</p>
+            <p className="mt-5 border-t border-white/30 pt-3 text-sm text-stone-200">The figures measure different things, so slice sizes don’t represent proportions.</p>
           </figcaption>
         </figure>
       </div>
