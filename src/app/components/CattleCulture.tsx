@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Heart, TrendingUp, Sparkles, Award } from "lucide-react";
 import { useState } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import herdingPhoto from "../../imports/cattle.webp";
 import blackCoat from "../../assets/cattle-coats/black.avif";
 import redCoat from "../../assets/cattle-coats/red.avif";
 import whiteCoat from "../../assets/cattle-coats/white.avif";
@@ -247,8 +248,16 @@ export function CattleCulture() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white rounded-2xl p-8 md:p-12"
+          className="relative isolate overflow-hidden rounded-2xl bg-stone-900 p-6 text-white sm:p-8 md:p-12"
         >
+          <div aria-hidden="true" className="absolute inset-0 -z-20">
+            <ImageWithFallback
+              src={herdingPhoto}
+              alt=""
+              className="block size-full object-cover object-[38%_58%] md:object-center"
+            />
+          </div>
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/65 md:bg-linear-to-r md:from-black/80 md:via-black/60 md:to-black/35" />
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <h3 className="text-3xl mb-4">A Day in the Life of a Herder</h3>
@@ -288,16 +297,16 @@ export function CattleCulture() {
               </div>
             </div>
             <div className="space-y-4">
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+              <div className="rounded-xl border border-white/25 bg-black/55 p-5 backdrop-blur-sm sm:p-6">
                 <h4 className="text-2xl mb-3">Traditional Knowledge</h4>
-                <p className="text-white/90">
+                <p className="text-white">
                   Young boys learn cattle herding from age 5-6, memorizing each animal's unique characteristics, 
                   temperament, and needs. This knowledge is passed down through generations.
                 </p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+              <div className="rounded-xl border border-white/25 bg-black/55 p-5 backdrop-blur-sm sm:p-6">
                 <h4 className="text-2xl mb-3">Modern Challenges</h4>
-                <p className="text-white/90">
+                <p className="text-white">
                   Climate change, land disputes, and modernization threaten traditional pastoral practices, 
                   but the Maasai continue to adapt while preserving their deep connection to cattle.
                 </p>
