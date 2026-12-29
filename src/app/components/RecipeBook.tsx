@@ -11,7 +11,7 @@ const pages = [
     title: "Cultured milk",
     icon: Milk,
     photo: milkPhoto,
-    alt: "An earthenware cup filled with milk on a wooden table",
+    alt: "A woman in a red wrap milking a cow into a gourd",
     introduction: "Milk from cattle is central to traditional Maasai foodways. Fresh and soured milk are both part of that tradition, and preparations vary by community.",
   },
   {
@@ -19,7 +19,7 @@ const pages = [
     title: "Fire-roasted goat",
     icon: Flame,
     photo: meatPhoto,
-    alt: "Roasted goat chops on a wooden platter with embers in the background",
+    alt: "A man tending an outdoor fire beside meat set up for roasting",
     introduction: "Roasting meat over a fire is one way to prepare it for sharing. In Maasai communities, meat is often associated with gatherings and special occasions.",
   },
 ];
@@ -62,7 +62,7 @@ export function RecipeBook() {
               <ImageWithFallback
                 src={page.photo}
                 alt={page.alt}
-                className="aspect-[8/9] w-full rounded-xl border border-stone-200 object-cover"
+                className="block aspect-[3/2] w-full rounded-xl border border-stone-200 bg-amber-50 object-contain"
               />
             </motion.article>
           </div>
