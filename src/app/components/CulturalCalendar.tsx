@@ -42,7 +42,7 @@ export function CulturalCalendar() {
     },
     {
       id: 3,
-      name: "Eudoto/Enkiama",
+      name: "Eudoto",
       month: "December - January",
       description: "Circumcision ceremony for boys becoming warriors",
       significance: "Critical rite of passage marking entry into manhood",
@@ -54,9 +54,9 @@ export function CulturalCalendar() {
       id: 4,
       name: "Emuratta",
       month: "June - August",
-      description: "Female circumcision ceremony (now largely discontinued)",
-      significance: "Traditional coming-of-age for girls",
-      participants: "Young women and female community members",
+      description: "male circumcision ceremony ",
+      significance: "Traditional coming-of-age for boys",
+      participants: "Young men and female community members",
       duration: "Varies",
       category: "Ceremony"
     },
