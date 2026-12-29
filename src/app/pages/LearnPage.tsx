@@ -1,7 +1,7 @@
 import { PageShell } from "../components/layout/PageShell";
 import { LanguageLearning } from "../components/LanguageLearning";
 import { MusicPlayer } from "../components/MusicPlayer";
-import { Recipes } from "../components/Recipes";
+import { RecipeBook } from "../components/RecipeBook";
 
 const sections = [
   { id: "language", label: "Speak Maa" },
@@ -20,7 +20,7 @@ export function LearnPage() {
     >
       <LanguageLearning />
       <MusicPlayer />
-      <Recipes />
+      <RecipeBook />
     </PageShell>
   );
 }
