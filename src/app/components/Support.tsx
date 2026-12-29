@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Heart, GraduationCap, Droplet, Home, Sparkles, TrendingUp } from "lucide-react";
-import { useState } from "react";
 import { toast } from "sonner";
 
 interface Project {
@@ -15,10 +14,23 @@ interface Project {
   urgency: "High" | "Medium" | "Low";
 }
 
-export function Support() {
-  const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
-  const [customAmount, setCustomAmount] = useState("");
+function DonationButton({ label, name, message }: { label: string; name?: string; message?: string }) {
+  return (
+    <button
+      type="button"
+      aria-label={name}
+      onClick={() => toast.info("Coming soon", {
+        id: "support-coming-soon",
+        description: message ?? "Online donations are not available yet. No payment was taken.",
+      })}
+      className="w-full min-h-11 rounded-lg bg-red-800 px-4 py-3 text-sm font-medium text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800"
+    >
+      {label}
+    </button>
+  );
+}
 
+export function Support() {
   const projects: Project[] = [
     {
       id: 1,
@@ -82,19 +94,6 @@ export function Support() {
     }
   ];
 
-  const donationAmounts = [25, 50, 100, 250, 500, 1000];
-
-  const handleDonate = () => {
-    const amount = customAmount || selectedAmount;
-    if (amount) {
-      toast.success(`Thank you for your donation of $${amount}!`);
-      setSelectedAmount(null);
-      setCustomAmount("");
-    } else {
-      toast.error("Please select or enter an amount");
-    }
-  };
-
   const getProgressColor = (percentage: number) => {
     if (percentage >= 75) return "bg-green-500";
     if (percentage >= 50) return "bg-yellow-500";
@@ -123,7 +122,7 @@ export function Support() {
             Support Our Community
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Your contribution makes a direct impact on Maasai communities, empowering them while preserving their rich culture
+            Explore community projects in education, clean water, healthcare, and cultural preservation. Online donations are coming soon.
           </p>
         </motion.div>
 
@@ -148,7 +147,7 @@ export function Support() {
             className="absolute bottom-8 left-0 right-0 text-center text-white px-8"
           >
             <h3 className="text-3xl md:text-4xl mb-2">Together We Thrive</h3>
-            <p className="text-xl text-white/90">100% of donations go directly to community projects</p>
+            <p className="text-xl text-white/90">Discover projects supporting Maasai communities</p>
           </motion.div>
         </motion.div>
 
@@ -213,77 +212,25 @@ export function Support() {
                     </p>
                   </div>
 
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition-colors"
-                  >
-                    Support This Project
-                  </motion.button>
+                  <DonationButton label="Support This Project" name={`Support This Project: ${project.title}`} />
                 </div>
               </motion.div>
             );
           })}
         </div>
 
-        {/* Donation Form */}
+        {/* General donations preview */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="bg-white rounded-2xl shadow-2xl p-8 md:p-12 mb-12"
         >
-          <h3 className="text-3xl mb-6 text-center">Make a General Donation</h3>
-          
-          {/* Quick Amounts */}
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-3 mb-6">
-            {donationAmounts.map((amount) => (
-              <motion.button
-                key={amount}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  setSelectedAmount(amount);
-                  setCustomAmount("");
-                }}
-                className={`py-4 rounded-lg transition-all ${
-                  selectedAmount === amount
-                    ? "bg-red-600 text-white shadow-lg"
-                    : "bg-gray-100 hover:bg-gray-200"
-                }`}
-              >
-                ${amount}
-              </motion.button>
-            ))}
+          <div className="mx-auto max-w-md text-center">
+            <h3 className="text-3xl mb-3 text-gray-900">Make a General Donation</h3>
+            <p className="mb-5 text-gray-700">Online giving is coming soon. Donations aren’t being accepted on this site yet.</p>
+            <DonationButton label="Donate Now" />
           </div>
-
-          {/* Custom Amount */}
-          <div className="mb-6">
-            <label className="block text-gray-700 mb-2">Or enter custom amount:</label>
-            <input
-              type="number"
-              value={customAmount}
-              onChange={(e) => {
-                setCustomAmount(e.target.value);
-                setSelectedAmount(null);
-              }}
-              placeholder="Enter amount"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent"
-            />
-          </div>
-
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={handleDonate}
-            className="w-full bg-gradient-to-r from-red-600 to-orange-600 text-white py-4 rounded-lg text-lg hover:shadow-xl transition-all"
-          >
-            Donate Now
-          </motion.button>
-
-          <p className="text-sm text-gray-600 text-center mt-4">
-            All donations are tax-deductible. You will receive a receipt via email.
-          </p>
         </motion.div>
 
         {/* Impact Stats */}
@@ -330,7 +277,10 @@ export function Support() {
             <div className="text-center">
               <Heart className="w-12 h-12 mx-auto mb-3" />
               <h4 className="text-xl mb-2">Sponsor a Child</h4>
-              <p className="text-white/90">Direct support for education</p>
+              <p className="text-white mb-3">Direct support for education</p>
+              <div className="mx-auto max-w-52 rounded-lg p-1 bg-white">
+                <DonationButton label="Learn about sponsorship" message="Online sponsorship is not available yet. No payment was taken." />
+              </div>
             </div>
             <div className="text-center">
               <Sparkles className="w-12 h-12 mx-auto mb-3" />
