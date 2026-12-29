@@ -6,7 +6,7 @@ import { RecipeBook } from "../components/RecipeBook";
 const sections = [
   { id: "language", label: "Speak Maa" },
   { id: "music", label: "Music" },
-  { id: "recipes", label: "Recipes" },
+  { id: "recipes", label: "Food Traditions" },
 ];
 
 export function LearnPage() {
@@ -14,7 +14,7 @@ export function LearnPage() {
     <PageShell
       eyebrow="Chapter Three"
       title="Learn"
-      description="Speak a little Maa, hear the songs, and cook the food."
+      description="Speak a little Maa, hear the songs, and explore Maasai food traditions."
       gradient="from-blue-800 via-indigo-700 to-purple-700"
       sections={sections}
     >
