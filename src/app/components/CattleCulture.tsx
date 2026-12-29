@@ -8,9 +8,9 @@ import whiteCoat from "../../assets/cattle-coats/white.avif";
 import spottedCoat from "../../assets/cattle-coats/spotted.avif";
 
 const cattleColors = [
-  { color: "Black", coat: "A solid black coat, with deep charcoal tones where light catches the hair.", photo: blackCoat, alt: "A black cow seen from the side in grassland", meaning: "Strength and power", preference: "Highly valued for ceremonies" },
+  { color: "Black", coat: "A solid black coat, with deep charcoal tones where light catches the hair.", photo: blackCoat, alt: "A black cow resting in a grassy field", meaning: "Strength and power", preference: "Highly valued for ceremonies" },
   { color: "Red", coat: "A reddish-brown coat, ranging from warm copper to deep chestnut.", photo: redCoat, alt: "A cow with a solid reddish-brown coat", meaning: "Courage and vitality", preference: "Preferred by warriors" },
-  { color: "White", coat: "A predominantly white coat that may appear ivory or pale cream.", photo: whiteCoat, alt: "A cream-white cow seen from the side in grassland", meaning: "Purity and peace", preference: "Sacred and ceremonial" },
+  { color: "White", coat: "A predominantly white coat that may appear ivory or pale cream.", photo: whiteCoat, alt: "A cream-white cow standing among a herd", meaning: "Purity and peace", preference: "Sacred and ceremonial" },
   { color: "Spotted", coat: "A light coat with irregular dark patches that can vary in size, shape, and placement.", photo: spottedCoat, alt: "A white cow with irregular dark brown patches", meaning: "Beauty and uniqueness", preference: "Aesthetically prized" },
 ];
 
@@ -172,7 +172,7 @@ export function CattleCulture() {
               <ImageWithFallback
                 src={coat.photo}
                 alt={coat.alt}
-                className="block aspect-[4/3] w-full rounded-xl border border-amber-900/15 bg-[#f6e8cb] object-cover"
+                className="block aspect-[3/2] w-full rounded-xl border border-amber-900/15 bg-[#f6e8cb] object-contain"
               />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-red-800">Coat guide</p>
