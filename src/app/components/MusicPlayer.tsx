@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 const songs = [
   { id: "_WZJznA9EDk", title: "Enkai Ewalata", artist: "Resian Leperes", duration: "3:45" },
   { id: "yMyoFPLQZZ0", title: "Nampa Aai Enkai", artist: "Lydia Naserian", duration: "5:34" },
+  { id: "AMypY1X1M4E", title: "Elototo", artist: "Everline Moipaai", duration: "3:11" },
 ];
 
 export function MusicPlayer() {
