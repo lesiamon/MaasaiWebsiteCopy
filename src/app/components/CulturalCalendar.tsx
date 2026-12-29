@@ -1,8 +1,7 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { Calendar, MapPin, Users, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Users, Clock } from "lucide-react";
 import { useState } from "react";
-import { SkeletonCard, useReady } from "./ui/Skeleton";
 
 interface Event {
   id: number;
@@ -15,9 +14,41 @@ interface Event {
   category: "Ceremony" | "Festival" | "Seasonal" | "Spiritual";
 }
 
+const categoryColors: Record<Event["category"], string> = {
+  Ceremony: "bg-red-100 text-red-800",
+  Festival: "bg-orange-100 text-orange-900",
+  Seasonal: "bg-green-100 text-green-900",
+  Spiritual: "bg-purple-100 text-purple-900",
+};
+
+const calendarPhotos = {
+  jumping: { src: new URL("../../imports/twomenjumping.jpg", import.meta.url).href, alt: "Two figures jumping at sunrise beside an acacia tree" },
+  village: { src: new URL("../../imports/villagesunset.jpg", import.meta.url).href, alt: "A Maasai village and its surrounding landscape" },
+  community: { src: new URL("../../imports/circlehands.jpg", import.meta.url).href, alt: "People in traditional dress joining hands in a circle" },
+  cattle: { src: new URL("../../imports/cattle.webp", import.meta.url).href, alt: "Cattle in a pastoral setting" },
+  landscape: { src: new URL("../../imports/oldman.jpg", import.meta.url).href, alt: "A man looking over the grasslands at sunset" },
+};
+
+const eventPhotos: Record<number, keyof typeof calendarPhotos> = {
+  1: "jumping",
+  2: "community",
+  3: "village",
+  4: "village",
+  5: "cattle",
+  6: "cattle",
+  7: "landscape",
+  8: "jumping",
+  9: "community",
+  10: "landscape",
+  11: "village",
+  12: "community",
+};
+
 export function CulturalCalendar() {
-  const ready = useReady(400);
-  const [selectedMonth, setSelectedMonth] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [pageIndex, setPageIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const reduceMotion = useReducedMotion();
 
   const events: Event[] = [
     {
@@ -142,154 +173,124 @@ export function CulturalCalendar() {
     }
   ];
 
-  const months = ["All", ...Array.from(new Set(events.map(e => e.month)))];
-
-  const filteredEvents = selectedMonth === "All" 
+  const filteredEvents = selectedCategory === "All"
     ? events 
-    : events.filter(e => e.month === selectedMonth);
-
-  const getCategoryColor = (category: string) => {
-    switch (category) {
-      case "Ceremony": return "bg-red-100 text-red-600";
-      case "Festival": return "bg-orange-100 text-orange-600";
-      case "Seasonal": return "bg-green-100 text-green-600";
-      case "Spiritual": return "bg-purple-100 text-purple-600";
-      default: return "bg-gray-100 text-gray-600";
-    }
-  };
+    : events.filter(e => e.category === selectedCategory);
+  const event = filteredEvents[pageIndex];
+  const photo = calendarPhotos[eventPhotos[event.id] ?? "village"];
+  const eventDetails = [
+    { label: "Timing", Icon: Calendar, value: event.month },
+    { label: "Duration", Icon: Clock, value: event.duration },
+    { label: "Participants", Icon: Users, value: event.participants },
+  ];
 
   return (
-    <section id="calendar" className="py-20 px-4 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            whileInView={{ scale: 1, rotate: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 200 }}
-            className="inline-block mb-4"
-          >
-            <Calendar className="w-16 h-16 text-red-600 mx-auto" />
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl mb-4 text-gray-900">
+    <section id="calendar" aria-labelledby="calendar-heading" className="py-20 px-4 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+      <div className="max-w-5xl mx-auto">
+        <header className="text-center mb-8">
+          <Calendar aria-hidden="true" className="mx-auto mb-4 size-12 text-red-800" />
+          <h2 id="calendar-heading" className="text-4xl md:text-5xl mb-4 text-gray-900">
             Cultural Calendar
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Explore the rich tapestry of Maasai ceremonies, festivals, and seasonal celebrations throughout the year
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+            Explore Maasai ceremonies, gatherings, and seasons one page at a time.
           </p>
-        </motion.div>
+        </header>
 
-        {/* Hero Image */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
-        >
-          <ImageWithFallback
-            src={new URL("../../imports/twomenjumping.jpg", import.meta.url).href}
-            alt="Cultural Ceremony"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="absolute bottom-8 left-8 text-white"
-          >
-            <h3 className="text-3xl md:text-4xl mb-2">Year-Round Celebrations</h3>
-            <p className="text-xl text-white/90">Every season brings unique traditions and gatherings</p>
-          </motion.div>
-        </motion.div>
-
-        {/* Category Legend */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
-        >
-          {["Ceremony", "Festival", "Seasonal", "Spiritual"].map((category) => (
-            <div key={category} className="flex items-center gap-2">
-              <div className={`w-4 h-4 rounded-full ${getCategoryColor(category)}`}></div>
-              <span className="text-gray-700">{category}</span>
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Events Grid */}
-        {!ready ? (
-          <div className="grid md:grid-cols-2 gap-6">
-            {Array.from({ length: 4 }).map((_, i) => <SkeletonCard key={i} />)}
+        <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7">
+            <p className="font-medium text-stone-900">Year-round traditions</p>
+            <label className="flex flex-wrap items-center gap-2 text-sm text-stone-700">
+              Category
+              <select
+                value={selectedCategory}
+                onChange={(e) => {
+                  setSelectedCategory(e.target.value);
+                  setPageIndex(0);
+                  setDirection(1);
+                }}
+                className="min-h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800"
+              >
+                <option value="All">All events</option>
+                {Object.keys(categoryColors).map(category => <option key={category}>{category}</option>)}
+              </select>
+            </label>
           </div>
-        ) : (
-        <div className="space-y-6">
-          {filteredEvents.map((event, index) => (
-            <motion.div
+          <div className="overflow-hidden border-y border-stone-200 bg-[#fffbf0] [perspective:1200px]">
+            <motion.article
               key={event.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ scale: 1.02 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden"
+              id="calendar-event-page"
+              aria-labelledby="calendar-event-title"
+              initial={reduceMotion ? false : { rotateY: -direction * 20, opacity: 0.65 }}
+              animate={{ rotateY: 0, opacity: 1 }}
+              transition={{ duration: reduceMotion ? 0 : 0.26, ease: "easeOut" }}
+              style={{ transformOrigin: direction > 0 ? "left center" : "right center" }}
+              className="grid items-center gap-6 border-l-4 border-red-800 bg-[#fffbf0] p-5 sm:gap-8 sm:p-8 md:grid-cols-2"
             >
-              <div className="p-6 md:p-8">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className={`px-3 py-1 rounded-full text-sm ${getCategoryColor(event.category)}`}>
-                        {event.category}
-                      </span>
-                      <h3 className="text-2xl md:text-3xl">{event.name}</h3>
+              <figure className="min-w-0">
+                <ImageWithFallback src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full rounded-xl border border-stone-200 object-cover" />
+                <figcaption className="mt-2 text-sm text-stone-600">Illustrative photo</figcaption>
+              </figure>
+              <div className="min-w-0">
+                <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${categoryColors[event.category]}`}>
+                  {event.category}
+                </span>
+                <h3 id="calendar-event-title" className="mb-3 mt-3 font-serif text-3xl text-red-900 sm:text-4xl">{event.name}</h3>
+                <p className="text-stone-800">{event.description}</p>
+                <dl className="my-4 space-y-2 border-y border-amber-900/20 py-4 text-sm text-stone-800">
+                  {eventDetails.map(({ label, Icon, value }) => (
+                    <div key={label} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                      <dt className="inline-flex items-center gap-2 font-semibold">
+                        <Icon aria-hidden="true" className="size-4 text-red-800" />
+                        {label}:
+                      </dt>
+                      <dd>{value}</dd>
                     </div>
-                    <div className="flex flex-wrap items-center gap-4 text-gray-600 mb-4">
-                      <div className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4" />
-                        <span>{event.month}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4" />
-                        <span>{event.duration}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Users className="w-4 h-4" />
-                        <span>{event.participants}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <div>
-                    <h4 className="text-sm uppercase text-gray-500 mb-1">Description</h4>
-                    <p className="text-gray-700">{event.description}</p>
-                  </div>
-                  <div className="bg-red-50 rounded-lg p-4">
-                    <h4 className="text-sm uppercase text-red-600 mb-1">Significance</h4>
-                    <p className="text-gray-700">{event.significance}</p>
-                  </div>
+                  ))}
+                </dl>
+                <div className="rounded-lg bg-red-50 px-4 py-3">
+                  <h4 className="mb-1 text-sm font-semibold text-red-900">Significance</h4>
+                  <p className="text-sm text-stone-800">{event.significance}</p>
                 </div>
               </div>
-            </motion.div>
-          ))}
+            </motion.article>
+          </div>
+          <nav aria-label="Cultural calendar pages" className="grid grid-cols-[auto_1fr_auto] items-center gap-2 px-3 py-4 sm:px-7">
+            {[
+              { label: "Previous", step: -1, Icon: ArrowLeft, position: "col-start-1" },
+              { label: "Next", step: 1, Icon: ArrowRight, position: "col-start-3" },
+            ].map(({ label, step, Icon, position }) => {
+              const target = pageIndex + step;
+              const unavailable = target < 0 || target >= filteredEvents.length;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={`${label} event page`}
+                  aria-controls="calendar-event-page"
+                  aria-disabled={unavailable}
+                  onClick={() => {
+                    if (unavailable) return;
+                    setDirection(step);
+                    setPageIndex(target);
+                  }}
+                  className={`${position} row-start-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-red-800 bg-red-800 px-2.5 text-sm font-medium text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800 aria-disabled:cursor-default aria-disabled:border-stone-200 aria-disabled:bg-stone-100 aria-disabled:text-stone-600 sm:px-4`}
+                >
+                  {step < 0 && <Icon aria-hidden="true" className="size-4" />}
+                  {label}
+                  {step > 0 && <Icon aria-hidden="true" className="size-4" />}
+                </button>
+              );
+            })}
+            <p aria-live="polite" aria-atomic="true" className="col-start-2 row-start-1 text-center text-sm font-medium text-stone-700">
+              Page {pageIndex + 1} of {filteredEvents.length}
+              <span className="sr-only">: {event.name}</span>
+            </p>
+          </nav>
         </div>
-        )}
 
         {/* Info Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-12 bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-2xl p-8 md:p-12"
-        >
+        <div className="mt-12 bg-gradient-to-r from-red-800 to-orange-800 text-white rounded-2xl p-8 md:p-12">
           <div className="grid md:grid-cols-2 gap-8">
             <div>
               <h3 className="text-3xl mb-4">Living Calendar</h3>
@@ -314,7 +315,7 @@ export function CulturalCalendar() {
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
