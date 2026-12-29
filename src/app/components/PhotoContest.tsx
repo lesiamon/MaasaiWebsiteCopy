@@ -3,6 +3,15 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Camera, Upload, Award, Heart, Eye, TrendingUp } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import portraitPrizePhoto from "../../imports/herograndpa.jpg";
+import beadworkPrizePhoto from "../../imports/beadwork.webp";
+import dancePrizePhoto from "../../imports/twomenjumping.jpg";
+
+const prizes = [
+  { title: "1st Prize", detail: "KSH 65,000 + Featured Exhibition", image: portraitPrizePhoto, position: "50% 40%", Icon: Award },
+  { title: "2nd Prize", detail: "KSH 39,000 + Gallery Feature", image: beadworkPrizePhoto, position: "50% 55%", Icon: TrendingUp },
+  { title: "3rd Prize", detail: "KSH 26,000 + Social Media Feature", image: dancePrizePhoto, position: "50% 55%", Icon: Camera },
+];
 
 interface Photo {
   id: number;
@@ -176,25 +185,19 @@ export function PhotoContest() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white rounded-2xl p-8 mb-12"
+          className="mb-12 grid gap-4 text-white md:grid-cols-3"
         >
-          <div className="grid md:grid-cols-3 gap-6 text-center">
-            <div>
-              <Award className="w-10 h-10 mx-auto mb-3" />
-              <h4 className="text-xl mb-2">1st Prize</h4>
-              <p className="text-white/90">KSH 65,000 + Featured Exhibition</p>
+          {prizes.map(({ title, detail, image, position, Icon }) => (
+            <div key={title} className="relative isolate flex min-h-60 flex-col items-start justify-end overflow-hidden rounded-2xl bg-stone-900 p-5 shadow-md sm:p-6">
+              <ImageWithFallback src={image} alt="" className="absolute inset-0 -z-20 block size-full object-cover" style={{ objectPosition: position }} />
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/95 via-black/65 to-black/5" />
+              <span className="mb-3 grid size-9 place-items-center rounded-full bg-amber-100 text-stone-900">
+                <Icon aria-hidden="true" className="size-5" />
+              </span>
+              <h3 className="mb-1 text-xl font-semibold text-white">{title}</h3>
+              <p className="text-sm text-white">{detail}</p>
             </div>
-            <div>
-              <TrendingUp className="w-10 h-10 mx-auto mb-3" />
-              <h4 className="text-xl mb-2">2nd Prize</h4>
-              <p className="text-white/90">KSH 39,000 + Gallery Feature</p>
-            </div>
-            <div>
-              <Camera className="w-10 h-10 mx-auto mb-3" />
-              <h4 className="text-xl mb-2">3rd Prize</h4>
-              <p className="text-white/90">KSH 26,000 + Social Media Feature</p>
-            </div>
-          </div>
+          ))}
         </motion.div>
 
         {/* Category Filter */}
