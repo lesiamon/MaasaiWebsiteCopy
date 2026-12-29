@@ -1,8 +1,6 @@
-import { motion } from "motion/react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { Volume2, BookOpen, Award, PlayCircle, CheckCircle2 } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight, Volume2, BookOpen, Award, PlayCircle, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 
 const STORAGE_KEY = "maasai-learned-phrases";
 
@@ -28,8 +26,10 @@ interface Phrase {
 
 export function LanguageLearning() {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [playingPhrase, setPlayingPhrase] = useState<string | null>(null);
+  const [pageIndex, setPageIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [learned, setLearned] = useState<Set<string>>(loadLearned);
+  const reduceMotion = useReducedMotion();
 
   const toggleLearned = (maa: string) => {
     setLearned(prev => {
@@ -70,93 +70,42 @@ export function LanguageLearning() {
     ? phrases 
     : phrases.filter(p => p.category === selectedCategory);
 
-  const playPronunciation = (phrase: string) => {
-    setPlayingPhrase(phrase);
-    toast.info("Audio feature coming soon!");
-    setTimeout(() => setPlayingPhrase(null), 1000);
+  const phrase = filteredPhrases[pageIndex];
+  const isLearned = learned.has(phrase.maa);
+
+  const turnPage = (step: number) => {
+    const next = pageIndex + step;
+    if (next < 0 || next >= filteredPhrases.length) return;
+    setDirection(step);
+    setPageIndex(next);
   };
 
   return (
     <section id="language" className="py-20 px-4 bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-block mb-4"
-          >
-            <BookOpen className="w-16 h-16 text-red-600 mx-auto" />
-          </motion.div>
+        <div className="text-center mb-8">
+          <BookOpen aria-hidden="true" className="w-12 h-12 text-red-700 mx-auto mb-4" />
           <h2 className="text-4xl md:text-5xl mb-4 text-gray-900">
             Learn Maa Language
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Discover the beautiful Maasai language - essential phrases, pronunciation guides, and cultural context
+            Explore essential Maa phrases one page at a time.
           </p>
-        </motion.div>
-
-        {/* Hero Image */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
-        >
-          <ImageWithFallback
-            src={new URL("../../imports/boys.jpg", import.meta.url).href}
-            alt="Language Learning"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-          <div className="absolute bottom-8 left-8 text-white">
-            <h3 className="text-3xl md:text-4xl mb-2">Start Your Journey</h3>
-            <p className="text-xl text-white/90">Master the basics of Maa in minutes</p>
-          </div>
-        </motion.div>
-
-        {/* Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
-        >
-          {categories.map((category) => (
-            <motion.button
-              key={category}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2 rounded-full transition-all ${
-                selectedCategory === category
-                  ? "bg-red-600 text-white shadow-lg"
-                  : "bg-white text-gray-700 hover:bg-gray-100 shadow"
-              }`}
-            >
-              {category}
-            </motion.button>
-          ))}
-        </motion.div>
+        </div>
 
         {/* Progress bar */}
         {learned.size > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 bg-white dark:bg-[#2a1810] rounded-xl px-6 py-4 shadow-md"
+            className="max-w-3xl mx-auto mb-6 bg-white dark:bg-[#2a1810] rounded-xl px-6 py-4 shadow-md"
           >
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-gray-700 dark:text-[#f5e6d3]">
                 Your progress
               </span>
               <span className="text-sm font-bold text-red-600">
-                {learned.size} / {phrases.length} words learned
+                {learned.size} / {phrases.length} phrases learned
               </span>
             </div>
             <div className="h-2 bg-gray-100 dark:bg-[#3d2215] rounded-full overflow-hidden">
@@ -175,60 +124,86 @@ export function LanguageLearning() {
           </motion.div>
         )}
 
-        {/* Phrases Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {filteredPhrases.map((phrase, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ y: -5 }}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all"
+        <div className="max-w-3xl mx-auto mb-12 rounded-2xl border border-stone-200 bg-white shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7">
+            <p className="flex items-center gap-2 font-medium text-stone-800">
+              <BookOpen aria-hidden="true" className="size-5 text-red-700" />
+              Maa phrasebook
+            </p>
+            <label className="flex flex-wrap items-center gap-2 text-sm text-stone-700">
+              Topic
+              <select
+                value={selectedCategory}
+                onChange={(event) => {
+                  setSelectedCategory(event.target.value);
+                  setPageIndex(0);
+                  setDirection(1);
+                }}
+                className="min-h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+              >
+                {categories.map((category) => (
+                  <option key={category} value={category}>{category === "All" ? "All topics" : category}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="overflow-hidden border-y border-stone-200 bg-amber-50/60 [perspective:1200px]">
+            <motion.article
+              key={phrase.maa}
+              id="maa-phrase-page"
+              initial={reduceMotion ? false : { rotateY: direction * -24, opacity: 0.55 }}
+              animate={{ rotateY: 0, opacity: 1 }}
+              transition={{ duration: reduceMotion ? 0 : 0.26, ease: "easeOut" }}
+              style={{ transformOrigin: direction > 0 ? "left center" : "right center" }}
+              className="min-h-80 border-l-4 border-red-800 bg-[#fffbf0] px-5 py-7 sm:px-8"
             >
-              <div className="flex items-start justify-between mb-3">
-                <span className="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full">
-                  {phrase.category}
-                </span>
-                <div className="flex gap-1">
-                  <motion.button
-                    whileHover={{ scale: 1.2 }}
-                    whileTap={{ scale: 0.9 }}
-                    onClick={() => playPronunciation(phrase.maa)}
-                    aria-label={`Play pronunciation for ${phrase.maa}`}
-                    className={`p-2 rounded-full transition-colors ${
-                      playingPhrase === phrase.maa
-                        ? "bg-red-600 text-white"
-                        : "bg-gray-100 text-gray-600 hover:bg-red-100"
-                    }`}
-                  >
-                    <Volume2 className="w-5 h-5" />
-                  </motion.button>
-                  <motion.button
-                    whileHover={{ scale: 1.2 }}
-                    whileTap={{ scale: 0.9 }}
-                    onClick={() => toggleLearned(phrase.maa)}
-                    aria-label={learned.has(phrase.maa) ? `Unmark ${phrase.maa} as learned` : `Mark ${phrase.maa} as learned`}
-                    aria-pressed={learned.has(phrase.maa)}
-                    className={`p-2 rounded-full transition-colors ${
-                      learned.has(phrase.maa)
-                        ? "bg-green-500 text-white"
-                        : "bg-gray-100 text-gray-400 hover:bg-green-100 hover:text-green-600"
-                    }`}
-                  >
-                    <CheckCircle2 className="w-5 h-5" />
-                  </motion.button>
-                </div>
-              </div>
-              <h3 className="text-2xl text-red-600 mb-2">{phrase.maa}</h3>
-              <p className="text-gray-600 text-sm mb-2">/{phrase.pronunciation}/</p>
-              <p className="text-lg text-gray-900">{phrase.english}</p>
-              {learned.has(phrase.maa) && (
-                <p className="text-xs text-green-600 font-medium mt-2">Learned</p>
-              )}
-            </motion.div>
-          ))}
+              <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-800">
+                {phrase.category}
+              </span>
+              <h3 lang="mas" className="mb-2 mt-5 font-serif text-4xl text-red-900 sm:text-5xl">{phrase.maa}</h3>
+              <p className="text-xl text-stone-900">{phrase.english}</p>
+              <dl className="my-5 border-t border-amber-900/20 pt-4">
+                <dt className="text-sm font-medium text-stone-700">Pronunciation</dt>
+                <dd className="mt-1 text-base text-stone-900">{phrase.pronunciation}</dd>
+              </dl>
+              <button
+                type="button"
+                onClick={() => toggleLearned(phrase.maa)}
+                aria-label={`Mark ${phrase.maa} as learned`}
+                aria-pressed={isLearned}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${
+                  isLearned ? "bg-green-100 text-green-900 hover:bg-green-200" : "bg-stone-100 text-stone-900 hover:bg-stone-200"
+                }`}
+              >
+                <CheckCircle2 aria-hidden="true" className="size-5" />
+                {isLearned ? "Learned" : "Mark as learned"}
+              </button>
+            </motion.article>
+          </div>
+          <nav aria-label="Phrasebook pages" className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7">
+            <p aria-live="polite" aria-atomic="true" className="basis-full text-center text-sm font-medium text-stone-700 sm:order-2 sm:basis-auto">
+              Page {pageIndex + 1} of {filteredPhrases.length}
+              <span className="sr-only">: {phrase.maa}, {phrase.english}</span>
+            </p>
+            {([
+              { label: "Previous", step: -1, Icon: ArrowLeft, atEnd: pageIndex === 0, order: "sm:order-1" },
+              { label: "Next", step: 1, Icon: ArrowRight, atEnd: pageIndex === filteredPhrases.length - 1, order: "sm:order-3" },
+            ]).map(({ label, step, Icon, atEnd, order }) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={`${label} page`}
+                aria-disabled={atEnd}
+                aria-controls="maa-phrase-page"
+                onClick={() => turnPage(step)}
+                className={`${order} inline-flex min-h-11 items-center gap-2 rounded-lg border border-red-800 bg-red-800 px-3 text-sm font-medium text-white hover:bg-red-900 aria-disabled:cursor-default aria-disabled:border-stone-200 aria-disabled:bg-stone-100 aria-disabled:text-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700`}
+              >
+                {step < 0 && <Icon aria-hidden="true" className="size-4" />}
+                {label}
+                {step > 0 && <Icon aria-hidden="true" className="size-4" />}
+              </button>
+            ))}
+          </nav>
         </div>
 
         {/* Learning Tips */}
@@ -245,8 +220,8 @@ export function LanguageLearning() {
           </div>
           <div className="bg-gradient-to-br from-orange-600 to-yellow-600 text-white rounded-xl p-8 text-center">
             <Volume2 className="w-12 h-12 mx-auto mb-4" />
-            <h4 className="text-xl mb-2">Listen & Repeat</h4>
-            <p className="text-white/90">Pronunciation is key to being understood</p>
+            <h4 className="text-xl mb-2">Say It Out Loud</h4>
+            <p className="text-white/90">Use the pronunciation guide to practice each phrase</p>
           </div>
           <div className="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-xl p-8 text-center">
             <Award className="w-12 h-12 mx-auto mb-4" />
