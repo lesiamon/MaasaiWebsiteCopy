@@ -1,101 +1,80 @@
-import { motion } from "motion/react";
-import { Play } from "lucide-react";
+import { ExternalLink, Play } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { useState } from "react";
+import { useRef, useState } from "react";
+
+const video = {
+  id: "2zuXCgCt4gg",
+  title: "MAASAI TRIBE: Origin and Culture [Kenya and Tanzania]",
+  channel: "The African Script",
+  duration: "7:07",
+};
 
 export function VideoSection() {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [playerOpen, setPlayerOpen] = useState(false);
+  const playerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section className="py-20 px-4 bg-black text-white">
+    <section aria-labelledby="culture-video-heading" className="py-20 px-4 bg-black text-white">
       <div className="max-w-7xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl md:text-5xl text-center mb-16"
-        >
+        <h2 id="culture-video-heading" className="text-4xl md:text-5xl text-center mb-10">
           Experience Our Culture
-        </motion.h2>
+        </h2>
         
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl"
+        <figure className="max-w-5xl mx-auto">
+          <div
+            ref={playerRef}
+            tabIndex={-1}
+            role="group"
+            aria-label="Maasai culture video player"
+            className="relative aspect-video overflow-hidden rounded-2xl bg-gray-900 focus:outline-2 focus:outline-offset-4 focus:outline-white"
           >
-            {!isPlaying ? (
-              <>
-                <ImageWithFallback
-                  src={new URL("../../imports/twomenjumping.jpg", import.meta.url).href}
-                  alt="Maasai Culture"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                  <motion.button
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    onClick={() => setIsPlaying(true)}
-                    className="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center shadow-2xl hover:bg-red-700 transition-colors"
-                  >
-                    <Play className="w-10 h-10 text-white ml-1" fill="white" />
-                  </motion.button>
-                </div>
-              </>
+            {playerOpen ? (
+              <iframe
+                title={video.title}
+                src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1`}
+                className="absolute inset-0 size-full"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             ) : (
-              <div className="w-full h-full bg-gray-900 flex items-center justify-center">
-                <div className="text-center">
-                  <p className="text-xl mb-4">Video player would load here</p>
-                  <p className="text-gray-400 text-sm">
-                    Showcasing traditional Maasai ceremonies, dances, and daily life
-                  </p>
-                  <button
-                    onClick={() => setIsPlaying(false)}
-                    className="mt-4 px-6 py-2 bg-red-600 rounded-lg hover:bg-red-700 transition-colors"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
+              <button
+                type="button"
+                aria-label={`Play ${video.title}`}
+                onClick={() => {
+                  setPlayerOpen(true);
+                  playerRef.current?.focus();
+                }}
+                className="group absolute inset-0 grid size-full place-items-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+              >
+                <ImageWithFallback
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  alt=""
+                  className="absolute inset-0 size-full object-cover"
+                />
+                <span className="absolute inset-0 bg-black/25" aria-hidden="true" />
+                <span className="relative grid size-16 place-items-center rounded-full bg-red-800 text-white shadow-lg group-hover:bg-red-900 sm:size-20">
+                  <Play aria-hidden="true" className="ml-1 size-7 fill-current sm:size-9" />
+                </span>
+              </button>
             )}
-          </motion.div>
-          
-          <div className="grid md:grid-cols-3 gap-6 mt-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="bg-white/5 backdrop-blur-sm rounded-lg p-6 border border-white/10"
-            >
-              <div className="text-3xl text-red-400 mb-2">15min</div>
-              <div className="text-sm text-gray-300">Documentary Length</div>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="bg-white/5 backdrop-blur-sm rounded-lg p-6 border border-white/10"
-            >
-              <div className="text-3xl text-red-400 mb-2">4K</div>
-              <div className="text-sm text-gray-300">Ultra HD Quality</div>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="bg-white/5 backdrop-blur-sm rounded-lg p-6 border border-white/10"
-            >
-              <div className="text-3xl text-red-400 mb-2">10+</div>
-              <div className="text-sm text-gray-300">Cultural Ceremonies</div>
-            </motion.div>
           </div>
-        </div>
+          <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 className="text-lg sm:text-xl">{video.title}</h3>
+              <p className="mt-1 text-sm text-stone-300">{video.channel} · {video.duration}</p>
+            </div>
+            <a
+              href={`https://www.youtube.com/watch?v=${video.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Watch ${video.title} on YouTube (opens in a new tab)`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone-400 px-4 text-sm font-medium hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Watch on YouTube <ExternalLink aria-hidden="true" className="size-4" />
+            </a>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
