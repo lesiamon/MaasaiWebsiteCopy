@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from "motion/react";
-import { HelpCircle, ChevronDown } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight, HelpCircle } from "lucide-react";
 import { useState } from "react";
 
 interface FAQItem {
@@ -9,8 +9,10 @@ interface FAQItem {
 }
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [pageIndex, setPageIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [direction, setDirection] = useState(1);
+  const reduceMotion = useReducedMotion();
 
   const faqs: FAQItem[] = [
     {
@@ -97,108 +99,93 @@ export function FAQ() {
 
   const categories = ["All", ...Array.from(new Set(faqs.map(f => f.category)))];
 
-  const filteredFAQs = selectedCategory === "All" 
-    ? faqs 
+  const filteredFAQs = selectedCategory === "All"
+    ? faqs
     : faqs.filter(f => f.category === selectedCategory);
+  const faq = filteredFAQs[pageIndex];
+
+  const turnPage = (step: number) => {
+    const next = pageIndex + step;
+    if (next < 0 || next >= filteredFAQs.length) return;
+    setDirection(step);
+    setPageIndex(next);
+  };
 
   return (
-    <section id="faq" className="py-20 px-4 bg-gradient-to-br from-teal-50 via-emerald-50 to-cyan-50">
+    <section id="faq" aria-labelledby="faq-heading" className="py-20 px-4 bg-gradient-to-br from-teal-50 via-emerald-50 to-cyan-50">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 200 }}
-            className="inline-block mb-4"
-          >
-            <HelpCircle className="w-16 h-16 text-red-600 mx-auto" />
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl mb-4 text-gray-900">
+        <header className="text-center mb-8">
+          <HelpCircle aria-hidden="true" className="mx-auto mb-4 size-12 text-red-800" />
+          <h2 id="faq-heading" className="text-4xl md:text-5xl mb-4 text-gray-900">
             Frequently Asked Questions
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Everything you need to know about Maasai culture, traditions, and visiting
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+            Browse questions about Maasai culture, traditions, and visiting, one page at a time.
           </p>
-        </motion.div>
+        </header>
 
-        {/* Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
-        >
-          {categories.map((category) => (
-            <motion.button
-              key={category}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2 rounded-full transition-all ${
-                selectedCategory === category
-                  ? "bg-red-600 text-white shadow-lg"
-                  : "bg-white text-gray-700 hover:bg-gray-100 shadow"
-              }`}
-            >
-              {category}
-            </motion.button>
-          ))}
-        </motion.div>
-
-        {/* FAQ List */}
-        <div className="space-y-4">
-          {filteredFAQs.map((faq, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden"
-            >
-              <motion.button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+        <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8">
+            <p className="font-medium text-stone-900">Questions and answers</p>
+            <label className="flex flex-wrap items-center gap-2 text-sm text-stone-700">
+              Topic
+              <select
+                value={selectedCategory}
+                onChange={(event) => {
+                  setSelectedCategory(event.target.value);
+                  setPageIndex(0);
+                  setDirection(1);
+                }}
+                className="min-h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800"
               >
-                <div className="flex-1 pr-4">
-                  <div className="flex items-center gap-3 mb-1">
-                    <span className="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full">
-                      {faq.category}
-                    </span>
-                  </div>
-                  <h3 className="text-lg">{faq.question}</h3>
-                </div>
-                <motion.div
-                  animate={{ rotate: openIndex === index ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <ChevronDown className="w-6 h-6 text-gray-400" />
-                </motion.div>
-              </motion.button>
-              
-              <AnimatePresence>
-                {openIndex === index && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-6 pb-5 text-gray-700 leading-relaxed">
-                      {faq.answer}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+                {categories.map((category) => (
+                  <option key={category} value={category}>{category === "All" ? "All topics" : category}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="overflow-hidden border-y border-stone-200 bg-[#fffbf0] [perspective:1200px]">
+            <motion.article
+              key={faq.question}
+              id="faq-page"
+              aria-labelledby="faq-question"
+              initial={reduceMotion ? false : { rotateY: -direction * 20, opacity: 0.65 }}
+              animate={{ rotateY: 0, opacity: 1 }}
+              transition={{ duration: reduceMotion ? 0 : 0.26, ease: "easeOut" }}
+              style={{ transformOrigin: direction > 0 ? "left center" : "right center" }}
+              className="min-h-72 border-l-4 border-red-800 bg-[#fffbf0] px-5 py-7 sm:px-10 sm:py-9"
+            >
+              <div className="mx-auto max-w-prose">
+                <span className="inline-block rounded-full bg-red-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-red-800">{faq.category}</span>
+                <h3 id="faq-question" className="mb-5 mt-3 font-serif text-3xl text-red-900 sm:text-4xl">{faq.question}</h3>
+                <p className="border-t border-amber-900/20 pt-5 text-base leading-relaxed text-stone-800">{faq.answer}</p>
+              </div>
+            </motion.article>
+          </div>
+          <nav aria-label="FAQ pages" className="grid grid-cols-[auto_1fr_auto] items-center gap-2 px-3 py-4 sm:px-8">
+            {[
+              { label: "Previous", step: -1, Icon: ArrowLeft, position: "col-start-1" },
+              { label: "Next", step: 1, Icon: ArrowRight, position: "col-start-3" },
+            ].map(({ label, step, Icon, position }) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={`${label} question`}
+                aria-controls="faq-page"
+                aria-disabled={pageIndex + step < 0 || pageIndex + step >= filteredFAQs.length}
+                onClick={() => turnPage(step)}
+                className={`${position} row-start-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-red-800 bg-red-800 px-2.5 text-sm font-medium text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800 aria-disabled:cursor-default aria-disabled:border-stone-200 aria-disabled:bg-stone-100 aria-disabled:text-stone-600 sm:px-4`}
+              >
+                {step < 0 && <Icon aria-hidden="true" className="size-4" />}
+                {label}
+                {step > 0 && <Icon aria-hidden="true" className="size-4" />}
+              </button>
+            ))}
+            <p aria-live="polite" aria-atomic="true" className="col-start-2 row-start-1 text-center text-sm font-medium text-stone-700">
+              Page {pageIndex + 1} of {filteredFAQs.length}
+              <span className="sr-only">: {faq.question}</span>
+            </p>
+          </nav>
         </div>
 
         {/* Contact CTA */}
