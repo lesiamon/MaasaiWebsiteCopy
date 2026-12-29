@@ -13,7 +13,8 @@ export function ShopPage() {
       eyebrow="Support Artisans"
       title="Shop"
       description="Browse handmade beadwork and books, priced in Kenyan shillings. Online ordering is coming soon."
-      gradient="from-orange-700 via-red-700 to-rose-700"
+      headerImage={new URL("../../imports/beadwork.webp", import.meta.url).href}
+      headerImagePosition="50% 56%"
       sections={sections}
     >
       <BeadworkShop />

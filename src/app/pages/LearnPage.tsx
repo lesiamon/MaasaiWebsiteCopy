@@ -15,7 +15,8 @@ export function LearnPage() {
       eyebrow="Chapter Three"
       title="Learn"
       description="Speak a little Maa, hear the songs, and explore Maasai food traditions."
-      gradient="from-blue-800 via-indigo-700 to-purple-700"
+      headerImage={new URL("../../imports/herograndma.jpg", import.meta.url).href}
+      headerImagePosition="50% 42%"
       sections={sections}
     >
       <LanguageLearning />

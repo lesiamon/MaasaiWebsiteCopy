@@ -13,7 +13,8 @@ export function GalleryPage() {
       eyebrow="In Pictures"
       title="Gallery"
       description="Portraits, ceremonies and landscapes from across Maasailand."
-      gradient="from-purple-800 via-fuchsia-700 to-pink-600"
+      headerImage={new URL("../../imports/happylady.jpg", import.meta.url).href}
+      headerImagePosition="50% 46%"
       sections={sections}
     >
       <Gallery />

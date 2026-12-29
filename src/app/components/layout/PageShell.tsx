@@ -1,46 +1,44 @@
 import { ReactNode } from "react";
-import { motion } from "motion/react";
 import { SideRail, RailSection } from "./SideRail";
 import { PageHead } from "../PageHead";
+import { ImageWithFallback } from "../figma/ImageWithFallback";
 
 interface Props {
   eyebrow: string;
   title: string;
   description: string;
-  gradient: string;
+  headerImage: string;
+  headerImagePosition?: string;
   sections: RailSection[];
   children: ReactNode;
 }
 
-export function PageShell({ eyebrow, title, description, gradient, sections, children }: Props) {
+export function PageShell({ eyebrow, title, description, headerImage, headerImagePosition = "center", sections, children }: Props) {
   return (
     <div>
       <PageHead title={title} description={description} />
-      <header className={`pt-28 pb-16 px-4 bg-gradient-to-br ${gradient} dark:from-background dark:via-secondary dark:to-card`}>
-        <div className="max-w-5xl mx-auto text-center text-white">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="uppercase tracking-[0.3em] text-sm dark:text-orange-300"
-          >
+      <header className="relative isolate overflow-hidden bg-stone-900 px-4 pb-16 pt-32 sm:pb-24 sm:pt-40">
+        <div aria-hidden="true" className="absolute inset-0 -z-20">
+          <ImageWithFallback
+            src={headerImage}
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+            className="block size-full object-cover"
+            style={{ objectPosition: headerImagePosition }}
+          />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/60 to-black/75" />
+        <div className="mx-auto max-w-5xl text-center text-white">
+          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-white">
             {eyebrow}
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className="mt-4"
-          >
+          </p>
+          <h1 className="mt-4 text-4xl sm:text-6xl">
             {title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16 }}
-            className="mt-4 max-w-2xl mx-auto dark:text-orange-100"
-          >
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white sm:text-lg">
             {description}
-          </motion.p>
+          </p>
         </div>
       </header>
 

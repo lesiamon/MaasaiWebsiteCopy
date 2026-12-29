@@ -17,7 +17,8 @@ export function CommunityPage() {
       eyebrow="Get Involved"
       title="Community"
       description="Ceremonies through the year, voices from visitors, and ways to give back."
-      gradient="from-emerald-800 via-teal-700 to-cyan-700"
+      headerImage={new URL("../../imports/circlehands.jpg", import.meta.url).href}
+      headerImagePosition="50% 47%"
       sections={sections}
     >
       <CulturalCalendar />

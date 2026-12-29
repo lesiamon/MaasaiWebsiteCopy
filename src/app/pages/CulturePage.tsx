@@ -21,7 +21,8 @@ export function CulturePage() {
       eyebrow="Chapter One"
       title="Culture & History"
       description="From origin stories on the Nile to the age-set system that still shapes a Maasai life today."
-      gradient="from-red-800 via-red-700 to-orange-700"
+      headerImage={new URL("../../imports/boys.jpg", import.meta.url).href}
+      headerImagePosition="50% 36%"
       sections={sections}
     >
       <About />

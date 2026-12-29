@@ -19,7 +19,8 @@ export function ExperiencePage() {
       eyebrow="Chapter Two"
       title="Experience"
       description="Walk through an enkang, watch the adumu, try the games, and find us on the map."
-      gradient="from-amber-700 via-orange-700 to-yellow-600"
+      headerImage={new URL("../../imports/twomenjumping.jpg", import.meta.url).href}
+      headerImagePosition="50% 65%"
       sections={sections}
     >
       <VillageTour />

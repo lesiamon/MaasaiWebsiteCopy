@@ -15,7 +15,8 @@ export function VisitPage() {
       eyebrow="Come and See"
       title="Visit"
       description="When to travel, where to stay, and how to be a respectful guest in Maasailand."
-      gradient="from-sky-800 via-blue-700 to-indigo-700"
+      headerImage={new URL("../../imports/villageroundboma.jpg", import.meta.url).href}
+      headerImagePosition="50% 58%"
       sections={sections}
     >
       <Visit />
