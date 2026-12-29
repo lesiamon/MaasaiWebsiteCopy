@@ -23,6 +23,10 @@ export function CulturePage() {
       description="From origin stories on the Nile to the age-set system that still shapes a Maasai life today."
       headerImage={new URL("../../imports/boys.jpg", import.meta.url).href}
       headerImagePosition="50% 36%"
+      headerCompanions={[
+        new URL("../../imports/herograndma.jpg", import.meta.url).href,
+        new URL("../../imports/cattle.webp", import.meta.url).href,
+      ]}
       sections={sections}
     >
       <About />

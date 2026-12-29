@@ -17,6 +17,10 @@ export function LearnPage() {
       description="Speak a little Maa, hear the songs, and explore Maasai food traditions."
       headerImage={new URL("../../imports/herograndma.jpg", import.meta.url).href}
       headerImagePosition="50% 42%"
+      headerCompanions={[
+        new URL("../../imports/circlehands.jpg", import.meta.url).href,
+        new URL("../../assets/food-traditions/cultured-milk.avif", import.meta.url).href,
+      ]}
       sections={sections}
     >
       <LanguageLearning />

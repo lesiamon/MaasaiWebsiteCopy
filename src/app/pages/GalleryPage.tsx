@@ -15,6 +15,10 @@ export function GalleryPage() {
       description="Portraits, ceremonies and landscapes from across Maasailand."
       headerImage={new URL("../../imports/happylady.jpg", import.meta.url).href}
       headerImagePosition="50% 46%"
+      headerCompanions={[
+        new URL("../../imports/twomenjumping.jpg", import.meta.url).href,
+        new URL("../../imports/villagesunset.jpg", import.meta.url).href,
+      ]}
       sections={sections}
     >
       <Gallery />

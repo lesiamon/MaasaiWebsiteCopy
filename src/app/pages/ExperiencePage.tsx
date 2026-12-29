@@ -21,6 +21,10 @@ export function ExperiencePage() {
       description="Walk through an enkang, watch the adumu, try the games, and find us on the map."
       headerImage={new URL("../../imports/twomenjumping.jpg", import.meta.url).href}
       headerImagePosition="50% 65%"
+      headerCompanions={[
+        new URL("../../imports/villageroundboma.jpg", import.meta.url).href,
+        new URL("../../imports/boys.jpg", import.meta.url).href,
+      ]}
       sections={sections}
     >
       <VillageTour />

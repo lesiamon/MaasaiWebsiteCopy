@@ -17,6 +17,10 @@ export function VisitPage() {
       description="When to travel, where to stay, and how to be a respectful guest in Maasailand."
       headerImage={new URL("../../imports/villageroundboma.jpg", import.meta.url).href}
       headerImagePosition="50% 58%"
+      headerCompanions={[
+        new URL("../../imports/middleofvillage.jpg", import.meta.url).href,
+        new URL("../../imports/villagesunset.jpg", import.meta.url).href,
+      ]}
       sections={sections}
     >
       <Visit />

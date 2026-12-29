@@ -19,6 +19,10 @@ export function CommunityPage() {
       description="Ceremonies through the year, voices from visitors, and ways to give back."
       headerImage={new URL("../../imports/circlehands.jpg", import.meta.url).href}
       headerImagePosition="50% 47%"
+      headerCompanions={[
+        new URL("../../imports/middleofvillage.jpg", import.meta.url).href,
+        new URL("../../imports/mumandchild.jpg", import.meta.url).href,
+      ]}
       sections={sections}
     >
       <CulturalCalendar />
