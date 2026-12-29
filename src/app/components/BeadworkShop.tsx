@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { ShoppingCart, Star, Heart, Sparkles, Info } from "lucide-react";
+import { CartComingSoon } from "./CartComingSoon";
+import { Star, Heart, Sparkles, Info } from "lucide-react";
 import { useState } from "react";
 import { SkeletonGrid, SkeletonHero, useReady } from "./ui/Skeleton";
 import { toast } from "sonner";
@@ -22,7 +23,6 @@ interface BeadworkItem {
 
 export function BeadworkShop() {
   const ready = useReady(500);
-  const [cart, setCart] = useState<number[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [favorites, setFavorites] = useState<number[]>([]);
   const [selectedItem, setSelectedItem] = useState<BeadworkItem | null>(null);
@@ -157,15 +157,6 @@ export function BeadworkShop() {
     ? beadworkItems 
     : beadworkItems.filter(item => item.category === selectedCategory);
 
-  const addToCart = (itemId: number, itemName: string) => {
-    if (!cart.includes(itemId)) {
-      setCart([...cart, itemId]);
-      toast.success(`"${itemName}" added to cart!`);
-    } else {
-      toast.info("Already in cart");
-    }
-  };
-
   const toggleFavorite = (itemId: number) => {
     if (favorites.includes(itemId)) {
       setFavorites(favorites.filter(id => id !== itemId));
@@ -235,18 +226,6 @@ export function BeadworkShop() {
             </motion.button>
           ))}
         </motion.div>
-
-        {/* Cart Indicator */}
-        {cart.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="fixed top-20 right-4 bg-red-600 text-white px-6 py-3 rounded-full shadow-2xl z-40 flex items-center gap-2"
-          >
-            <ShoppingCart className="w-5 h-5" />
-            <span>{cart.length} {cart.length === 1 ? 'item' : 'items'}</span>
-          </motion.div>
-        )}
 
         {/* Beadwork Grid */}
         {!ready ? (
@@ -367,8 +346,8 @@ export function BeadworkShop() {
                   </span>
                 </div>
 
-                {/* Price and Add to Cart */}
-                <div className="flex items-center justify-between">
+                {/* Price and availability */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="text-2xl text-red-600">KSH {item.price.toLocaleString()}</div>
                     {item.originalPrice && (
@@ -378,20 +357,7 @@ export function BeadworkShop() {
                     )}
                   </div>
 
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => addToCart(item.id, item.name)}
-                    disabled={cart.includes(item.id) || !item.inStock}
-                    className={`px-6 py-2 rounded-lg transition-colors flex items-center gap-2 ${
-                      cart.includes(item.id) || !item.inStock
-                        ? "bg-gray-300 text-gray-600 cursor-not-allowed"
-                        : "bg-red-600 text-white hover:bg-red-700"
-                    }`}
-                  >
-                    <ShoppingCart className="w-4 h-4" />
-                    {!item.inStock ? "Unavailable" : cart.includes(item.id) ? "Added" : "Add"}
-                  </motion.button>
+                  <CartComingSoon />
                 </div>
               </div>
             </motion.div>

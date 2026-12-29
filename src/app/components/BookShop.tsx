@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { ShoppingCart, Star, BookOpen, Heart } from "lucide-react";
+import { CartComingSoon } from "./CartComingSoon";
+import { Star, BookOpen, Heart } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -18,7 +19,6 @@ interface Book {
 }
 
 export function BookShop() {
-  const [cart, setCart] = useState<number[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [favorites, setFavorites] = useState<number[]>([]);
 
@@ -100,15 +100,6 @@ export function BookShop() {
     ? books 
     : books.filter(book => book.category === selectedCategory);
 
-  const addToCart = (bookId: number, bookTitle: string) => {
-    if (!cart.includes(bookId)) {
-      setCart([...cart, bookId]);
-      toast.success(`"${bookTitle}" added to cart!`);
-    } else {
-      toast.info("Already in cart");
-    }
-  };
-
   const toggleFavorite = (bookId: number) => {
     if (favorites.includes(bookId)) {
       setFavorites(favorites.filter(id => id !== bookId));
@@ -159,18 +150,6 @@ export function BookShop() {
             </motion.button>
           ))}
         </motion.div>
-
-        {/* Cart Indicator */}
-        {cart.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="fixed top-20 right-4 bg-red-600 text-white px-6 py-3 rounded-full shadow-2xl z-40 flex items-center gap-2"
-          >
-            <ShoppingCart className="w-5 h-5" />
-            <span>{cart.length} {cart.length === 1 ? 'item' : 'items'}</span>
-          </motion.div>
-        )}
 
         {/* Books Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -245,8 +224,8 @@ export function BookShop() {
                   </span>
                 </div>
 
-                {/* Price and Add to Cart */}
-                <div className="flex items-center justify-between">
+                {/* Price and availability */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="text-2xl text-red-600">KSH {book.price.toLocaleString()}</div>
                     {book.originalPrice && (
@@ -256,20 +235,7 @@ export function BookShop() {
                     )}
                   </div>
 
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => addToCart(book.id, book.title)}
-                    disabled={cart.includes(book.id)}
-                    className={`px-6 py-2 rounded-lg transition-colors flex items-center gap-2 ${
-                      cart.includes(book.id)
-                        ? "bg-gray-300 text-gray-600 cursor-not-allowed"
-                        : "bg-red-600 text-white hover:bg-red-700"
-                    }`}
-                  >
-                    <ShoppingCart className="w-4 h-4" />
-                    {cart.includes(book.id) ? "Added" : "Add"}
-                  </motion.button>
+                  <CartComingSoon />
                 </div>
               </div>
             </motion.div>

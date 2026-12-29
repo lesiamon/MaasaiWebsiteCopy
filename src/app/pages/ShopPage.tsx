@@ -12,7 +12,7 @@ export function ShopPage() {
     <PageShell
       eyebrow="Support Artisans"
       title="Shop"
-      description="Handmade beadwork and books, priced in Kenyan Shillings, with proceeds going back to the community."
+      description="Browse handmade beadwork and books, priced in Kenyan shillings. Online ordering is coming soon."
       gradient="from-orange-700 via-red-700 to-rose-700"
       sections={sections}
     >
