@@ -20,10 +20,7 @@ function VoteButton({ title, detailed = false }: { title: string; detailed?: boo
     <button
       type="button"
       aria-label={`Vote for ${title}`}
-      onClick={() => toast.info("Voting is coming soon", {
-        id: "photo-voting-coming-soon",
-        description: "Voting isn’t open yet. No vote was recorded.",
-      })}
+      onClick={() => toast.info("Feature coming soon", { id: "photo-voting-coming-soon" })}
       className={`${detailed ? "" : "w-full"} inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-red-800 px-4 py-2 text-sm font-medium text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800`}
     >
       <Heart aria-hidden="true" className="size-5" />
