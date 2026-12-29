@@ -1,7 +1,7 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { BookOpen, Heart, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { ArrowLeft, ArrowRight, BookOpen, Heart } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 interface Story {
   id: number;
@@ -14,8 +14,12 @@ interface Story {
 }
 
 export function Stories() {
-  const [selectedStory, setSelectedStory] = useState<Story | null>(null);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [pageIndex, setPageIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const reduceMotion = useReducedMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const focusNewStory = useRef(false);
 
   const stories: Story[] = [
     {
@@ -76,180 +80,139 @@ export function Stories() {
 
   const categories = ["All", "Creation", "Legend", "Personal", "Wisdom"];
 
-  const filteredStories = selectedCategory === "All" 
-    ? stories 
+  const filteredStories = selectedCategory === "All"
+    ? stories
     : stories.filter(s => s.category === selectedCategory);
+  const story = filteredStories[pageIndex];
+
+  useEffect(() => {
+    if (!focusNewStory.current) return;
+    focusNewStory.current = false;
+    headingRef.current?.focus();
+  }, [story.id]);
+
+  const turnPage = (step: number) => {
+    const target = pageIndex + step;
+    if (target < 0 || target >= filteredStories.length) return;
+    focusNewStory.current = true;
+    setDirection(step);
+    setPageIndex(target);
+  };
 
   return (
-    <section id="stories" className="py-20 px-4 bg-gradient-to-br from-rose-50 via-pink-50 to-fuchsia-50">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 200 }}
-            className="inline-block mb-4"
-          >
-            <BookOpen className="w-16 h-16 text-red-600 mx-auto" />
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl mb-4 text-gray-900">
+    <section id="stories" aria-labelledby="stories-heading" className="py-20 px-4 bg-gradient-to-br from-rose-50 via-pink-50 to-fuchsia-50">
+      <div className="max-w-4xl mx-auto">
+        <header className="text-center mb-8">
+          <BookOpen aria-hidden="true" className="mx-auto mb-4 size-12 text-red-800" />
+          <h2 id="stories-heading" className="text-4xl md:text-5xl mb-4 text-gray-900">
             Stories & Oral Traditions
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
             Ancient wisdom and personal experiences passed down through generations
           </p>
-        </motion.div>
+        </header>
 
-        {/* Hero Image */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="relative h-96 rounded-2xl overflow-hidden mb-12 shadow-2xl"
-        >
+        <figure className="overflow-hidden rounded-t-2xl bg-[#3b1723]">
           <ImageWithFallback
             src={new URL("../../imports/oldman.jpg", import.meta.url).href}
-            alt="Storytelling"
-            className="w-full h-full object-cover"
+            alt="A man looking over the grasslands at sunset"
+            className="block aspect-[3/1] min-h-32 w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="absolute bottom-8 left-8 right-8 text-white"
-          >
-            <h3 className="text-3xl md:text-4xl mb-2">The Power of Story</h3>
-            <p className="text-xl text-white/90">
-              "When an elder dies, a library burns" - Maasai saying
+          <figcaption className="px-5 py-4 text-center text-sm text-white sm:text-base">
+            “When an elder dies, a library burns” — Maasai saying
+          </figcaption>
+        </figure>
+
+        <div className="overflow-hidden rounded-b-2xl border border-stone-200 bg-white shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8">
+            <p className="flex items-center gap-2 font-medium text-stone-900">
+              <BookOpen aria-hidden="true" className="size-5 text-red-800" />
+              Storybook
             </p>
-          </motion.div>
-        </motion.div>
-
-        {/* Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
-        >
-          {categories.map((category) => (
-            <motion.button
-              key={category}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2 rounded-full transition-all ${
-                selectedCategory === category
-                  ? "bg-red-600 text-white shadow-lg"
-                  : "bg-white text-gray-700 hover:bg-gray-100 shadow"
-              }`}
-            >
-              {category}
-            </motion.button>
-          ))}
-        </motion.div>
-
-        {/* Stories Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {filteredStories.map((story, index) => (
-            <motion.div
+            <label className="flex flex-wrap items-center gap-2 text-sm text-stone-700">
+              Category
+              <select
+                value={selectedCategory}
+                onChange={(event) => {
+                  setSelectedCategory(event.target.value);
+                  setPageIndex(0);
+                  setDirection(1);
+                }}
+                className="min-h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800"
+              >
+                {categories.map(category => <option key={category} value={category}>{category === "All" ? "All stories" : category}</option>)}
+              </select>
+            </label>
+          </div>
+          <div className="overflow-hidden border-y border-stone-200 bg-[#fffbf0] [perspective:1200px]">
+            <motion.article
               key={story.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-              onClick={() => setSelectedStory(story)}
-              className="bg-white rounded-xl p-6 shadow-lg cursor-pointer hover:shadow-xl transition-all"
+              id="storybook-page"
+              aria-labelledby="story-title"
+              initial={reduceMotion ? false : { rotateY: -direction * 20, opacity: 0.65 }}
+              animate={{ rotateY: 0, opacity: 1 }}
+              transition={{ duration: reduceMotion ? 0 : 0.26, ease: "easeOut" }}
+              style={{ transformOrigin: direction > 0 ? "left center" : "right center" }}
+              className="border-l-4 border-red-800 bg-[#fffbf0] px-5 py-7 sm:px-10 sm:py-9"
             >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs bg-purple-100 text-purple-600 px-3 py-1 rounded-full">
+              <div className="mx-auto max-w-prose">
+                <span className="inline-block rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-purple-900">
                   {story.category}
                 </span>
-                <Sparkles className="w-5 h-5 text-yellow-500" />
+                <h3 ref={headingRef} id="story-title" tabIndex={-1} className="mb-2 mt-3 scroll-mt-28 rounded-sm font-serif text-3xl text-red-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-800 sm:text-4xl">
+                  {story.title}
+                </h3>
+                <p className="text-sm font-medium text-stone-700">Told by {story.author}</p>
+                <p className="my-6 border-t border-amber-900/20 pt-5 text-base leading-relaxed text-stone-900 sm:text-lg">
+                  {story.fullStory}
+                </p>
+                <aside className="rounded-xl bg-red-50 p-4 sm:p-5">
+                  <h4 className="mb-1 flex items-center gap-2 font-semibold text-red-900">
+                    <Heart aria-hidden="true" className="size-4" />
+                    Moral of the Story
+                  </h4>
+                  <p className="text-stone-800">{story.moral}</p>
+                </aside>
               </div>
-              <h3 className="text-xl mb-2">{story.title}</h3>
-              <p className="text-sm text-gray-600 mb-3">Told by {story.author}</p>
-              <p className="text-gray-700 line-clamp-3">{story.excerpt}</p>
-              <motion.button
-                whileHover={{ x: 5 }}
-                className="mt-4 text-red-600 hover:text-red-700 flex items-center gap-2"
-              >
-                Read More
-                <Heart className="w-4 h-4" />
-              </motion.button>
-            </motion.div>
-          ))}
+            </motion.article>
+          </div>
+          <nav aria-label="Story pages" className="grid grid-cols-[auto_1fr_auto] items-center gap-2 px-3 py-4 sm:px-8">
+            {[
+              { label: "Previous", step: -1, Icon: ArrowLeft, position: "col-start-1" },
+              { label: "Next", step: 1, Icon: ArrowRight, position: "col-start-3" },
+            ].map(({ label, step, Icon, position }) => {
+              const unavailable = pageIndex + step < 0 || pageIndex + step >= filteredStories.length;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={`${label} story`}
+                  aria-controls="storybook-page"
+                  aria-disabled={unavailable}
+                  onClick={() => turnPage(step)}
+                  className={`${position} row-start-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-red-800 bg-red-800 px-2.5 text-sm font-medium text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800 aria-disabled:cursor-default aria-disabled:border-stone-200 aria-disabled:bg-stone-100 aria-disabled:text-stone-600 sm:px-4`}
+                >
+                  {step < 0 && <Icon aria-hidden="true" className="size-4" />}
+                  {label}
+                  {step > 0 && <Icon aria-hidden="true" className="size-4" />}
+                </button>
+              );
+            })}
+            <p aria-live="polite" aria-atomic="true" className="col-start-2 row-start-1 text-center text-sm font-medium text-stone-700">
+              Page {pageIndex + 1} of {filteredStories.length}
+            </p>
+          </nav>
         </div>
 
-        {/* Info Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="bg-gradient-to-r from-rose-600 via-pink-600 to-fuchsia-600 text-white rounded-2xl p-8 md:p-12"
-        >
+        <div className="mt-10 bg-gradient-to-r from-rose-800 to-fuchsia-800 text-white rounded-2xl p-8 md:p-12">
           <h3 className="text-3xl mb-4 text-center">Oral Tradition Lives On</h3>
           <p className="text-xl text-white/90 text-center max-w-3xl mx-auto">
             These stories are more than entertainment—they are education, history, and moral guidance. 
             Every evening, elders gather children and share wisdom through tales that have been perfected 
             over countless generations.
           </p>
-        </motion.div>
+        </div>
       </div>
-
-      {/* Story Modal */}
-      {selectedStory && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={() => setSelectedStory(null)}
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 overflow-y-auto"
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.9, opacity: 0 }}
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-3xl w-full my-8 p-8 md:p-12"
-          >
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-sm bg-purple-100 text-purple-600 px-4 py-2 rounded-full">
-                {selectedStory.category}
-              </span>
-              <motion.button
-                whileHover={{ scale: 1.1, rotate: 90 }}
-                whileTap={{ scale: 0.9 }}
-                onClick={() => setSelectedStory(null)}
-                className="text-gray-400 hover:text-gray-600 text-3xl"
-              >
-                ×
-              </motion.button>
-            </div>
-            <h2 className="text-3xl md:text-4xl mb-4">{selectedStory.title}</h2>
-            <p className="text-gray-600 mb-6">Told by {selectedStory.author}</p>
-            <div className="prose prose-lg max-w-none mb-6">
-              <p className="text-gray-800 leading-relaxed">{selectedStory.fullStory}</p>
-            </div>
-            <div className="bg-red-50 rounded-lg p-6">
-              <h4 className="text-lg mb-2 text-red-600 flex items-center gap-2">
-                <Heart className="w-5 h-5" />
-                Moral of the Story
-              </h4>
-              <p className="text-gray-700">{selectedStory.moral}</p>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
     </section>
   );
 }
