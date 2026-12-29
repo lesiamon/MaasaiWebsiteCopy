@@ -9,16 +9,31 @@ interface Photo {
   title: string;
   photographer: string;
   location: string;
-  votes: number;
   views: number;
   image: string;
   description: string;
   category: string;
 }
 
+function VoteButton({ title, detailed = false }: { title: string; detailed?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-label={`Vote for ${title}`}
+      onClick={() => toast.info("Voting is coming soon", {
+        id: "photo-voting-coming-soon",
+        description: "Voting isn’t open yet. No vote was recorded.",
+      })}
+      className={`${detailed ? "" : "w-full"} inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-red-800 px-4 py-2 text-sm font-medium text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800`}
+    >
+      <Heart aria-hidden="true" className="size-5" />
+      {detailed ? "Vote Now" : "Vote"}
+    </button>
+  );
+}
+
 export function PhotoContest() {
   const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
-  const [votedPhotos, setVotedPhotos] = useState<number[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const photos: Photo[] = [
@@ -27,7 +42,6 @@ export function PhotoContest() {
       title: "Warrior at Sunset",
       photographer: "Sarah Thompson",
       location: "Maasai Mara, Kenya",
-      votes: 342,
       views: 1250,
       image: new URL("../../imports/warrior.jpg", import.meta.url).href,
       description: "A young Maasai warrior silhouetted against the golden savanna sunset",
@@ -38,7 +52,6 @@ export function PhotoContest() {
       title: "Beadwork Beauty",
       photographer: "James Kamau",
       location: "Amboseli, Kenya",
-      votes: 289,
       views: 980,
       image: new URL("../../imports/beadwork.webp", import.meta.url).href,
       description: "Close-up of intricate traditional Maasai beadwork",
@@ -49,7 +62,6 @@ export function PhotoContest() {
       title: "Cattle Drive",
       photographer: "Maria Santos",
       location: "Northern Tanzania",
-      votes: 256,
       views: 875,
       image: new URL("../../imports/cattle.webp", import.meta.url).href,
       description: "Maasai herders guiding their cattle across the vast plains",
@@ -60,7 +72,6 @@ export function PhotoContest() {
       title: "Village Life",
       photographer: "David Omondi",
       location: "Kajiado, Kenya",
-      votes: 423,
       views: 1540,
       image: new URL("../../imports/villageroundboma.jpg", import.meta.url).href,
       description: "Traditional Maasai village with Mount Kilimanjaro in background",
@@ -71,7 +82,6 @@ export function PhotoContest() {
       title: "Mother and Child",
       photographer: "Lisa Chen",
       location: "Ngorongoro, Tanzania",
-      votes: 512,
       views: 1920,
       image: new URL("../../imports/mumandchild.jpg", import.meta.url).href,
       description: "Tender moment between Maasai mother and her baby",
@@ -82,7 +92,6 @@ export function PhotoContest() {
       title: "Jumping Dance",
       photographer: "Alex Kimani",
       location: "Maasai Mara, Kenya",
-      votes: 387,
       views: 1340,
       image: new URL("../../imports/twomenjumping.jpg", import.meta.url).href,
       description: "Warriors performing the traditional Adumu jumping dance",
@@ -93,7 +102,6 @@ export function PhotoContest() {
       title: "Golden Hour",
       photographer: "Emma Wilson",
       location: "Serengeti, Tanzania",
-      votes: 298,
       views: 1050,
       image: new URL("../../imports/villagesunset.jpg", import.meta.url).href,
       description: "Maasai herder walking through golden grasslands at dusk",
@@ -104,7 +112,6 @@ export function PhotoContest() {
       title: "Elder Wisdom",
       photographer: "Michael Ndungu",
       location: "Laikipia, Kenya",
-      votes: 445,
       views: 1650,
       image: new URL("../../imports/oldman.jpg", import.meta.url).href,
       description: "Portrait of a Maasai elder sharing stories with children",
@@ -115,7 +122,6 @@ export function PhotoContest() {
       title: "Sunrise Ceremony",
       photographer: "Rachel Kimutai",
       location: "Loita Hills, Kenya",
-      votes: 356,
       views: 1180,
       image: new URL("../../imports/happylady.jpg", import.meta.url).href,
       description: "Traditional ceremony taking place at dawn",
@@ -128,17 +134,6 @@ export function PhotoContest() {
   const filteredPhotos = selectedCategory === "All" 
     ? photos 
     : photos.filter(p => p.category === selectedCategory);
-
-  const sortedPhotos = [...filteredPhotos].sort((a, b) => b.votes - a.votes);
-
-  const handleVote = (photoId: number) => {
-    if (!votedPhotos.includes(photoId)) {
-      setVotedPhotos([...votedPhotos, photoId]);
-      toast.success("Vote counted!");
-    } else {
-      toast.info("You've already voted for this photo");
-    }
-  };
 
   const handleUpload = () => {
     toast.success("Upload feature coming soon! Stay tuned.");
@@ -166,7 +161,7 @@ export function PhotoContest() {
             Photo Contest
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-6">
-            Share your Maasai culture photographs and vote for your favorites
+            Browse photographs of Maasai culture. Voting is coming soon.
           </p>
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -231,7 +226,7 @@ export function PhotoContest() {
 
         {/* Photo Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {sortedPhotos.map((photo, index) => (
+          {filteredPhotos.map((photo, index) => (
             <motion.div
               key={photo.id}
               initial={{ opacity: 0, y: 30 }}
@@ -252,13 +247,6 @@ export function PhotoContest() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
-                {/* Ranking Badge */}
-                {index < 3 && (
-                  <div className="absolute top-4 left-4 bg-yellow-500 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg">
-                    <Award className="w-6 h-6" />
-                  </div>
-                )}
-
                 {/* Category Badge */}
                 <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs">
                   {photo.category}
@@ -281,29 +269,12 @@ export function PhotoContest() {
                       <Eye className="w-4 h-4" />
                       {photo.views}
                     </div>
-                    <div className="flex items-center gap-1">
-                      <Heart className={`w-4 h-4 ${votedPhotos.includes(photo.id) ? "fill-red-600 text-red-600" : ""}`} />
-                      {photo.votes}
-                    </div>
                   </div>
                 </div>
 
                 <p className="text-sm text-gray-600 mb-4 line-clamp-2">{photo.description}</p>
 
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => handleVote(photo.id)}
-                  disabled={votedPhotos.includes(photo.id)}
-                  className={`w-full py-3 rounded-lg transition-all flex items-center justify-center gap-2 ${
-                    votedPhotos.includes(photo.id)
-                      ? "bg-gray-300 text-gray-600 cursor-not-allowed"
-                      : "bg-red-600 text-white hover:bg-red-700"
-                  }`}
-                >
-                  <Heart className="w-5 h-5" />
-                  {votedPhotos.includes(photo.id) ? "Voted" : "Vote"}
-                </motion.button>
+                <VoteButton title={photo.title} />
               </div>
             </motion.div>
           ))}
@@ -414,31 +385,14 @@ export function PhotoContest() {
               <h3 className="text-2xl mb-2">{selectedPhoto.title}</h3>
               <p className="text-gray-600 mb-4">by {selectedPhoto.photographer} • {selectedPhoto.location}</p>
               <p className="text-gray-700 mb-4">{selectedPhoto.description}</p>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-6 text-gray-600">
                   <div className="flex items-center gap-2">
                     <Eye className="w-5 h-5" />
                     {selectedPhoto.views} views
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Heart className="w-5 h-5" />
-                    {selectedPhoto.votes} votes
-                  </div>
                 </div>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => handleVote(selectedPhoto.id)}
-                  disabled={votedPhotos.includes(selectedPhoto.id)}
-                  className={`px-6 py-2 rounded-lg transition-all flex items-center gap-2 ${
-                    votedPhotos.includes(selectedPhoto.id)
-                      ? "bg-gray-300 text-gray-600 cursor-not-allowed"
-                      : "bg-red-600 text-white hover:bg-red-700"
-                  }`}
-                >
-                  <Heart className="w-5 h-5" />
-                  {votedPhotos.includes(selectedPhoto.id) ? "Voted" : "Vote Now"}
-                </motion.button>
+                <VoteButton title={selectedPhoto.title} detailed />
               </div>
             </div>
           </motion.div>
