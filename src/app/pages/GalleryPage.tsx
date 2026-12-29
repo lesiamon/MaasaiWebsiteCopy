@@ -10,6 +10,7 @@ const sections = [
 export function GalleryPage() {
   return (
     <PageShell
+      layout="gallery"
       eyebrow="In Pictures"
       title="Gallery"
       description="Portraits, ceremonies and landscapes from across Maasailand."

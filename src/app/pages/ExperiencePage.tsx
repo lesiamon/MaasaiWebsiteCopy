@@ -16,6 +16,7 @@ const sections = [
 export function ExperiencePage() {
   return (
     <PageShell
+      layout="experience"
       eyebrow="Chapter Two"
       title="Experience"
       description="Walk through an enkang, watch the adumu, try the games, and find us on the map."

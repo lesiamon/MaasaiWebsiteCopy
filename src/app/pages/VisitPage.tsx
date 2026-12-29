@@ -12,6 +12,7 @@ const sections = [
 export function VisitPage() {
   return (
     <PageShell
+      layout="visit"
       eyebrow="Come and See"
       title="Visit"
       description="When to travel, where to stay, and how to be a respectful guest in Maasailand."

@@ -12,6 +12,7 @@ const sections = [
 export function LearnPage() {
   return (
     <PageShell
+      layout="learn"
       eyebrow="Chapter Three"
       title="Learn"
       description="Speak a little Maa, hear the songs, and explore Maasai food traditions."

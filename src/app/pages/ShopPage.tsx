@@ -10,6 +10,7 @@ const sections = [
 export function ShopPage() {
   return (
     <PageShell
+      layout="shop"
       eyebrow="Support Artisans"
       title="Shop"
       description="Browse handmade beadwork and books, priced in Kenyan shillings. Online ordering is coming soon."

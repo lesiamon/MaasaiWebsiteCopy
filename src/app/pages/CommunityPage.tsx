@@ -14,6 +14,7 @@ const sections = [
 export function CommunityPage() {
   return (
     <PageShell
+      layout="community"
       eyebrow="Get Involved"
       title="Community"
       description="Ceremonies through the year, voices from visitors, and ways to give back."

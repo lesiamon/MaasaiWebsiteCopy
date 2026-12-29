@@ -18,6 +18,7 @@ const sections = [
 export function CulturePage() {
   return (
     <PageShell
+      layout="culture"
       eyebrow="Chapter One"
       title="Culture & History"
       description="From origin stories on the Nile to the age-set system that still shapes a Maasai life today."
