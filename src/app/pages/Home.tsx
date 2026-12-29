@@ -1,7 +1,6 @@
 import { Hero } from "../components/Hero";
 import { Stats } from "../components/Stats";
 import { BentoHub } from "../components/BentoHub";
-import { Newsletter } from "../components/Newsletter";
 import { PageHead } from "../components/PageHead";
 
 export function Home() {
@@ -14,7 +13,6 @@ export function Home() {
       <Hero />
       <BentoHub />
       <Stats />
-      <Newsletter />
     </>
   );
 }
