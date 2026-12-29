@@ -1,35 +1,18 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Heart, TrendingUp, Sparkles, Award } from "lucide-react";
 import { useState } from "react";
+import { ImageWithFallback } from "./figma/ImageWithFallback";
+import blackCoat from "../../assets/cattle-coats/black.avif";
+import redCoat from "../../assets/cattle-coats/red.avif";
+import whiteCoat from "../../assets/cattle-coats/white.avif";
+import spottedCoat from "../../assets/cattle-coats/spotted.avif";
 
 const cattleColors = [
-  { color: "Black", coat: "A solid black coat, with deep charcoal tones where light catches the hair.", fill: "#252522", shade: "#4a4843", meaning: "Strength and power", preference: "Highly valued for ceremonies" },
-  { color: "Red", coat: "A reddish-brown coat, ranging from warm copper to deep chestnut.", fill: "#9e4630", shade: "#bd7050", meaning: "Courage and vitality", preference: "Preferred by warriors" },
-  { color: "White", coat: "A predominantly white coat that may appear ivory or pale cream.", fill: "#fff8e7", shade: "#e6d8bd", meaning: "Purity and peace", preference: "Sacred and ceremonial" },
-  { color: "Spotted", coat: "A light coat with irregular dark patches that can vary in size, shape, and placement.", fill: "#fff4dc", shade: "#dfcba8", patches: "#48342b", meaning: "Beauty and uniqueness", preference: "Aesthetically prized" },
+  { color: "Black", coat: "A solid black coat, with deep charcoal tones where light catches the hair.", photo: blackCoat, alt: "A black cow seen from the side in grassland", meaning: "Strength and power", preference: "Highly valued for ceremonies" },
+  { color: "Red", coat: "A reddish-brown coat, ranging from warm copper to deep chestnut.", photo: redCoat, alt: "A cow with a solid reddish-brown coat", meaning: "Courage and vitality", preference: "Preferred by warriors" },
+  { color: "White", coat: "A predominantly white coat that may appear ivory or pale cream.", photo: whiteCoat, alt: "A cream-white cow seen from the side in grassland", meaning: "Purity and peace", preference: "Sacred and ceremonial" },
+  { color: "Spotted", coat: "A light coat with irregular dark patches that can vary in size, shape, and placement.", photo: spottedCoat, alt: "A white cow with irregular dark brown patches", meaning: "Beauty and uniqueness", preference: "Aesthetically prized" },
 ];
-
-function CoatIllustration({ coat }: { coat: (typeof cattleColors)[number] }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 320 210" className="block w-full rounded-xl border border-amber-900/15 bg-[#f6e8cb]">
-      <circle cx="240" cy="54" r="24" fill="#ecd09b" />
-      <path d="M0 130Q52 96 109 119T220 118Q271 96 320 113V210H0Z" fill="#edddaf" />
-      <path d="M0 159Q75 142 145 160T320 152V210H0Z" fill="#e3d1a7" />
-      <ellipse cx="163" cy="175" rx="112" ry="10" fill="#d6bd91" />
-      <g stroke="#47372f" strokeWidth="2" strokeLinejoin="round">
-        <path d="M93 119l-5 47h9l12-41m92-8 11 49h9l-5-55" fill={coat.shade} />
-        <path d="M73 103c-15 11-14 29-20 39m0 0-5 8 8-2 1-8" fill="none" strokeLinecap="round" />
-        <path d="M74 100q8-18 34-18l51 2q19 0 34-10 16-8 33 8l11 14-13 25-17 9-3 43h-11l-6-41q-35 9-75-3l-10 44H91l2-45q-24-4-19-28Z" fill={coat.fill} />
-        {coat.patches && <path d="M91 93q17-11 40-5l12 11-10 18-21 5-20-9Zm63 24 12-17 14 1 9 15-14 13-16-2Zm42-35 14-4 13 9-6 15-15-3Z" fill={coat.patches} stroke="none" />}
-        <path d="M231 89q-10-11-19-25 3 22 14 30m21-10q13-10 17-25 2 19-10 31" fill="#fff2cd" />
-        <path d="M231 88q-18-8-24 2 7 12 21 9m23-13q14-8 24-3-2 13-16 14" fill={coat.shade} />
-        <path d="M226 94q5-12 20-11t18 16l-1 16q-4 13-17 14t-16-11Z" fill={coat.fill} />
-        <path d="M235 115q13-5 28-1-3 14-16 15t-12-14Z" fill={coat.shade} />
-        <circle cx="253" cy="100" r="2.5" fill="#302521" stroke="none" />
-      </g>
-    </svg>
-  );
-}
 
 export function CattleCulture() {
   const [colorPage, setColorPage] = useState(0);
@@ -186,7 +169,11 @@ export function CattleCulture() {
               style={{ transformOrigin: direction > 0 ? "left center" : "right center" }}
               className="grid items-center gap-6 border-l-4 border-red-800 bg-[#fffbf0] p-5 sm:grid-cols-2 sm:gap-8 sm:p-8"
             >
-              <CoatIllustration coat={coat} />
+              <ImageWithFallback
+                src={coat.photo}
+                alt={coat.alt}
+                className="block aspect-[4/3] w-full rounded-xl border border-amber-900/15 bg-[#f6e8cb] object-cover"
+              />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-red-800">Coat guide</p>
                 <h4 id="cattle-color-title" className="mb-3 mt-2 font-serif text-3xl text-red-900 sm:text-4xl">{coat.color} coat</h4>
