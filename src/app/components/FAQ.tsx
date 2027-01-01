@@ -193,17 +193,17 @@ export function FAQ() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-2xl p-8 text-center"
+          className="mt-12 rounded-2xl border border-stone-200 bg-white p-8 text-center text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-50"
         >
-          <HelpCircle className="w-12 h-12 mx-auto mb-4" />
+          <HelpCircle aria-hidden="true" className="mx-auto mb-4 size-12" />
           <h3 className="text-2xl mb-4">Still Have Questions?</h3>
-          <p className="text-white/90 mb-6">
+          <p className="mb-6 text-stone-700 dark:text-stone-200">
             We're here to help! Contact us for more information about Maasai culture, visiting, or supporting communities.
           </p>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-white text-red-600 px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors shadow-xl"
+            className="min-h-11 rounded-lg border border-stone-400 px-8 py-3 text-sm font-medium text-inherit transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-4 dark:hover:bg-stone-800"
           >
             Contact Us
           </motion.button>
