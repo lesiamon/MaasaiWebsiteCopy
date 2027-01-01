@@ -1,8 +1,18 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Volume2, BookOpen, Award, PlayCircle, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Award, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
+import { ImageWithFallback } from "./figma/ImageWithFallback";
+import familyPhoto from "../../imports/mumandchild.jpg";
+import elderPhoto from "../../imports/herograndpa.jpg";
+import villagePhoto from "../../imports/middleofvillage.jpg";
 
 const STORAGE_KEY = "maasai-learned-phrases";
+
+const learningTips = [
+  { title: "Practice Daily", image: familyPhoto, alt: "A Maasai mother and child", position: "50% 42%", detail: "Spend 10 minutes a day reviewing familiar phrases and trying one new word." },
+  { title: "Say It Out Loud", image: elderPhoto, alt: "Portrait of a Maasai elder", position: "50% 40%", detail: "Use the pronunciation guide to say each phrase slowly, then repeat it without reading." },
+  { title: "Cultural Context", image: villagePhoto, alt: "Daily life in a Maasai village", position: "50% 55%", detail: "Practice phrases in a situation where you’d use them, like greeting someone or thanking a host." },
+];
 
 function loadLearned(): Set<string> {
   try {
@@ -213,21 +223,17 @@ export function LanguageLearning() {
           viewport={{ once: true }}
           className="grid md:grid-cols-3 gap-6 mb-12"
         >
-          <div className="bg-gradient-to-br from-red-600 to-orange-600 text-white rounded-xl p-8 text-center">
-            <PlayCircle className="w-12 h-12 mx-auto mb-4" />
-            <h4 className="text-xl mb-2">Practice Daily</h4>
-            <p className="text-white/90">Spend 10 minutes each day to master the basics</p>
-          </div>
-          <div className="bg-gradient-to-br from-orange-600 to-yellow-600 text-white rounded-xl p-8 text-center">
-            <Volume2 className="w-12 h-12 mx-auto mb-4" />
-            <h4 className="text-xl mb-2">Say It Out Loud</h4>
-            <p className="text-white/90">Use the pronunciation guide to practice each phrase</p>
-          </div>
-          <div className="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-xl p-8 text-center">
-            <Award className="w-12 h-12 mx-auto mb-4" />
-            <h4 className="text-xl mb-2">Cultural Context</h4>
-            <p className="text-white/90">Understanding when to use each phrase matters</p>
-          </div>
+          {learningTips.map(({ title, image, alt, position, detail }) => (
+            <article key={title} className="min-w-0 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm dark:border-stone-700 dark:bg-stone-900">
+              <div className="relative aspect-[3/2] bg-stone-200">
+                <ImageWithFallback src={image} alt={alt} className="absolute inset-0 block size-full object-cover" style={{ objectPosition: position }} />
+              </div>
+              <div className="p-5 sm:p-6">
+                <h3 className="mb-2 text-xl font-semibold text-stone-900 dark:text-stone-50">{title}</h3>
+                <p className="text-base leading-relaxed text-stone-700 dark:text-stone-200">{detail}</p>
+              </div>
+            </article>
+          ))}
         </motion.div>
 
         {/* Additional Resources */}
